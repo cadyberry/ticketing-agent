@@ -76,21 +76,50 @@ footer b{font:700 14px/1 var(--display);letter-spacing:.08em;text-transform:uppe
 footer li{margin:4px 0}
 footer a{color:#fff}
 a{color:inherit}
+.hero{position:relative}
+.about-btn{position:absolute;top:22px;right:22px;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:transparent;color:#fff;font:700 20px/1 Georgia,serif;font-style:italic;cursor:pointer}
+.about-btn:hover,.about-btn:focus-visible{background:#fff;color:#0c0c0c}
+dialog#about{border:0;padding:30px 30px 26px;max-width:640px;width:calc(100% - 32px);color:var(--ink);background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog#about::backdrop{background:rgba(12,12,12,.6)}
+dialog#about h3{font:800 28px/1.05 var(--display);text-transform:uppercase;margin:0 0 12px}
+dialog#about p{font-size:15px}
+.about-close{position:absolute;top:12px;right:14px;border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--ink)}
+.stack{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:18px 0;font-size:14px}
+.stack dt{font:700 12px/1.6 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.stack dd{margin:0;color:var(--ink2)}
+@media(max-width:560px){.stack{grid-template-columns:1fr}.stack dd{margin-bottom:6px}}
+.disclaimer-light{border-left:6px solid var(--ink);background:#f7f7f7;padding:12px 16px;margin:0 0 18px;font-size:14px}
 </style>
 </head>
 <body>
 <header class="hero">
+  <button class="about-btn" id="aboutBtn" aria-label="About this tool and its tech stack" aria-haspopup="dialog" aria-controls="about">i</button>
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <button class="about-close" id="aboutClose" aria-label="Close">&times;</button>
+    <p class="kicker" style="color:var(--ink2)">About this tool</p>
+    <h3 id="aboutTitle">How it's built</h3>
+    <p>A LangGraph agent that prepares a ticket sales rep for a client meeting. It reads the client's account, pulls live resale prices and team form for the games that matter to that client, and writes a one-page brief. A verifier then checks that every figure in the brief came from a tool result. An independent portfolio project by Acadia Berry.</p>
+    <dl class="stack">
+      <dt>Orchestration</dt><dd>LangGraph state machine: agent node, tool node, grounding verifier, revision loop (max 2)</dd>
+      <dt>Model</dt><dd>Claude Sonnet 5.5 via the Anthropic API through <code>langchain-anthropic</code>. Same graph runs on Amazon Bedrock with <code>MODEL_PROVIDER=bedrock</code></dd>
+      <dt>Tools</dt><dd>Six read-only Python tools: CRM lookup, home games with live prices, demand model, attendance, team form, and a safe calculator (AST-parsed, arithmetic only)</dd>
+      <dt>Guardrail</dt><dd>Every dollar amount, percentage and W-L record in a draft must appear in a tool result from the same run, or the draft is sent back</dd>
+      <dt>Analysis</dt><dd>Plain-Python least squares: get-in price ~ opponent win % + weekend + days out. The LLM never does math</dd>
+      <dt>Evals</dt><dd>9 deterministic tests (including a planted-fabrication test for the verifier) plus 7 checks on every agent run</dd>
+      <dt>Data</dt><dd>Python <code>requests</code> collector: TickPick public schema.org listings and the ESPN public API, robots.txt-checked and logged. Sample CRM in JSON, shaped like Salesforce records</dd>
+      <dt>Front end</dt><dd>One static HTML file with vanilla JS and SVG charts, <code>marked</code> for the briefs, hosted on GitHub Pages. No backend, analytics or cookies. Fonts load from Google Fonts and the markdown library from jsDelivr</dd>
+    </dl>
+    <p class="note" style="margin-bottom:0"><a href="https://github.com/cadyberry/ticketing-agent">Code, prompts and evals on GitHub</a> · <a href="#transparency" id="aboutData">Data transparency</a></p>
+  </dialog>
   <div class="wrap">
     <p class="kicker">Independent portfolio project · Acadia Berry</p>
     <h1>Ticketing Meeting<br>Prep Agent</h1>
-    <p class="lede">A LangGraph agent that gets a ticket sales rep ready for a client meeting. It reads the client's account, pulls live resale prices and team form for the games that matter to that client, and writes a one-page brief. A verifier then checks every figure in the brief against the data the agent pulled.</p>
     <p class="meta" id="meta"></p>
     <div class="btns">
       <a class="btn" href="#briefs">See the briefs</a>
       <a class="btn" href="#transparency">Data transparency</a>
       <a class="btn" href="https://github.com/cadyberry/ticketing-agent">View the code</a>
     </div>
-    <p class="disclaimer">Market data on this page is real and public, and every source is listed under <a href="#transparency">Data transparency</a>. Client accounts are <b>fictional samples</b>. No personal data is collected, stored or sent to the model. This project is not affiliated with or endorsed by Brooklyn Sports &amp; Entertainment, the Brooklyn Nets, NY Liberty, Barclays Center, TickPick or ESPN. The visual style is a design study of bkse.com; no BSE logos or brand assets are used.</p>
   </div>
 </header>
 
@@ -190,6 +219,7 @@ a{color:inherit}
     <h2>Data transparency</h2>
     <p class="sub">Every dataset, where it came from, how it was collected, and exactly which requests were made.</p>
     <div class="card">
+      <p class="disclaimer-light">Client accounts are <b>fictional samples</b>. No personal data is collected, stored or sent to the model. This project is not affiliated with or endorsed by Brooklyn Sports &amp; Entertainment, the Brooklyn Nets, NY Liberty, Barclays Center, TickPick or ESPN. The visual style is a design study of bkse.com; no BSE logos or brand assets are used.</p>
       <table class="data" id="sources"></table>
       <div class="cols note" style="margin-top:22px">
         <div>
@@ -365,6 +395,15 @@ Promise.all(["briefs","market","crm","evals","snapshot"].map(n => fetch(`data/${
   $("liberty").innerHTML = `<caption style="text-align:left;caption-side:top;padding-bottom:8px" class="note">Liberty finished 2026 at ${L.record}. Opponent records are 2026 finals.</caption><tr><th>Date</th><th>Opponent</th><th>2026 record</th><th class="num">Get-in</th><th class="num">Top listing</th></tr>` +
     market.liberty_home_games.map(g => `<tr><td>${g.weekday} ${g.date}</td><td>${g.opponent}</td><td>${g.opponent_record}</td><td class="num">${fmt$(g.get_in_price)}</td><td class="num">${fmt$(g.top_price)}</td></tr>`).join("");
 });
+</script>
+<script>
+const dlg=document.getElementById("about");
+document.getElementById("aboutBtn").onclick=()=>dlg.showModal();
+document.getElementById("aboutClose").onclick=()=>dlg.close();
+document.getElementById("aboutData").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{ // close only on backdrop clicks, not the dialog's own padding
+  const r=dlg.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();});
 </script>
 </body>
 </html>
