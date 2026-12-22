@@ -759,7 +759,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       ${rows ? `<table class="data"><tr><th>Game</th><th>Opponent</th><th class="num">Get-in</th><th class="num">x ${F.seats}</th><th>Fit</th></tr>${rows}</table>` : ""}
       <div class="saynext${sayChanged ? " changed" : ""}"><small>Say next</small><p>${esc(say)}</p></div>
       <p class="note" style="margin:0">${F.fit} of ${F.all} matching games fit. Get-in is the cheapest seat in the building; totals computed in the browser from the ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})} snapshot.</p>
-      <ul class="heard">${S.heard.slice(-3).reverse().map((h, i) => `<li>${i === 0 ? '<mark>Client: ' + esc(h) + "</mark>" : "Client: " + esc(h)}</li>`).join("")}</ul>`;
+      <ul class="heard">${S.heard.slice(-3).reverse().map((h, i) => `<li><b>Client notes:</b> ${i === 0 ? "<mark>" + esc(h) + "</mark>" : esc(h)}</li>`).join("")}</ul>`;
     $("sheet").querySelector(".goal").after(block);
     const seatsDd = [...$("sheet").querySelectorAll(".stub dt")].find(dt => dt.textContent === "Seats")?.nextElementSibling;
     if (seatsDd && c.seats != null){ seatsDd.textContent = c.seats; seatsDd.classList.add("changed"); }
