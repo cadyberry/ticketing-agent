@@ -287,11 +287,7 @@ body[data-view=tech]{--tagline:#cdeee5;--tint:#e8f5f1;--rust:#22786a;--oxide:#1d
 .live .key i{width:14px;height:10px;background:var(--hl);border-radius:2px;display:inline-block}
 .stub dd.changed{color:#000;background:var(--hl);border-radius:4px;padding:0 6px;animation:pop .5s ease-out}
 @media print{.callbar{display:none}}
-.tipwrap{position:relative;display:inline-flex}
-.infotip{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,80vw);background:#000;color:#fff;font:400 13px/1.45 var(--body);padding:12px 14px;border-radius:10px;z-index:20;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none;text-transform:none;letter-spacing:0}
-.infotip b{font-family:var(--display);color:var(--glow)}
-.infotip::before{content:"";position:absolute;right:28px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#000}
-.tipwrap:hover .infotip,.tipwrap:focus-within .infotip{opacity:1;visibility:visible;transform:none}
+[data-how-all]{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
 body[data-view=tech] [data-how]{cursor:help;text-decoration:underline dotted color-mix(in srgb,var(--rust) 70%,transparent);text-underline-offset:3px;text-decoration-thickness:1.5px}
 body[data-view=tech] #graphsvg [data-how],body[data-view=tech] .evstats [data-how]{text-decoration:none}
 body[data-view=tech] .evstats [data-how]:hover b,body[data-view=tech] .evstats [data-how]:focus b{color:var(--rust)}
@@ -370,11 +366,7 @@ body[data-view=tech] #graphsvg rect[data-how]:hover{filter:brightness(1.25)}
       <button class="mic" id="micBtn" aria-label="Start listening" title="Speak what the client said"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
       <form id="callForm" autocomplete="off"><input id="callIn" aria-label="What the client just said" placeholder="On a call? Say or type what the client just said"><button class="ctl" type="submit">Update</button></form>
       <div class="callmeta">
-        <span class="tipwrap"><label aria-describedby="claudeTip"><input type="checkbox" id="useClaude"> Claude Haiku</label><span class="infotip" id="claudeTip" role="tooltip">
-          <b>Off:</b> a built-in rules parser reads what you say. Works for plain phrasing like "6 seats, Saturday, under $30."<br>
-          <b>On, with your Anthropic API key:</b> Claude Haiku 5.5 reads it instead, so loose phrasing works too ("45 kids plus 5 chaperones, around eighteen hundred all in").<br>
-          Your key stays in this tab and is sent only to Anthropic, with what you type and this sample account. Prices and totals are still computed on this page, never by the model. Each update costs a fraction of a cent on your key. If a call fails, it falls back to rules.
-        </span></span>
+        <label id="claudeLbl" data-how-all tabindex="0" data-how="<b>Off:</b> the built-in reader picks up plain phrasing, like &quot;6 seats, Saturday, under $30.&quot;<br><b>On:</b> Claude Haiku reads looser phrasing too, like &quot;45 kids plus 5 chaperones, around eighteen hundred all in.&quot; You'll be asked for an Anthropic API key.<span class=src>The key stays in this tab. What you type goes to Anthropic; prices and totals are still worked out on this page. Well under a cent per update. If Claude can't answer, the built-in reader takes over.</span>"><input type="checkbox" id="useClaude"> Claude Haiku</label>
         <button class="linkbtn" id="callReset" type="button">Reset</button>
       </div>
       <div class="keyrow" id="keyRow" hidden>
@@ -491,7 +483,7 @@ body[data-view=tech] #graphsvg rect[data-how]:hover{filter:brightness(1.25)}
   <div class="wrap">
     <h2>Upcoming Nets games</h2>
         <div class="card">
-      <div id="scatter"></div>
+      <div id="scatter" class="tech-only"></div>
       <div class="legend" id="legend"></div>
       <p class="note tech-only" id="modelnote"></p>
       <table class="data" id="games" style="margin-top:12px"></table>
@@ -612,7 +604,7 @@ function showTip(e, html){ tip.innerHTML = html; tip.style.display = "block";
   tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
 function hideTip(){ tip.style.display = "none"; }
 const SIG = {hot:"var(--hot)", normal:"var(--normal)", soft:"var(--soft)"};
-const SIGLABEL = {hot:"Running hot (above model)", normal:"In line with model", soft:"Soft (below model)"};
+const SIGLABEL = {hot:"Hot: pricier than usual for the matchup", normal:"Normal: typical price", soft:"Soft: cheaper than usual, easier pitch"};
 
 Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(`data/${n}.json`).then(r => r.ok ? r.json() : null)))
 .then(([briefs, market, crm, evals, snap, agent]) => {
@@ -657,7 +649,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
         ${games ? `<div class="blk"><h4>Games to pitch, with resale get-in prices</h4><table class="data"><tr><th>Date</th><th>Opponent</th><th class="num">Get-in</th><th>Signal</th><th>Why</th></tr>${games}</table></div>` : ""}
         <div class="next"><b>Next step</b>${esc(c.next_step || "")}</div>
         <div class="sheetfoot">
-          <span class="note">${chk.passed ? `<span class="pass">&#10003;</span> All ${chk.figures_checked} figures verified` : `<span class="fail">&#10007;</span> Unverified: ${(chk.ungrounded||[]).join(", ")}`}. Prices as of ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
+          <span class="note"><span class="tech-only">${chk.passed ? `<span class="pass">&#10003;</span> All ${chk.figures_checked} figures verified` : `<span class="fail">&#10007;</span> Unverified: ${(chk.ungrounded||[]).join(", ")}`}. </span>Prices as of ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
           <span class="noprint"><button class="ctl ghost" onclick="window.print()">Print / save PDF</button> <button class="ctl ghost tech-only" onclick="document.getElementById('vReplay').click()">View agent trace</button></span>
         </div>
       </div>`;
@@ -997,8 +989,8 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   $("legend").innerHTML = Object.keys(SIG).map(k => `<span><span class="dot" style="background:${SIG[k]}"></span>${SIGLABEL[k]}</span>`).join("");
   const dm = market.demand_model;
   $("modelnote").innerHTML = `<code>${dm.formula}</code>, n = ${dm.n}, in-sample R² = ${dm.r_squared}, directional only. +${fmt$(dm.per_10pct_opp_win)} per 10 pts of opponent win %, +${fmt$(dm.weekend_premium)} on weekends.`;
-  $("games").innerHTML = `<tr><th>Date</th><th>Opponent</th><th>Record</th><th class="num">Get-in</th><th class="num tech-only">Model</th><th class="num">Top listing</th><th>Signal</th></tr>` +
-    games.map(g => `<tr><td>${g.weekday} ${g.date}</td><td>${g.opponent}</td><td>${g.opponent_record}</td><td class="num">${fmt$(g.get_in_price)}</td><td class="num tech-only">${g.predicted_get_in != null ? fmt$(Math.round(g.predicted_get_in)) : "–"}</td><td class="num">${fmt$(g.top_price)}</td><td>${g.signal ? `<span class="dot" style="background:${SIG[g.signal]}"></span>${g.signal}` : "not modeled"}</td></tr>`).join("");
+  $("games").innerHTML = `<tr><th>Date</th><th>Opponent</th><th>Record</th><th class="num">Get-in</th><th class="num tech-only">Model</th><th class="num tech-only">Top listing</th><th>Signal</th></tr>` +
+    games.map(g => `<tr><td>${g.weekday} ${+g.date.slice(5,7)}/${+g.date.slice(8)}<span class="tech-only">, ${g.date.slice(0,4)}</span></td><td>${g.opponent}</td><td>${g.opponent_record}</td><td class="num">${fmt$(g.get_in_price)}</td><td class="num tech-only">${g.predicted_get_in != null ? fmt$(Math.round(g.predicted_get_in)) : "–"}</td><td class="num tech-only">${fmt$(g.top_price)}</td><td>${g.signal ? `<span class="dot" style="background:${SIG[g.signal]}"></span>${g.signal}` : "not modeled"}</td></tr>`).join("");
 
   // ---- attendance bars
   const att = market.nets_results.filter(r => r.home && r.attendance).slice(-10), cap = market.attendance.capacity;
@@ -1174,9 +1166,8 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       });
     });
     document.querySelectorAll("#games th").forEach(th => set(th, HOW["mth:" + th.textContent]));
-    document.querySelectorAll("#games tr").forEach(tr => {
-      const tds = tr.querySelectorAll("td"); if (!tds.length) return;
-      const g = market.nets_home_games.find(x => tds[0].textContent.endsWith(x.date)); if (!g || g.predicted_get_in == null) return;
+    [...document.querySelectorAll("#games tr")].slice(1).forEach((tr, i) => {
+      const tds = tr.querySelectorAll("td"), g = market.nets_home_games[i]; if (!g || g.predicted_get_in == null) return;
       const ratio = g.get_in_price / g.predicted_get_in;
       set(tds[tds.length - 1], `$${g.get_in_price} get-in vs $${g.predicted_get_in} predicted = ${ratio.toFixed(2)} x the model, so <b>${g.signal}</b> (hot above 1.25, soft below 0.80).`);
     });
@@ -1191,7 +1182,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
     // one floating tooltip, positioned next to the hovered or focused item; Tech view only
     const tip = $("howtip");
     const showFor = el => {
-      if (document.body.dataset.view !== "tech") return;
+      if (document.body.dataset.view !== "tech" && !el.hasAttribute("data-how-all")) return;
       tip.innerHTML = el.dataset.how; tip.hidden = false;
       const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
       let x = Math.min(Math.max(8, r.left), innerWidth - w - 8), y = r.bottom + 8;
@@ -1206,8 +1197,8 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   })();
   // ---- liberty
   const L = market.liberty_2026;
-  $("liberty").innerHTML = `<caption style="text-align:left;caption-side:top;padding-bottom:8px" class="note">Liberty finished 2026 at ${L.record}. Opponent records are 2026 finals.</caption><tr><th>Date</th><th>Opponent</th><th>2026 record</th><th class="num">Get-in</th><th class="num">Top listing</th></tr>` +
-    market.liberty_home_games.map(g => `<tr><td>${g.weekday} ${g.date}</td><td>${g.opponent}</td><td>${g.opponent_record}</td><td class="num">${fmt$(g.get_in_price)}</td><td class="num">${fmt$(g.top_price)}</td></tr>`).join("");
+  $("liberty").innerHTML = `<caption style="text-align:left;caption-side:top;padding-bottom:8px" class="note">Liberty finished 2026 at ${L.record}. Opponent records are 2026 finals.</caption><tr><th>Date</th><th>Opponent</th><th>2026 record</th><th class="num">Get-in</th><th class="num tech-only">Top listing</th></tr>` +
+    market.liberty_home_games.map(g => `<tr><td>${g.weekday} ${+g.date.slice(5,7)}/${+g.date.slice(8)}<span class="tech-only">, ${g.date.slice(0,4)}</span></td><td>${g.opponent}</td><td>${g.opponent_record}</td><td class="num">${fmt$(g.get_in_price)}</td><td class="num tech-only">${fmt$(g.top_price)}</td></tr>`).join("");
 });
 </script>
 <script>
