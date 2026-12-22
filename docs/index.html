@@ -633,11 +633,6 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
         <div class="facts">${(c.key_facts || []).map(f => `<div class="fact"><span>${esc(f.label)}</span><b>${esc(f.value)}</b></div>`).join("")}</div>
         <div class="lead"><small>Lead with</small><p>${esc(c.lead_with || "")}</p></div>
         ${games ? `<div class="blk"><h4>Games to pitch, with live resale get-in prices</h4><table class="data"><tr><th>Date</th><th>Opponent</th><th class="num">Get-in</th><th>Signal</th><th>Why</th></tr>${games}</table></div>` : ""}
-        <div class="three">
-          <div class="blk"><h4>Say</h4><ul>${li(c.say)}</ul></div>
-          <div class="blk"><h4>Ask</h4><ul>${li(c.ask)}</ul></div>
-          <div class="blk avoid"><h4>Don't say or promise</h4><ul>${li(c.avoid)}</ul></div>
-        </div>
         <div class="next"><b>Next step</b>${esc(c.next_step || "")}</div>
         <div class="sheetfoot">
           <span class="note">${chk.passed ? `<span class="pass">&#10003;</span> All ${chk.figures_checked} figures verified` : `<span class="fail">&#10007;</span> Unverified: ${(chk.ungrounded||[]).join(", ")}`}. Prices as of ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
