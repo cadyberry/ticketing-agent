@@ -42,3 +42,6 @@ for acc in ids:
 (out / "market.json").write_text(json.dumps(DATA, indent=2, default=str))
 (out / "crm.json").write_text((ROOT / "data" / "sample_crm.json").read_text())
 (out / "snapshot.json").write_text((ROOT / "data" / "snapshot.json").read_text())
+
+from export_meta import export  # noqa: E402
+export()
