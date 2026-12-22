@@ -13,7 +13,7 @@
 /* Visual language studied from bkse.com: black hero, Kanit uppercase display type,
    Helvetica body, gray section bands, square edges, outlined uppercase buttons.
    No BSE logos, wordmarks or photography are used. */
-:root{--rust:#9a5a36;--oxide:#4b3d3d;--steel:#a06a4b;--glow:#f0b37e;--tagline:#e9d7cb;--tint:#f6efe9;--l0:#9a5a36;--l1:#a06a4b;--l2:#7a4329;--l3:#4b3d3d;--l4:#b0724a;--concrete:#e4e5e6;--page:#fff;--band:#e4e5e6;--surface:#fff;--ink:#000;--ink2:#5a5a5a;--line:#dedede;--hot:#b5651d;--soft:#1b8fc0;--normal:#a3a3a3;--good:#0a8a1e;--crit:#c62f30;--accent:#000;
+:root{--rust:#9a5a36;--oxide:#4b3d3d;--steel:#a06a4b;--glow:#f0b37e;--tagline:#e9d7cb;--hl:#ffd60a;--hl-soft:#fff3b0;--tint:#f6efe9;--l0:#9a5a36;--l1:#a06a4b;--l2:#7a4329;--l3:#4b3d3d;--l4:#b0724a;--concrete:#e4e5e6;--page:#fff;--band:#e4e5e6;--surface:#fff;--ink:#000;--ink2:#5a5a5a;--line:#dedede;--hot:#b5651d;--soft:#1b8fc0;--normal:#a3a3a3;--good:#0a8a1e;--crit:#c62f30;--accent:#000;
   --display:"Kanit",Helvetica,Arial,sans-serif;--body:Helvetica,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -267,15 +267,25 @@ body[data-view=tech]{--tagline:#cdeee5;--tint:#e8f5f1;--rust:#22786a;--oxide:#1d
 .live-h span{font-size:13px;color:var(--ink2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .chip{font:600 13px/1 var(--display);padding:7px 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
-.chip.new{border-color:var(--rust);animation:flash 1.4s ease-out}
-@keyframes flash{0%{background:var(--glow)}100%{background:#fff}}
+.chip.new{background:var(--hl);border-color:#000;animation:pop .5s ease-out}
+.chip.new::after{content:"new";font:700 10px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;margin-left:6px;vertical-align:1px}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:none}}
+@keyframes flash{0%{background:var(--hl)}100%{background:var(--hl-soft)}}
 .live .saynext{background:#fff;border-left:5px solid var(--rust);padding:10px 12px;margin:12px 0 8px}
 .live .saynext small{font:700 11px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
 .live .saynext p{margin:4px 0 0;font:600 17px/1.35 var(--display)}
 .live .heard{margin:8px 0 0;padding-left:18px;font-size:14px;color:#333}
+.live .heard mark{background:var(--hl-soft);padding:1px 3px;border-radius:3px}
 .live td .no{color:var(--crit)}
-.live tr.fresh td{animation:flash 1.4s ease-out}
-.stub dd.changed{color:#fff;background:rgba(255,255,255,.18);border-radius:4px;padding:0 4px}
+.live tr.added td{background:var(--hl-soft);animation:flash 1.2s ease-out}
+.live tr.added td:first-child{box-shadow:inset 5px 0 0 var(--hl)}
+.live tr.added td:first-child b::after{content:"changed";font:700 10px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;margin-left:6px;background:var(--hl);padding:2px 5px;border-radius:4px}
+.live .saynext.changed{background:var(--hl-soft);border-left-color:var(--hl);animation:flash 1.2s ease-out}
+.live-h b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--hl);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 var(--hl);animation:livedot 1.6s ease-in-out infinite}
+@keyframes livedot{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.7)}50%{box-shadow:0 0 0 6px rgba(255,214,10,0)}}
+.live .key{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2)}
+.live .key i{width:14px;height:10px;background:var(--hl);border-radius:2px;display:inline-block}
+.stub dd.changed{color:#000;background:var(--hl);border-radius:4px;padding:0 6px;animation:pop .5s ease-out}
 @media print{.callbar{display:none}}
 </style>
 </head>
@@ -725,7 +735,8 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       c.opponent && chip("opponent", `Wants ${c.opponent}`),
       c.team && chip("team", c.team === "liberty" ? "Liberty" : "Nets"),
     ].filter(Boolean).join("");
-    const rows = F.games.map((g, i) => `<tr class="${S.changed.length ? "fresh" : ""}"><td><b>${g.weekday} ${md(g.date)}</b></td><td>${esc(g.opponent)}</td><td class="num">${money(g.get_in_price)}</td><td class="num">${money(g.total)}</td><td>${g.ok ? '<span class="pass">&#10003; fits</span>' : '<span class="no">over</span>'}</td></tr>`).join("");
+    const prev = S.prevFit || {}, fitNow = Object.fromEntries(F.games.map(g => [g.date, g.ok]));
+    const rows = F.games.map((g, i) => `<tr class="${S.fresh && prev[g.date] !== g.ok ? "added" : ""}"><td><b>${g.weekday} ${md(g.date)}</b></td><td>${esc(g.opponent)}</td><td class="num">${money(g.get_in_price)}</td><td class="num">${money(g.total)}</td><td>${g.ok ? '<span class="pass">&#10003; fits</span>' : '<span class="no">over</span>'}</td></tr>`).join("");
     const g = F.games.find(x => x.ok);
     let say;
     if (g){
@@ -736,13 +747,15 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       const x = F.games[0];
       say = `Nothing fits every constraint yet. Closest: ${DAYN[x.weekday]} ${md(x.date)} against the ${NICK(x.opponent)}, from ${money(x.get_in_price)} a seat. Ask which constraint can flex.`;
     } else say = "No upcoming home games match. Ask which constraint can flex.";
+    const sayChanged = S.fresh && say !== S.prevSay;
+    if (S.fresh) { S.prevFit = fitNow; S.prevSay = say; S.fresh = false; }
     const block = document.createElement("div"); block.className = "live"; block.id = "live";
-    block.innerHTML = `<div class="live-h"><b>Live call</b><span>${S.via}, ${S.at}</span></div>
+    block.innerHTML = `<div class="live-h"><b>Live call</b><span><span class="key"><i></i>changed by the last update</span> &nbsp; ${S.via}, ${S.at}</span></div>
       <div class="chips">${chips}</div>
       ${rows ? `<table class="data"><tr><th>Game</th><th>Opponent</th><th class="num">Get-in</th><th class="num">x ${F.seats}</th><th>Fit</th></tr>${rows}</table>` : ""}
-      <div class="saynext"><small>Say next</small><p>${esc(say)}</p></div>
+      <div class="saynext${sayChanged ? " changed" : ""}"><small>Say next</small><p>${esc(say)}</p></div>
       <p class="note" style="margin:0">${F.fit} of ${F.all} matching games fit. Get-in is the cheapest seat in the building; totals computed in the browser from the ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})} snapshot.</p>
-      <ul class="heard">${S.heard.slice(-3).reverse().map(h => `<li>Client: ${esc(h)}</li>`).join("")}</ul>`;
+      <ul class="heard">${S.heard.slice(-3).reverse().map((h, i) => `<li>${i === 0 ? '<mark>Client: ' + esc(h) + "</mark>" : "Client: " + esc(h)}</li>`).join("")}</ul>`;
     $("sheet").querySelector(".goal").after(block);
     const seatsDd = [...$("sheet").querySelectorAll(".stub dt")].find(dt => dt.textContent === "Seats")?.nextElementSibling;
     if (seatsDd && c.seats != null){ seatsDd.textContent = c.seats; seatsDd.classList.add("changed"); }
@@ -755,7 +768,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       try { u = await parseClaude(text, S.c, curA); via = "Claude Haiku 5.5"; }
       catch (e) { u = parseRules(text, S.c, curA); via = `Rules (Claude unavailable${e.status ? ": " + e.status : e.message === "no API key" ? ": no key" : ""})`; console.warn(e); }
     } else u = parseRules(text, S.c, curA);
-    S.changed = merge(S.c, u); S.heard.push(u.note || text); S.via = via;
+    S.changed = merge(S.c, u); S.heard.push(u.note || text); S.via = via; S.fresh = true;
     S.at = new Date().toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit"});
     $("callIn").placeholder = "On a call? Say or type what the client just said";
     renderSheet(briefs.find(b => b.account_id === curA.id), curA); renderLive();
