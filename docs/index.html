@@ -279,7 +279,7 @@ body[data-view=tech]{--tagline:#cdeee5;--tint:#e8f5f1;--rust:#22786a;--oxide:#1d
 .live td .no{color:var(--crit)}
 .live tr.added td{background:var(--hl-soft);animation:flash 1.2s ease-out}
 .live tr.added td:first-child{box-shadow:inset 5px 0 0 var(--hl)}
-.live tr.added td:first-child b::after{content:"changed";font:700 10px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;margin-left:6px;background:var(--hl);padding:2px 5px;border-radius:4px}
+.live tr.added td:first-child b::after{content:attr(data-tag);font:700 10px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;margin-left:6px;background:var(--hl);padding:2px 5px;border-radius:4px}
 .live .saynext.changed{background:var(--hl-soft);border-left-color:var(--hl);animation:flash 1.2s ease-out}
 .live-h b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--hl);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 var(--hl);animation:livedot 1.6s ease-in-out infinite}
 @keyframes livedot{0%,100%{box-shadow:0 0 0 0 rgba(255,214,10,.7)}50%{box-shadow:0 0 0 6px rgba(255,214,10,0)}}
@@ -706,8 +706,8 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   function merge(c, u){
     const changed = [];
     for (const k of ["seats","budget_total","max_price_per_seat","month"]) if (u[k] != null && u[k] !== c[k]) { c[k] = u[k]; changed.push(k); }
-    if (u.days?.length) { c.days = u.days; changed.push("days"); }
-    if (u.opponent) { c.opponent = u.opponent; changed.push("opponent"); }
+    if (u.days?.length && JSON.stringify([...u.days].sort()) !== JSON.stringify([...(c.days || [])].sort())) { c.days = u.days; changed.push("days"); }
+    if (u.opponent && u.opponent.toLowerCase() !== (c.opponent || "").toLowerCase()) { c.opponent = u.opponent; changed.push("opponent"); }
     if (u.team && u.team !== "unchanged" && u.team !== c.team) { c.team = u.team; changed.push("team"); }
     (u.clear || []).forEach(k => { if (c[k] != null) { delete c[k]; changed.push(k); } });
     c.objection = !!u.objection;
@@ -740,8 +740,9 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       c.opponent && chip("opponent", `Wants ${c.opponent}`),
       c.team && chip("team", c.team === "liberty" ? "Liberty" : "Nets"),
     ].filter(Boolean).join("");
-    const prev = S.prevFit || {}, fitNow = Object.fromEntries(F.games.map(g => [g.date, g.ok]));
-    const rows = F.games.map((g, i) => `<tr class="${S.fresh && prev[g.date] !== g.ok ? "added" : ""}"><td><b>${g.weekday} ${md(g.date)}</b></td><td>${esc(g.opponent)}</td><td class="num">${money(g.get_in_price)}</td><td class="num">${money(g.total)}</td><td>${g.ok ? '<span class="pass">&#10003; fits</span>' : '<span class="no">over</span>'}</td></tr>`).join("");
+    const prev = S.prevFit, fitNow = Object.fromEntries(F.games.map(g => [g.date, g.ok]));
+    const rowTag = g => !S.fresh || !prev ? "" : !(g.date in prev) ? "new" : prev[g.date] !== g.ok ? "changed" : "";
+    const rows = F.games.map((g, i) => `<tr class="${rowTag(g) ? "added" : ""}"><td><b data-tag="${rowTag(g)}">${g.weekday} ${md(g.date)}</b></td><td>${esc(g.opponent)}</td><td class="num">${money(g.get_in_price)}</td><td class="num">${money(g.total)}</td><td>${g.ok ? '<span class="pass">&#10003; fits</span>' : '<span class="no">over</span>'}</td></tr>`).join("");
     const g = F.games.find(x => x.ok);
     let say;
     if (g){
@@ -752,7 +753,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       const x = F.games[0];
       say = `Nothing fits every constraint yet. Closest: ${DAYN[x.weekday]} ${md(x.date)} against the ${NICK(x.opponent)}, from ${money(x.get_in_price)} a seat. Ask which constraint can flex.`;
     } else say = "No upcoming home games match. Ask which constraint can flex.";
-    const sayChanged = S.fresh && say !== S.prevSay;
+    const sayChanged = S.fresh && S.prevSay !== undefined && say !== S.prevSay;
     if (S.fresh) { S.prevFit = fitNow; S.prevSay = say; S.fresh = false; }
     const block = document.createElement("div"); block.className = "live"; block.id = "live";
     block.innerHTML = `<div class="live-h"><b>Live call</b><span><span class="key"><i></i>changed by the last update</span> &nbsp; ${S.via}, ${S.at}</span></div>
@@ -763,7 +764,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       <ul class="heard">${S.heard.slice(-3).reverse().map((h, i) => `<li><b>Client notes:</b> ${i === 0 ? "<mark>" + esc(h) + "</mark>" : esc(h)}</li>`).join("")}</ul>`;
     $("sheet").querySelector(".goal").after(block);
     const seatsDd = [...$("sheet").querySelectorAll(".stub dt")].find(dt => dt.textContent === "Seats")?.nextElementSibling;
-    if (seatsDd && c.seats != null){ seatsDd.textContent = c.seats; seatsDd.classList.add("changed"); }
+    if (seatsDd && c.seats != null){ seatsDd.textContent = c.seats; if (S.changed.includes("seats")) seatsDd.classList.add("changed"); }
   }
   async function handle(text){
     text = text.trim(); if (!text || !curA) return;
