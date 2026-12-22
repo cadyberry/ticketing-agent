@@ -298,6 +298,19 @@ body[data-view=tech] #graphsvg rect[data-how]:hover{filter:brightness(1.25)}
 .howtip code{background:rgba(255,255,255,.12);color:#fff;padding:0 4px;border-radius:3px;font-size:12px}
 .howtip .src{display:block;margin-top:8px;color:#bbb;font-size:12px}
 .howkey{font-size:13px;color:var(--ink2);margin:-4px 0 14px}
+/* compact header: about a third of the original height */
+.hero{padding:22px 20px 96px!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),0 100%)!important}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-right:250px}
+.hero h1{font-size:clamp(34px,4.2vw,52px)!important;line-height:1!important;margin:0!important}
+.hero .tagline{margin:0!important;font-size:15px!important}
+.hero .meta{margin:4px 0 0!important;font-size:12px}
+.hgroup{display:flex;flex-direction:column}
+.hero .btns{margin:0 0 0 auto;gap:8px}
+.hero .btn{padding:8px 13px;font-size:12px}
+.ticker{bottom:22px!important}
+.lattice{top:-20%!important;height:140%!important;width:40%!important}
+@media (max-width:900px){.hero .wrap{padding-right:0}.hero .btns{margin:6px 0 0;width:100%}.hero{padding-top:124px!important}}
+@media (min-width:901px){.toggle-hint{top:64px;right:96px;align-items:center}.toggle-hint svg{width:26px;height:26px;order:2}.toggle-hint p{margin:6px 0 0;max-width:none;white-space:nowrap;font-size:13px}}
 </style>
 </head>
 <body data-view="rep">
@@ -340,8 +353,8 @@ body[data-view=tech] #graphsvg rect[data-how]:hover{filter:brightness(1.25)}
   <svg class="lattice" id="lattice" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"></svg>
   <div class="wrap">
     <h1>Huddle</h1>
-    <p class="tagline">Ticketing Meeting Prep Agent</p>
-    <p class="meta" id="meta"></p>
+    <div class="hgroup"><p class="tagline">Ticketing Meeting Prep Agent</p>
+    <p class="meta" id="meta"></p></div>
     <div class="btns">
       <a class="btn" href="#briefs">Cheat sheets</a>
       <a class="btn rep-only" href="#market">Upcoming games</a>
