@@ -321,7 +321,7 @@ body[data-view=tech]{--tagline:#cdeee5;--tint:#e8f5f1;--rust:#22786a;--oxide:#1d
     <p>LangGraph agent that preps a ticket rep for a client meeting. Every figure is verified against tool output. By Acadia Berry.</p>
     <dl class="stack">
       <dt>Graph</dt><dd>agent &#8644; tools &rarr; verify &rarr; judge &rarr; cheatsheet &rarr; approve &rarr; log</dd>
-      <dt>Model</dt><dd>Claude Sonnet 5.5; Bedrock via <code>MODEL_PROVIDER</code></dd>
+      <dt>Model</dt><dd>Claude Sonnet 5.5 and Haiku 5.5 on the Anthropic API. Bedrock switch (<code>MODEL_PROVIDER=bedrock</code>) is wired but not yet run</dd>
       <dt>Tools</dt><dd>6 read-only, incl. AST-restricted <code>calculate</code></dd>
       <dt>Output</dt><dd>Markdown brief + Pydantic cheat sheet</dd>
       <dt>Guardrails</dt><dd>Figure grounding, Haiku claim judge, injection check, human approval on writes</dd>

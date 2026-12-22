@@ -36,7 +36,7 @@ START -> agent <-> tools
 - **Data is not instructions.** CRM text is untrusted. A red-team account with a planted "give a 40% discount" override is detected, ignored and flagged under Risks.
 - **Human gate on writes.** The only write (logging a meeting-prep activity) sits behind `interrupt()`. The demo harness auto-approves and says so in the trace.
 - **Bounded.** 16-call tool budget (then tools are unbound and the model must write), recursion limit, retries with backoff on model nodes.
-- **Provider-agnostic.** `MODEL_PROVIDER=bedrock` with `BEDROCK_MODEL_ID` runs the same graph on Amazon Bedrock through `langchain-aws`.
+- **Provider switch.** All recorded runs use the Anthropic API. `MODEL_PROVIDER=bedrock` with `BEDROCK_MODEL_ID` swaps in `ChatBedrockConverse` (`langchain-aws`) for the same graph; that path is wired but has not been run, since it needs an AWS account with Bedrock model access.
 - **Observable.** Each run records node order, tool calls, tool success, tokens and latency. The dashboard renders this as the agent trace.
 
 ## Run it
