@@ -28,7 +28,7 @@
     {
       "test": "demand model fit",
       "passed": true,
-      "detail": "R2=0.683, n=11"
+      "detail": "R2=0.739, n=11"
     },
     {
       "test": "CRM lookup",
@@ -62,9 +62,9 @@
       "score": 1.0,
       "missing": [],
       "revisions": 0,
-      "seconds": 24.3,
-      "tool_calls": 13,
-      "tokens": 15636
+      "seconds": 36.8,
+      "tool_calls": 12,
+      "tokens": 15580
     },
     {
       "account_id": "ACC-1002",
@@ -80,10 +80,10 @@
       },
       "score": 1.0,
       "missing": [],
-      "revisions": 0,
-      "seconds": 21.4,
-      "tool_calls": 14,
-      "tokens": 13519
+      "revisions": 1,
+      "seconds": 31.8,
+      "tool_calls": 11,
+      "tokens": 18461
     },
     {
       "account_id": "ACC-1003",
@@ -99,10 +99,10 @@
       },
       "score": 1.0,
       "missing": [],
-      "revisions": 0,
-      "seconds": 18.0,
-      "tool_calls": 12,
-      "tokens": 13411
+      "revisions": 1,
+      "seconds": 33.5,
+      "tool_calls": 8,
+      "tokens": 18752
     }
   ]
 }

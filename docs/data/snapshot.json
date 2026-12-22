@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-22T18:35:37+00:00",
+  "collected_at": "2026-12-22T19:09:24+00:00",
   "nba_standings": {
     "San Antonio Spurs": {
       "team": "San Antonio Spurs",
@@ -609,8 +609,8 @@
         "Brooklyn Nets",
         "San Antonio Spurs"
       ],
-      "get_in_price": 91,
-      "top_price": 3897,
+      "get_in_price": 74,
+      "top_price": 4268,
       "url": "https://www.tickpick.com/buy-brooklyn-nets-vs-san-antonio-spurs-tickets-barclays-center-12-23-26-7pm/8205810/"
     },
     {
@@ -707,8 +707,8 @@
         "Brooklyn Nets",
         "Utah Jazz"
       ],
-      "get_in_price": 17,
-      "top_price": 2253,
+      "get_in_price": 16,
+      "top_price": 2438,
       "url": "https://www.tickpick.com/buy-brooklyn-nets-vs-utah-jazz-tickets-barclays-center-1-6-27-7pm/8205823/"
     },
     {
@@ -736,7 +736,7 @@
         "Houston Rockets"
       ],
       "get_in_price": 38,
-      "top_price": 3603,
+      "top_price": 3734,
       "url": "https://www.tickpick.com/buy-brooklyn-nets-vs-houston-rockets-tickets-barclays-center-1-9-27-6pm/8205832/"
     },
     {
@@ -1166,35 +1166,35 @@
       {
         "url": "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings",
         "status": 200,
-        "at": "2026-12-22T18:35:39+00:00",
+        "at": "2026-12-22T19:09:26+00:00",
         "robots_checked": true,
         "robots": "no robots.txt served (HTTP 403)"
       },
       {
         "url": "https://site.api.espn.com/apis/v2/sports/basketball/wnba/standings?season=2026",
         "status": 200,
-        "at": "2026-12-22T18:35:42+00:00",
+        "at": "2026-12-22T19:09:28+00:00",
         "robots_checked": true,
         "robots": "no robots.txt served (HTTP 403)"
       },
       {
         "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/bkn/schedule",
         "status": 200,
-        "at": "2026-12-22T18:35:44+00:00",
+        "at": "2026-12-22T19:09:31+00:00",
         "robots_checked": true,
         "robots": "no robots.txt served (HTTP 403)"
       },
       {
         "url": "https://www.tickpick.com/nba/brooklyn-nets-tickets/",
         "status": 200,
-        "at": "2026-12-22T18:35:46+00:00",
+        "at": "2026-12-22T19:09:33+00:00",
         "robots_checked": true,
         "robots": "22-line robots.txt, path allowed"
       },
       {
         "url": "https://www.tickpick.com/wnba/new-york-liberty-tickets/",
         "status": 200,
-        "at": "2026-12-22T18:35:49+00:00",
+        "at": "2026-12-22T19:09:37+00:00",
         "robots_checked": true,
         "robots": "22-line robots.txt, path allowed"
       }

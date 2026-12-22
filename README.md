@@ -1,4 +1,7 @@
-# Ticketing Meeting Prep Agent
+# Pregame
+
+**Ticketing Meeting Prep Agent**
+
 
 A LangGraph agent that prepares a ticket sales rep for a client meeting. It reads the client's account, pulls live resale prices and team form for the games that matter to that client, and writes a one-page brief. A verifier checks every figure in the brief against the tool results before the brief is accepted.
 
@@ -9,7 +12,7 @@ Built by Acadia Berry as a working sample for the Brooklyn Sports & Entertainmen
 ## How it works
 
 ```
-START -> agent (LLM) <-> tools -> verify -> END
+START -> agent (LLM) <-> tools -> verify -> cheatsheet -> END
                                     |
                                     +-> ungrounded figures? back to agent (max 2 revisions)
 ```
@@ -19,9 +22,9 @@ START -> agent (LLM) <-> tools -> verify -> END
 | Collector | `agent/collect.py` | Snapshots TickPick resale listings (Nets + Liberty) and ESPN standings, results and attendance into `data/snapshot.json` |
 | Analysis | `agent/analysis.py` | Deterministic: home-game table, demand model (OLS: get-in price ~ opponent win % + weekend + days out), attendance trend |
 | Tools | `agent/tools.py` | `get_account`, `list_home_games`, `get_demand_model`, `get_attendance_trend`, `get_team_form`, `calculate` |
-| Graph | `agent/graph.py` | LangGraph state machine: agent, tool node, grounding verifier, revision loop |
+| Graph | `agent/graph.py` | LangGraph state machine: agent, tool node, grounding verifier, revision loop, then a structured-output cheat sheet node (Pydantic schema) that is grounding-checked too |
 | Evals | `evals/run_evals.py` | 9 deterministic tests (including a negative test that the verifier flags fabricated numbers) + 7 checks per agent run (grounding, tool hygiene, client relevance, structure) |
-| Dashboard | `docs/index.html` | Static GitHub Pages site that reads `docs/data/*.json` |
+| Dashboard | `docs/index.html` | Static GitHub Pages site: per-client cheat sheets (printable), a step-by-step replay of each recorded agent run, market data, evals, data transparency |
 
 ### Design choices
 
@@ -52,6 +55,7 @@ python -m http.server -d docs    # view at localhost:8000
 - Get-in price is building-wide, not section-level, so comparisons to a client's seat price are directional.
 - The data is one snapshot of about 11 Nets home games. A daily collector (cron or Lambda writing to S3) would build a price-movement history and make the model meaningful.
 - Expansion opponents with no prior record are left out of the model fit.
+- The verifier can misread a date written "12-22" as a W-L record. It costs a revision but never lets a bad number through. Fix: treat month-day pairs from tool results as grounded.
 - The verifier checks figures, not qualitative claims. One brief said a group's "first outing went well," which the CRM notes don't support. Next guardrail: an LLM-as-judge pass that compares client claims against the CRM record.
 
 ## What I'd build next

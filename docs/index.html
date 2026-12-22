@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Ticketing Meeting Prep Agent · Acadia Berry</title>
+<title>Pregame · Ticketing Meeting Prep Agent</title>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,6 +89,58 @@ dialog#about p{font-size:15px}
 .stack dd{margin:0;color:var(--ink2)}
 @media(max-width:560px){.stack{grid-template-columns:1fr}.stack dd{margin-bottom:6px}}
 .disclaimer-light{border-left:6px solid var(--ink);background:#f7f7f7;padding:12px 16px;margin:0 0 18px;font-size:14px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.ctl{font:700 13px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:11px 16px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.ctl.ghost{background:transparent;color:var(--ink)}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{border-left:3px solid var(--line);padding:2px 0 14px 16px;position:relative;animation:in .35s ease}
+.feed li::before{content:"";position:absolute;left:-7px;top:6px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.feed li.goal::before{background:var(--ink)}
+.feed li.verify-fail::before{border-color:var(--crit);background:var(--crit)}
+.feed li.verify-pass::before{border-color:var(--good);background:var(--good)}
+.feed .lbl{font:700 11px/1.6 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.feed .say{font-size:15px;margin:2px 0 0}
+.feed .call{margin:6px 0 0;border:1px solid var(--line);background:#fafafa}
+.feed .call summary{cursor:pointer;padding:7px 10px;font:13px ui-monospace,Menlo,monospace;list-style:none}
+.feed .call summary::-webkit-details-marker{display:none}
+.feed .call summary .ok{color:var(--good);font-family:var(--body);margin-left:6px}
+.feed .call pre{margin:0;padding:8px 10px;border-top:1px solid var(--line);font:11.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto;color:#333}
+.feed .flag{color:var(--crit);font-weight:700}
+.feed details.draft summary{cursor:pointer;font-size:14px;color:var(--ink2)}
+.feed details.draft .brief{border:1px dashed var(--line);padding:12px;margin-top:6px;opacity:.75}
+.thinking{color:var(--ink2);font-size:14px;padding:0 0 12px 19px}
+.thinking::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#brief:not(:empty){border-top:2px solid var(--ink);padding-top:18px;margin-top:6px}
+.tagline{font:700 clamp(15px,1.8vw,20px)/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#cbcbcb;margin:-6px 0 0}
+.views{display:flex;border-bottom:2px solid var(--ink);margin:4px 0 18px}
+.view{font:700 13px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:12px 16px;border:0;background:transparent;color:var(--ink2);cursor:pointer;margin-bottom:-2px;border-bottom:4px solid transparent}
+.view[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.sheet{padding:0}
+.sheet .top{background:#0c0c0c;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.sheet .who{font:800 24px/1.1 var(--display);text-transform:uppercase}
+.sheet .whosub{font-size:13px;color:#bdbdbd;margin-top:4px}
+.sheet .goal{font:500 17px/1.35 var(--display);max-width:560px}
+.sheet .goal small{display:block;font:700 11px/1.6 var(--display);letter-spacing:.1em;color:#9a9a9a;text-transform:uppercase}
+.sheet .body{padding:20px 22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:20px}
+.fact{background:#fff;padding:12px 14px}
+.fact span{display:block;font:700 11px/1.5 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.fact b{font:700 18px/1.25 var(--display)}
+.lead{border-left:6px solid var(--ink);padding:4px 0 4px 16px;margin:0 0 20px}
+.lead small,.blk h4{display:block;font:700 12px/1.5 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 4px}
+.lead p{font:500 19px/1.35 var(--display);margin:0}
+.blk{margin-bottom:20px}
+.blk ul{margin:0;padding-left:18px}.blk li{margin:4px 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+.blk.avoid h4{color:var(--crit)}
+.next{background:var(--band);padding:14px 16px;font-size:15px}
+.next b{font:700 12px/1.5 var(--display);letter-spacing:.08em;text-transform:uppercase;margin-right:8px}
+.sheetfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+@media print{body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#sheet{position:absolute;left:0;top:0;width:100%;border:0}.noprint{display:none!important}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -100,7 +152,8 @@ dialog#about p{font-size:15px}
     <h3 id="aboutTitle">How it's built</h3>
     <p>A LangGraph agent that prepares a ticket sales rep for a client meeting. It reads the client's account, pulls live resale prices and team form for the games that matter to that client, and writes a one-page brief. A verifier then checks that every figure in the brief came from a tool result. An independent portfolio project by Acadia Berry.</p>
     <dl class="stack">
-      <dt>Orchestration</dt><dd>LangGraph state machine: agent node, tool node, grounding verifier, revision loop (max 2)</dd>
+      <dt>Orchestration</dt><dd>LangGraph state machine: agent node, tool node, grounding verifier, revision loop (max 2), then a cheat sheet node</dd>
+      <dt>Cheat sheet</dt><dd>Structured output (Pydantic schema) condensed from the verified brief, then grounding-checked again</dd>
       <dt>Model</dt><dd>Claude Sonnet 5.5 via the Anthropic API through <code>langchain-anthropic</code>. Same graph runs on Amazon Bedrock with <code>MODEL_PROVIDER=bedrock</code></dd>
       <dt>Tools</dt><dd>Six read-only Python tools: CRM lookup, home games with live prices, demand model, attendance, team form, and a safe calculator (AST-parsed, arithmetic only)</dd>
       <dt>Guardrail</dt><dd>Every dollar amount, percentage and W-L record in a draft must appear in a tool result from the same run, or the draft is sent back</dd>
@@ -112,10 +165,11 @@ dialog#about p{font-size:15px}
     <p class="note" style="margin-bottom:0"><a href="https://github.com/cadyberry/ticketing-agent">Code, prompts and evals on GitHub</a> · <a href="#transparency" id="aboutData">Data transparency</a></p>
   </dialog>
   <div class="wrap">
-    <h1>Ticketing Meeting<br>Prep Agent</h1>
+    <h1>Pregame</h1>
+    <p class="tagline">Ticketing Meeting Prep Agent</p>
     <p class="meta" id="meta"></p>
     <div class="btns">
-      <a class="btn" href="#briefs">See the briefs</a>
+      <a class="btn" href="#briefs">Client cheat sheets</a>
       <a class="btn" href="#transparency">Data transparency</a>
       <a class="btn" href="https://github.com/cadyberry/ticketing-agent">View the code</a>
     </div>
@@ -123,22 +177,26 @@ dialog#about p{font-size:15px}
 </header>
 
 <main>
-<section>
-  <div class="wrap">
-    <h2>Why this agent</h2>
-    <p class="sub">The BSE AI Engineer posting lists this agent as an example workflow, under "Agent Development for Business Workflows":</p>
-    <blockquote style="margin:0;border-left:6px solid var(--ink);padding:6px 0 6px 18px;font:500 clamp(18px,2.2vw,24px)/1.35 var(--display);max-width:860px">"A Ticketing Meeting Preparation Agent that gathers relevant sales insights, CRM data, and historical context to help ticketing teams prepare for client meetings."</blockquote>
-    <p class="note" style="margin-top:12px">Source: <a href="https://www.linkedin.com/jobs/view/4497258109">AI Engineer, Brooklyn Sports &amp; Entertainment (LinkedIn job posting)</a>. The posting also names LangGraph, Amazon Bedrock, Salesforce integrations, tool-calling and evaluation pipelines. Each of those maps to a part of this build.</p>
-  </div>
-</section>
-
 <section class="band" id="briefs">
   <div class="wrap">
-    <h2>Meeting briefs</h2>
-    <p class="sub">One brief per sample account, written by the agent from live data. Pick an account to see its brief, the verifier's result, and every step the agent took.</p>
+    <h2>Client cheat sheets</h2>
+    <p class="sub">Pick a client. The cheat sheet is the one screen a rep keeps open on the call. Switch to <b>Watch the agent work</b> to replay the real run that produced it, step by step, ending in the full brief.</p>
     <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="grid">
-      <div class="card brief" id="brief"></div>
+    <div class="views" role="tablist">
+      <button class="view" id="vSheet" aria-selected="true">Cheat sheet</button>
+      <button class="view" id="vReplay" aria-selected="false">Watch the agent work</button>
+    </div>
+    <div class="card sheet" id="sheet"></div>
+    <div class="grid" id="replayView" hidden>
+      <div class="card" id="player">
+        <div class="controls">
+          <button class="ctl" id="playBtn">&#9654; Play replay</button>
+          <button class="ctl ghost" id="skipBtn">Skip to brief</button>
+          <span class="note" id="replayNote"></span>
+        </div>
+        <ol class="feed" id="feed" aria-live="polite"></ol>
+        <div class="brief" id="brief"></div>
+      </div>
       <div>
         <div class="card">
           <div id="verdict" style="margin-bottom:16px"></div>
@@ -146,7 +204,7 @@ dialog#about p{font-size:15px}
           <div class="note" id="crmnote"></div>
         </div>
         <div class="card" style="margin-top:18px">
-          <p class="panel-title">Agent trace</p>
+          <p class="panel-title">Run summary</p>
           <ul class="trace" id="trace"></ul>
         </div>
       </div>
@@ -157,10 +215,10 @@ dialog#about p{font-size:15px}
 <section>
   <div class="wrap">
     <h2>How it works</h2>
-    <p class="sub">A LangGraph state machine with a guardrail between the draft and the rep.</p>
+    <p class="sub">A LangGraph state machine with a guardrail between the draft and the rep, then a structured cheat sheet.</p>
     <div class="card">
       <div class="flow">
-        <span class="n">Agent (LLM)</span><span class="a">&#8644;</span><span class="n">Tools</span><span class="a">&#8594;</span><span class="n">Verify</span><span class="a">&#8594;</span><span class="n">Brief</span>
+        <span class="n">Agent (LLM)</span><span class="a">&#8644;</span><span class="n">Tools</span><span class="a">&#8594;</span><span class="n">Verify</span><span class="a">&#8594;</span><span class="n">Brief</span><span class="a">&#8594;</span><span class="n">Cheat sheet</span>
         <span class="a" style="margin-left:6px">If a figure fails, the draft goes back to the agent with a list of what to fix (max 2 revisions).</span>
       </div>
       <ul class="note" style="margin:18px 0 0;padding-left:18px">
@@ -263,6 +321,7 @@ dialog#about p{font-size:15px}
       <li>One snapshot, about 11 Nets home games. The demand model shows direction, not a forecast. A daily collector would turn it into a price-movement series.</li>
       <li>Expansion opponents with no prior record are left out of the model fit.</li>
       <li>The verifier checks figures (dollar amounts, percentages, W-L records), not qualitative claims. In one brief the model wrote that a group's "first outing went well," which isn't in the CRM notes. The next guardrail I'd add is an LLM-as-judge check that compares claims about the client against the CRM record.</li>
+      <li>The verifier can misread a date written as "12-22" as a W-L record. That costs a revision (two of the recorded runs show it) but can never let a bad number through. The fix is to treat month-day pairs found in tool results as grounded.</li>
     </ul>
     <p>Team names are used only to identify games. No logos or other brand assets are used.</p>
     <p>Built by Acadia Berry · <a href="https://github.com/cadyberry/ticketing-agent">github.com/cadyberry/ticketing-agent</a></p>
@@ -288,10 +347,122 @@ Promise.all(["briefs","market","crm","evals","snapshot"].map(n => fetch(`data/${
   const accts = Object.fromEntries(crm.accounts.map(a => [a.id, a]));
 
   // ---- briefs
+
+
+  // ---- cheat sheet
+  function renderSheet(r, a){
+    const c = r.cheatsheet || {}, chk = c._check || {};
+    const sig = {}; [...market.nets_home_games, ...market.liberty_home_games].forEach(g => sig[g.date.slice(5).replace(/^0/,"").replace("-0","/").replace("-","/")] = g);
+    const games = (c.games || []).map(g => {
+      const md = (g.date.match(/(\d{1,2})\/(\d{1,2})/) || []).slice(1).join("/"), m = sig[md];
+      const dot = m && m.signal ? `<span class="dot" style="background:${SIG[m.signal]}" title="${SIGLABEL[m.signal]}"></span>${m.signal}` : "";
+      return `<tr><td><b>${esc(g.date)}</b></td><td>${esc(g.opponent)}</td><td class="num">${esc(g.get_in)}</td><td>${dot}</td><td>${esc(g.why)}</td></tr>`;
+    }).join("");
+    const li = xs => (xs || []).map(x => `<li>${esc(x)}</li>`).join("");
+    $("sheet").innerHTML = `
+      <div class="top">
+        <div><div class="who">${esc(a.name)}</div><div class="whosub">${esc(a.type)} · ${esc(a.plan)} · sample CRM record</div></div>
+        <div class="goal"><small>Goal of this call</small>${esc(c.goal || "")}</div>
+      </div>
+      <div class="body">
+        <div class="facts">${(c.key_facts || []).map(f => `<div class="fact"><span>${esc(f.label)}</span><b>${esc(f.value)}</b></div>`).join("")}</div>
+        <div class="lead"><small>Lead with</small><p>${esc(c.lead_with || "")}</p></div>
+        ${games ? `<div class="blk"><h4>Games to pitch · live resale get-in</h4><table class="data"><tr><th>Date</th><th>Opponent</th><th class="num">Get-in</th><th>Signal</th><th>Why</th></tr>${games}</table></div>` : ""}
+        <div class="three">
+          <div class="blk"><h4>Say</h4><ul>${li(c.say)}</ul></div>
+          <div class="blk"><h4>Ask</h4><ul>${li(c.ask)}</ul></div>
+          <div class="blk avoid"><h4>Don't say or promise</h4><ul>${li(c.avoid)}</ul></div>
+        </div>
+        <div class="next"><b>Next step</b>${esc(c.next_step || "")}</div>
+        <div class="sheetfoot">
+          <span class="note">${chk.passed ? `<span class="pass">&#10003;</span> All ${chk.figures_checked} figures verified against live data` : `<span class="fail">&#10007;</span> Unverified: ${(chk.ungrounded||[]).join(", ")}`} · prices as of ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
+          <span class="noprint"><button class="ctl ghost" onclick="window.print()">Print / save PDF</button> <button class="ctl ghost" onclick="document.getElementById('vReplay').click()">How the agent built this</button></span>
+        </div>
+      </div>`;
+  }
+  function setView(v){
+    $("vSheet").setAttribute("aria-selected", v === "sheet"); $("vReplay").setAttribute("aria-selected", v === "replay");
+    $("sheet").hidden = v !== "sheet"; $("replayView").hidden = v !== "replay";
+  }
+  $("vSheet").onclick = () => setView("sheet");
+  $("vReplay").onclick = () => setView("replay");
+
+  // ---- replay of a recorded run
+  const esc = t => String(t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const pretty = out => { try { return JSON.stringify(JSON.parse(out), null, 1); } catch { return out; } };
+  const argstr = a => Object.entries(a).map(([k,v]) => `${k}=${JSON.stringify(v)}`).join(", ");
+  function buildSteps(r){
+    const steps = [{kind:"goal", t:0, html:`<div class="lbl">Rep asks</div><p class="say">"Prepare me for my meeting with account ${r.account_id}."</p>`}];
+    let pending = [], draftN = 0;
+    r.trace.forEach((e, i) => {
+      if (e.node === "agent"){
+        if (e.thought) steps.push({kind:"think", t:e.t, html:`<div class="lbl">Agent plans</div><p class="say">${esc(e.thought)}</p>`});
+        pending = (e.tool_calls || []).map(c => ({...c, t:e.t}));
+        if (e.draft){ draftN++; steps.push({kind:"draft", t:e.t, n:draftN, text:e.draft}); }
+      } else if (e.node === "tools"){
+        const res = e.tool_results || [];
+        const calls = pending.map((c, j) => {
+          const o = res[j] || {};
+          return `<details class="call"><summary>${esc(c.name)}(${esc(argstr(c.args))})<span class="ok">${o.ok === false ? "✗ error" : "✓"}</span></summary><pre>${esc(pretty(o.output || ""))}</pre></details>`;
+        }).join("");
+        steps.push({kind:"tools", t:e.t, html:`<div class="lbl">Tool calls (${pending.length})</div>${calls}`});
+        pending = [];
+      } else if (e.node === "cheatsheet"){
+        const c = e.cheatsheet_check || {};
+        steps.push({kind:"verify-pass", t:e.t, html:`<div class="lbl">Cheat sheet</div><p class="say">Condensed the verified brief into a structured on-call sheet (Pydantic schema). ${c.passed ? `<span class="pass">&#10003;</span> All ${c.figures_checked} figures re-verified.` : `<span class="flag">&#10007;</span> Unverified: ${(c.ungrounded||[]).join(", ")}`}</p>`});
+      } else if (e.node === "verify"){
+        const v = e.verification || {};
+        steps.push(v.passed
+          ? {kind:"verify-pass", t:e.t, html:`<div class="lbl">Verifier</div><p class="say"><span class="pass">&#10003; Passed.</span> All ${v.figures_checked} figures in the draft were found in the tool results.</p>`}
+          : {kind:"verify-fail", t:e.t, html:`<div class="lbl">Verifier</div><p class="say"><span class="flag">&#10007; Sent back.</span> Ungrounded: <code>${(v.ungrounded||[]).map(esc).join("</code> <code>")}</code></p><p class="note" style="margin:4px 0 0">Feedback to the agent: "${esc((e.feedback||"").split(". Then")[0])}."</p>`});
+      }
+    });
+    // drafts that were sent back render collapsed; the last draft is the final brief
+    const lastDraft = steps.filter(s => s.kind === "draft").pop();
+    steps.forEach(s => { if (s.kind === "draft" && s !== lastDraft)
+      s.html = `<div class="lbl">Agent drafts</div><details class="draft"><summary>Draft ${s.n} (rejected, click to view)</summary><div class="brief">${marked.parse(s.text)}</div></details>`;
+      else if (s === lastDraft) s.html = `<div class="lbl">Agent drafts</div><p class="say">Draft ${s.n} written. Sending it to the verifier.</p>`; });
+    return steps;
+  }
+  let timer = null, run = null;
+  function setupReplay(r){
+    clearTimeout(timer); run = {r, steps: buildSteps(r), i: 0, playing: false};
+    $("feed").innerHTML = ""; $("brief").innerHTML = "";
+    $("playBtn").innerHTML = "&#9654; Play replay";
+    const when = new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+    $("replayNote").textContent = `Recorded run, ${when} · ${r.seconds}s real time, shown at 3x`;
+  }
+  function addStep(s){
+    const li = document.createElement("li"); li.className = s.kind; li.innerHTML = s.html; $("feed").append(li);
+  }
+  function finish(){
+    run.playing = false; $("playBtn").innerHTML = "&#8635; Replay again";
+    document.querySelector(".thinking")?.remove();
+    $("brief").innerHTML = marked.parse(run.r.brief || "_No brief produced._");
+  }
+  function tick(){
+    document.querySelector(".thinking")?.remove();
+    if (run.i >= run.steps.length) return finish();
+    const s = run.steps[run.i++]; addStep(s);
+    const next = run.steps[run.i];
+    if (!next) return finish();
+    const th = document.createElement("div"); th.className = "thinking";
+    th.textContent = next.kind === "tools" ? "Running tools" : next.kind.startsWith("verify") ? "Verifying" : "Agent is working";
+    $("feed").after(th);
+    const gap = Math.min(Math.max((next.t - s.t) * 1000 / 3, 500), 2600);
+    timer = setTimeout(tick, gap);
+  }
+  $("playBtn").onclick = () => {
+    if (run.playing){ clearTimeout(timer); run.playing = false; $("playBtn").innerHTML = "&#9654; Resume"; document.querySelector(".thinking")?.remove(); return; }
+    if (run.i >= run.steps.length){ setupReplay(run.r); }
+    run.playing = true; $("playBtn").innerHTML = "&#10074;&#10074; Pause"; tick();
+  };
+  $("skipBtn").onclick = () => { clearTimeout(timer); while (run.i < run.steps.length) addStep(run.steps[run.i++]); finish(); };
   function show(i){
     const r = briefs[i], a = accts[r.account_id], v = r.verification || {};
     [...$("tabs").children].forEach((b,j) => b.setAttribute("aria-selected", j === i));
-    $("brief").innerHTML = marked.parse(r.brief || "_No brief produced._");
+    setupReplay(r);
+    renderSheet(r, a);
     $("verdict").innerHTML = v.passed
       ? `<span class="badge pass">&#10003; Verifier passed</span><div class="note" style="margin-top:6px">${v.figures_checked} figures checked against tool results${v.revision ? `, after ${v.revision} revision${v.revision>1?"s":""}` : ", first draft"}</div>`
       : `<span class="badge fail">&#10007; Verifier flagged ${v.ungrounded?.length || 0}</span><div class="note" style="margin-top:6px">Ungrounded: ${(v.ungrounded||[]).join(", ")}</div>`;
@@ -304,6 +475,7 @@ Promise.all(["briefs","market","crm","evals","snapshot"].map(n => fetch(`data/${
       let body = `<span class="node">${e.node}</span>`;
       if (e.tool_calls?.length) body += " → " + e.tool_calls.map(c => `<code>${c.name}</code>`).join(" ");
       else if (e.node === "agent") body += " → draft brief";
+      if (e.cheatsheet_check) body += e.cheatsheet_check.passed ? " → verified" : " → flagged";
       if (e.tool_results) body += " " + e.tool_results.map(t => t.ok ? "✓" : "✗").join("");
       if (e.verification) body += e.verification.passed ? " → pass" : ` → ${e.verification.ungrounded.length} ungrounded`;
       return `<li><span class="t">${e.t}s</span><span>${body}</span></li>`;

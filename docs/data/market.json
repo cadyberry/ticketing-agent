@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-22T18:35:37+00:00",
+  "collected_at": "2026-12-22T19:09:24+00:00",
   "nets_record": "11-18",
   "nets_streak": "W2",
   "nets_last10": "6-4",
@@ -17,11 +17,11 @@
       "opponent_record": "25-6",
       "opponent_win_pct": 0.806,
       "opponent_rank": 1,
-      "get_in_price": 91,
-      "top_price": 3897,
+      "get_in_price": 74,
+      "top_price": 4268,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-san-antonio-spurs-tickets-barclays-center-12-23-26-7pm/8205810/",
-      "predicted_get_in": 64.31,
-      "residual": 26.69,
+      "predicted_get_in": 55.44,
+      "residual": 18.56,
       "signal": "hot"
     },
     {
@@ -40,8 +40,8 @@
       "get_in_price": 48,
       "top_price": 2065,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-new-orleans-pelicans-tickets-barclays-center-12-26-26-6pm/8205815/",
-      "predicted_get_in": 50.14,
-      "residual": -2.14,
+      "predicted_get_in": 47.28,
+      "residual": 0.72,
       "signal": "normal"
     },
     {
@@ -57,11 +57,11 @@
       "opponent_record": "7-23",
       "opponent_win_pct": 0.233,
       "opponent_rank": 27,
-      "get_in_price": 17,
-      "top_price": 2253,
+      "get_in_price": 16,
+      "top_price": 2438,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-utah-jazz-tickets-barclays-center-1-6-27-7pm/8205823/",
-      "predicted_get_in": 26.49,
-      "residual": -9.49,
+      "predicted_get_in": 24.45,
+      "residual": -8.45,
       "signal": "soft"
     },
     {
@@ -80,8 +80,8 @@
       "get_in_price": 23,
       "top_price": 3103,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-miami-heat-tickets-barclays-center-1-7-27-7pm/8205827/",
-      "predicted_get_in": 42.48,
-      "residual": -19.48,
+      "predicted_get_in": 37.45,
+      "residual": -14.45,
       "signal": "soft"
     },
     {
@@ -98,10 +98,10 @@
       "opponent_win_pct": 0.724,
       "opponent_rank": 4,
       "get_in_price": 38,
-      "top_price": 3603,
+      "top_price": 3734,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-houston-rockets-tickets-barclays-center-1-9-27-6pm/8205832/",
-      "predicted_get_in": 51.33,
-      "residual": -13.33,
+      "predicted_get_in": 48.04,
+      "residual": -10.04,
       "signal": "soft"
     },
     {
@@ -120,8 +120,8 @@
       "get_in_price": 17,
       "top_price": 2760,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-chicago-bulls-tickets-barclays-center-1-20-27-7pm/8205847/",
-      "predicted_get_in": 16.98,
-      "residual": 0.02,
+      "predicted_get_in": 16.5,
+      "residual": 0.5,
       "signal": "normal"
     },
     {
@@ -140,8 +140,8 @@
       "get_in_price": 15,
       "top_price": 3163,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-cleveland-cavaliers-tickets-barclays-center-1-21-27-7pm/8205843/",
-      "predicted_get_in": 16.53,
-      "residual": -1.53,
+      "predicted_get_in": 16.12,
+      "residual": -1.12,
       "signal": "normal"
     },
     {
@@ -160,8 +160,8 @@
       "get_in_price": 24,
       "top_price": 2741,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-toronto-raptors-tickets-barclays-center-1-23-27-6pm/8205851/",
-      "predicted_get_in": 23.95,
-      "residual": 0.05,
+      "predicted_get_in": 25.55,
+      "residual": -1.55,
       "signal": "normal"
     },
     {
@@ -180,8 +180,8 @@
       "get_in_price": 23,
       "top_price": 6129,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-miami-heat-tickets-barclays-center-1-25-27-7pm/8205856/",
-      "predicted_get_in": 21.52,
-      "residual": 1.48,
+      "predicted_get_in": 20.12,
+      "residual": 2.88,
       "signal": "normal"
     },
     {
@@ -200,8 +200,8 @@
       "get_in_price": 15,
       "top_price": 2224,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-phoenix-suns-tickets-barclays-center-1-27-27-7pm/8205858/",
-      "predicted_get_in": 12.69,
-      "residual": 2.31,
+      "predicted_get_in": 12.91,
+      "residual": 2.09,
       "signal": "normal"
     },
     {
@@ -220,18 +220,18 @@
       "get_in_price": 23,
       "top_price": 2835,
       "source_url": "https://www.tickpick.com/buy-brooklyn-nets-vs-los-angeles-clippers-tickets-barclays-center-1-29-27-7pm/8205861/",
-      "predicted_get_in": 7.58,
-      "residual": 15.42,
+      "predicted_get_in": 12.13,
+      "residual": 10.87,
       "signal": "hot"
     }
   ],
   "demand_model": {
     "n": 11,
-    "r_squared": 0.683,
-    "intercept": 35.22,
-    "per_10pct_opp_win": 3.75,
-    "weekend_premium": 9.9,
-    "per_day_out": -1.16,
+    "r_squared": 0.739,
+    "intercept": 31.77,
+    "per_10pct_opp_win": 3.06,
+    "weekend_premium": 11.48,
+    "per_day_out": -0.96,
     "formula": "get_in_price ~ opponent_win_pct + weekend + days_out"
   },
   "attendance": {

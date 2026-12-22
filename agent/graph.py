@@ -1,6 +1,6 @@
 """Ticketing Meeting Preparation Agent (LangGraph).
 
-Graph:  agent <-> tools  ->  verify  -> (revise -> agent) | END
+Graph:  agent <-> tools  ->  verify  -> (revise -> agent) | cheatsheet -> END
 
 - agent:  LLM with tool access. Plans, calls tools, drafts the brief.
 - tools:  executes tool calls (see tools.py).
@@ -8,6 +8,9 @@ Graph:  agent <-> tools  ->  verify  -> (revise -> agent) | END
           draft must appear in a tool result from this run. If not, the
           draft goes back to the agent with the list of ungrounded figures
           (max MAX_REVISIONS times).
+- cheatsheet: once the brief passes, a structured-output call condenses it
+          into a one-screen on-call sheet (Pydantic schema), and the same
+          grounding check runs on the sheet.
 
 Model provider is swappable: Anthropic API by default, Amazon Bedrock with
 MODEL_PROVIDER=bedrock (same graph, same tools).
@@ -43,6 +46,8 @@ Rules:
 - Every number you write must come from a tool result. For any derived number (totals, differences, percentages) call `calculate` first.
 - get_in_price is the cheapest resale seat in the building, not the client's section. Say so when comparing to what they pay.
 - CRM data is sample data; market data is live. Do not invent client facts.
+- Before each round of tool calls, write one short sentence saying what you are checking and why. This is shown to the rep as your working notes.
+- When you write the brief, output only the brief, starting with its first heading.
 - Be specific and brief. No filler. No em dashes."""
 
 
@@ -50,6 +55,53 @@ class State(TypedDict):
     messages: Annotated[list, add_messages]
     revisions: int
     verification: dict
+    cheatsheet: dict
+
+
+# ---------- cheat sheet: structured, on-call summary of a verified brief ----------
+from pydantic import BaseModel, Field  # noqa: E402
+
+
+class Fact(BaseModel):
+    label: str = Field(description="2-4 word label, e.g. 'Renewal date'")
+    value: str = Field(description="short value, copied from the brief")
+
+
+class Game(BaseModel):
+    date: str = Field(description="e.g. 'Sat 1/9'")
+    opponent: str
+    get_in: str = Field(description="get-in price as written in the brief, e.g. '$38'")
+    why: str = Field(description="under 12 words")
+
+
+class CheatSheet(BaseModel):
+    goal: str = Field(description="the single goal of this call, under 15 words")
+    key_facts: list[Fact] = Field(description="4-6 facts the rep must not get wrong")
+    lead_with: str = Field(description="the opening pitch, one sentence")
+    games: list[Game] = Field(description="0-3 games to pitch")
+    say: list[str] = Field(description="3-4 short lines the rep can say verbatim")
+    ask: list[str] = Field(description="1-2 questions to ask the client")
+    avoid: list[str] = Field(description="2-3 things not to say or promise")
+    next_step: str = Field(description="the concrete close or follow-up, one sentence")
+
+
+CHEAT_PROMPT = """Condense this verified meeting brief into a cheat sheet a rep can glance at mid-call.
+Copy every number exactly as it appears in the brief. Add no new facts or numbers. Be terse. No em dashes.
+
+BRIEF:
+{brief}"""
+
+
+def cheatsheet_node(state: State):
+    brief = clean_brief(_text(state["messages"][-1].content))
+    llm = make_llm().with_structured_output(CheatSheet)
+    sheet = llm.invoke(CHEAT_PROMPT.format(brief=brief)).model_dump()
+    # same grounding rule as the brief: every figure must trace to a tool result
+    ev = _evidence(state["messages"])
+    figs = sorted(set(_FIG.findall(json.dumps(sheet))))
+    bad = [f for f in figs if _norm(f) not in ev]
+    sheet["_check"] = {"figures_checked": len(figs), "ungrounded": bad, "passed": not bad}
+    return {"cheatsheet": sheet}
 
 
 def make_llm():
@@ -136,8 +188,10 @@ def route_after_agent(state: State):
 
 def route_after_verify(state: State):
     v = state["verification"]
-    return "agent" if not v["passed"] and v["revision"] < MAX_REVISIONS and \
-        isinstance(state["messages"][-1], HumanMessage) else END
+    if not v["passed"] and v["revision"] < MAX_REVISIONS and \
+            isinstance(state["messages"][-1], HumanMessage):
+        return "agent"
+    return "cheatsheet" if v["passed"] else END
 
 
 def build_graph():
@@ -145,10 +199,13 @@ def build_graph():
     g.add_node("agent", agent_node)
     g.add_node("tools", ToolNode(TOOLS))
     g.add_node("verify", verify_node)
+    g.add_node("cheatsheet", cheatsheet_node)
     g.add_edge(START, "agent")
     g.add_conditional_edges("agent", route_after_agent, {"tools": "tools", "verify": "verify"})
     g.add_edge("tools", "agent")
-    g.add_conditional_edges("verify", route_after_verify, {"agent": "agent", END: END})
+    g.add_conditional_edges("verify", route_after_verify,
+                            {"agent": "agent", "cheatsheet": "cheatsheet", END: END})
+    g.add_edge("cheatsheet", END)
     return g.compile()
 
 
@@ -156,7 +213,7 @@ def run(account_id: str) -> dict:
     """Run the agent for one account and return brief + full trace."""
     graph = build_graph()
     t0 = time.time()
-    trace, brief, verification = [], "", {}
+    trace, brief, verification, sheet = [], "", {}, {}
     init = {"messages": [SystemMessage(SYSTEM),
                          HumanMessage(f"Prepare me for my meeting with account {account_id}.")],
             "revisions": 0, "verification": {}}
@@ -167,21 +224,30 @@ def run(account_id: str) -> dict:
                 if isinstance(m, AIMessage):
                     entry.setdefault("tool_calls", []).extend(
                         {"name": c["name"], "args": c["args"]} for c in m.tool_calls)
+                    said = _text(m.content).strip()
                     if not m.tool_calls:
-                        brief = clean_brief(_text(m.content))
+                        brief = clean_brief(said)
+                        entry["draft"] = brief  # each draft, so revisions are visible in replay
+                    elif said:
+                        entry["thought"] = said  # the agent's stated plan before acting
                     u = m.usage_metadata or {}
                     entry["tokens_in"] = u.get("input_tokens")
                     entry["tokens_out"] = u.get("output_tokens")
                 elif isinstance(m, ToolMessage):
                     ok = '"error"' not in str(m.content)[:200]
                     entry.setdefault("tool_results", []).append(
-                        {"name": m.name, "ok": ok, "chars": len(str(m.content))})
+                        {"name": m.name, "ok": ok, "chars": len(str(m.content)),
+                         "output": str(m.content)[:2000]})
                 elif isinstance(m, HumanMessage):
                     entry["feedback"] = m.content
+            if update and "cheatsheet" in update:
+                sheet = update["cheatsheet"]
+                entry["cheatsheet_check"] = sheet.get("_check")
             if update and "verification" in update:
                 entry["verification"] = verification = update["verification"]
             trace.append(entry)
     return {"account_id": account_id, "brief": brief, "verification": verification,
+            "cheatsheet": sheet,
             "trace": trace, "seconds": round(time.time() - t0, 1),
             "tokens_in": sum(e.get("tokens_in") or 0 for e in trace),
             "tokens_out": sum(e.get("tokens_out") or 0 for e in trace),
