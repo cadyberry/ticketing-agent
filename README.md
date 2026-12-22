@@ -27,6 +27,7 @@ START -> agent <-> tools
 | Graph | `agent/graph.py` | LangGraph state machine: agent (tool budget, retries), tool node, deterministic figure verifier, Haiku claim judge, structured-output cheat sheet (re-verified), `interrupt()` approval gate, CRM write. Checkpointed with `MemorySaver` |
 | Evals | `evals/run_evals.py` | 12 deterministic tests (fabrication negative test, ISO-date handling, fail-closed routing, tool budget) + 10 checks per run over 3 trials per client + red-team cases (prompt injection in CRM notes, unknown account) |
 | Dashboard | `docs/index.html` | Static GitHub Pages site: per-client cheat sheets (printable), a step-by-step replay of each recorded agent run, market data, evals, data transparency |
+| Call mode | `docs/index.html` | On-call copilot: speech (browser recognizer) or typing. Claude Haiku 5.5 (structured JSON output, user's own key, SDK loaded only when enabled) or a rules parser turns what the client said into constraints; the browser recomputes fitting games, totals and the next line to say from the snapshot. The model never produces a number |
 
 ### Design choices
 
