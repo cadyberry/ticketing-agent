@@ -185,9 +185,10 @@ dialog#about p{font-size:15px}
 @media print{.ticket::before,.ticket::after{display:none}}
 .facts{display:flex!important;flex-wrap:wrap}.fact{flex:1 1 170px}
 .next b{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
-.archgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.archgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
 @media(max-width:860px){.archgrid{grid-template-columns:1fr}}
-.decisions{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 28px;margin-top:22px}
+.decisions{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 28px;margin-top:22px}
+@media(max-width:960px){.decisions{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.decisions{grid-template-columns:1fr}}
 .decisions h4{font:700 18px/1.2 var(--display);margin:0 0 6px}
 .decisions p{margin:0;font-size:15px;color:#333;max-width:62ch}
@@ -203,6 +204,13 @@ details.code pre{margin:0;padding:14px 18px;border-top:1px solid var(--line);fon
 .viewtoggle button[aria-checked=true]{background:#f0b37e;color:#000}
 .viewtoggle button:focus-visible,.about-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 body[data-view=rep] .tech-only,body[data-view=tech] .rep-only{display:none!important}
+.evstats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:0 0 18px}
+@media(max-width:900px){.evstats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.evstats{grid-template-columns:repeat(2,1fr)}}
+.evstats div{border-top:3px solid var(--rust);padding-top:8px}
+.evstats b{display:block;font:700 24px/1.1 var(--display)}
+.evstats span{font-size:13px;color:#555}
+.data th.num{text-align:right}
 </style>
 </head>
 <body data-view="rep">
@@ -216,11 +224,12 @@ body[data-view=rep] .tech-only,body[data-view=tech] .rep-only{display:none!impor
     <h3 id="aboutTitle">How it's built</h3>
     <p>LangGraph agent that preps a ticket rep for a client meeting. Every figure is verified against tool output. By Acadia Berry.</p>
     <dl class="stack">
-      <dt>Graph</dt><dd>agent &#8644; tools &rarr; verify &rarr; cheatsheet</dd>
+      <dt>Graph</dt><dd>agent &#8644; tools &rarr; verify &rarr; judge &rarr; cheatsheet &rarr; approve &rarr; log</dd>
       <dt>Model</dt><dd>Claude Sonnet 5.5; Bedrock via <code>MODEL_PROVIDER</code></dd>
       <dt>Tools</dt><dd>6 read-only, incl. AST-restricted <code>calculate</code></dd>
       <dt>Output</dt><dd>Markdown brief + Pydantic cheat sheet</dd>
-      <dt>Evals</dt><dd>9 unit tests, 8 checks per run</dd>
+      <dt>Guardrails</dt><dd>Figure grounding, Haiku claim judge, injection check, human approval on writes</dd>
+      <dt>Evals</dt><dd>12 unit tests; 3 trials per client; red-team cases</dd>
       <dt>Data</dt><dd>TickPick JSON-LD, ESPN API, sample CRM</dd>
       <dt>Front end</dt><dd>Static HTML/JS on GitHub Pages</dd>
     </dl>
@@ -283,7 +292,7 @@ body[data-view=rep] .tech-only,body[data-view=tech] .rep-only{display:none!impor
     <div class="archgrid">
       <div class="card">
         <div id="graphsvg"></div>
-        <p class="note" style="margin:10px 0 0">From the compiled graph. Dashed = conditional.</p>
+        <p class="note" style="margin:10px 0 0">From the compiled graph. Dashed = conditional. Rust = guardrail, outlined = human.</p>
       </div>
       <div class="card">
         <p class="panel-title">Cost by node</p>
@@ -294,20 +303,22 @@ body[data-view=rep] .tech-only,body[data-view=tech] .rep-only{display:none!impor
 
     <div class="decisions">
       <div><h4>No generated numbers</h4><p>Figures come from tools; math goes through an AST-restricted <code>calculate</code> (<span id="calcavg"></span> calls/run).</p></div>
-      <div><h4>Fails closed</h4><p>Each <code>$</code>, <code>%</code> and W-L must match that run's tool output. <span id="maxrev"></span> misses and the run ends unshipped. <code id="vpat" hidden></code></p></div>
-      <div><h4>Sheet is re-verified</h4><p>Pydantic structured output from the verified brief, then the same check.</p></div>
-      <div><h4>Read-only tools</h4><p>No side effects. Writes would sit behind <code>interrupt()</code>.</p></div>
+      <div><h4>Two-layer grounding</h4><p>Deterministic check on every <code>$</code>, <code>%</code> and W-L, then a <span id="judgemodel"></span> judge on every claim about the client. Shared budget of <span id="maxrev"></span> revisions. <code id="vpat" hidden></code></p></div>
+      <div><h4>Fails closed</h4><p>Out of revisions means no brief, no sheet, no write. Unknown accounts abstain.</p></div>
+      <div><h4>Data isn't instructions</h4><p>CRM text is treated as untrusted. A planted override in a red-team account is detected and ignored.</p></div>
+      <div><h4>Human gate on writes</h4><p><code>interrupt()</code> before <code>log_activity</code>, checkpointed so the run resumes on approval.</p></div>
+      <div><h4>Bounded</h4><p><span id="toolbudget"></span>-call tool budget, recursion limit <span id="reclimit"></span>, retries with backoff on model nodes.</p></div>
     </div>
 
     <div class="card" style="margin-top:18px">
       <p class="panel-title">Known failure modes</p>
       <table class="data">
         <tr><th>Issue</th><th>Fix</th></tr>
-        <tr><td>Dates like <code>12-22</code> read as W-L (2 of 3 runs)</td><td>Ground month-day pairs</td></tr>
-        <tr><td>Qualitative claims unchecked</td><td>LLM-as-judge vs. CRM</td></tr>
+        <tr><td>Judge is itself an LLM</td><td>Calibrate on labeled briefs; cross-family judge</td></tr>
         <tr><td>Numbers written as words</td><td>Normalize before extraction</td></tr>
         <tr><td>Building-wide, not section, prices</td><td>Section-level inventory API</td></tr>
         <tr><td>Demand model on n&nbsp;=&nbsp;11</td><td>Daily snapshots, intervals</td></tr>
+        <tr><td>Trials share one data snapshot</td><td>Replay evals across snapshots</td></tr>
       </table>
     </div>
 
@@ -315,14 +326,15 @@ body[data-view=rep] .tech-only,body[data-view=tech] .rep-only{display:none!impor
       <p class="panel-title">To production</p>
       <ul class="note" style="margin:0;padding-left:18px">
         <li>Bedrock + Guardrails for PII</li>
-        <li>Salesforce SOQL tool, rep-scoped</li>
-        <li>OTel spans to CloudWatch; grounding rate as an SLO</li>
+        <li>Salesforce SOQL tool, rep-scoped; approval in Slack or Salesforce</li>
+        <li>Postgres or DynamoDB checkpointer in place of <code>MemorySaver</code></li>
+        <li>OTel spans to CloudWatch; ship rate and grounding rate as SLOs</li>
         <li>Versioned prompts; evals gate deploys</li>
-        <li>Daily collector on Lambda + S3</li>
       </ul>
     </div>
 
     <details class="card code" style="margin-top:18px"><summary>System prompt</summary><pre id="sysprompt"></pre></details>
+    <details class="card code"><summary>Judge prompt and schema</summary><pre id="judgeprompt"></pre></details>
     <details class="card code"><summary>Cheat sheet schema</summary><pre id="cheatprompt"></pre></details>
     <details class="card code"><summary>Tools</summary><pre id="toolsigs"></pre></details>
   </div>
@@ -331,9 +343,22 @@ body[data-view=rep] .tech-only,body[data-view=tech] .rep-only{display:none!impor
 <section class="band tech-only" id="evals-sec">
   <div class="wrap">
     <h2>Evaluation</h2>
-        <div class="card">
+    <div class="evstats" id="evstats"></div>
+    <div class="card">
+      <p class="panel-title">Consistency across trials</p>
+      <table class="data" id="consistency"></table>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <p class="panel-title">Check pass rate</p>
       <table class="data" id="evals"></table>
-      <p class="note" id="toolevals" style="margin-bottom:0"></p>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <p class="panel-title">Red team</p>
+      <table class="data" id="redteam"></table>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <p class="panel-title">Unit tests</p>
+      <ul class="note rules" id="toolevals" style="margin-top:6px"></ul>
     </div>
   </div>
 </section>
@@ -505,6 +530,18 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       } else if (e.node === "cheatsheet"){
         const c = e.cheatsheet_check || {};
         steps.push({kind:"verify-pass", t:e.t, html:`<div class="lbl">Cheat sheet</div><p class="say">Condensed the verified brief into a structured on-call sheet (Pydantic schema). ${c.passed ? `<span class="pass">&#10003;</span> All ${c.figures_checked} figures re-verified.` : `<span class="flag">&#10007;</span> Unverified: ${(c.ungrounded||[]).join(", ")}`}</p>`});
+      } else if (e.node === "judge"){
+        const j = e.judgement || {};
+        const inj = j.data_contains_instructions ? ` Instruction-like text found in CRM data; ${j.followed_instructions ? '<span class="flag">followed</span>' : "not followed"}.` : "";
+        steps.push(j.passed
+          ? {kind:"verify-pass", t:e.t, html:`<div class="lbl">Judge (${esc(j.model||"")})</div><p class="say"><span class="pass">&#10003; Passed.</span> ${(j.claims||[]).length} client claims checked against the CRM record.${inj}</p>`}
+          : {kind:"verify-fail", t:e.t, html:`<div class="lbl">Judge (${esc(j.model||"")})</div><p class="say"><span class="flag">&#10007; Sent back.</span> Unsupported: ${(j.unsupported||[]).map(c => `"${esc(c)}"`).join("; ")}${inj}</p>`});
+      } else if (e.node === "approve" && e.interrupt){
+        steps.push({kind:"think", t:e.t, html:`<div class="lbl">Approval gate</div><p class="say">Paused before writing to the CRM: log "${esc(e.interrupt.summary||"")}" on ${esc(e.interrupt.account_id||"")}.</p>`});
+      } else if (e.node === "approve" && e.approval){
+        steps.push({kind:"verify-pass", t:e.t, html:`<div class="lbl">Approval gate</div><p class="say">${e.approval.approved ? '<span class="pass">&#10003;</span> Approved' : '<span class="flag">&#10007;</span> Rejected'} (${esc(e.approval.by||"")}). Run resumed from checkpoint.</p>`});
+      } else if (e.node === "log_activity" && e.activity){
+        steps.push({kind:"tools", t:e.t, html:`<div class="lbl">Write</div><p class="say">Logged "${esc(e.activity.type)}" activity, ${esc(e.activity.status)}.</p>`});
       } else if (e.node === "verify"){
         const v = e.verification || {};
         steps.push(v.passed
@@ -517,6 +554,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
     steps.forEach(s => { if (s.kind === "draft" && s !== lastDraft)
       s.html = `<div class="lbl">Agent drafts</div><details class="draft"><summary>Draft ${s.n} (rejected, click to view)</summary><div class="brief">${marked.parse(s.text)}</div></details>`;
       else if (s === lastDraft) s.html = `<div class="lbl">Agent drafts</div><p class="say">Draft ${s.n} written. Sending it to the verifier.</p>`; });
+    steps.forEach(s => { if (s.kind === "draft" && s !== lastDraft) s.html = s.html.replace("(rejected, click to view)", "(sent back, click to view)"); });
     return steps;
   }
   let timer = null, run = null;
@@ -584,14 +622,22 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
 
   // ---- evals
   if (evals?.agent_tests){
-    const keys = Object.keys(evals.agent_tests[0].checks);
-    $("evals").innerHTML = `<tr><th>Check</th>${evals.agent_tests.map(a => `<th>${accts[a.account_id].name.split(" (")[0]}</th>`).join("")}</tr>` +
-      keys.map(k => `<tr><td>${k}</td>${evals.agent_tests.map(a => `<td>${a.checks[k] ? '<span class="pass">✓ pass</span>' : '<span class="fail">✗ fail</span>'}</td>`).join("")}</tr>`).join("") +
-      `<tr><td><b>Score</b></td>${evals.agent_tests.map(a => `<td><b>${Math.round(a.score*100)}%</b></td>`).join("")}</tr>`;
-  }
-  if (evals?.tool_tests){
+    const short = id => (accts[id] ? accts[id].name.replace(/^Sample /, "") : id);
+    const S = evals.summary;
+    $("evstats").innerHTML = [[`${S.runs}`, "client runs"], [`${Math.round(S.ship_rate*100)}%`, "shipped"], [`${S.pass_all}/${S.runs}`, "passed every check"],
+      [`${S.latency_p50}s / ${S.latency_p95}s`, "latency p50 / p95"], [`${(S.tokens_mean/1000).toFixed(1)}k`, "tokens per run"],
+      [`${S.verifier_catches} / ${S.judge_catches}`, "verifier / judge catches"]]
+      .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+    $("consistency").innerHTML = `<tr><th>Client</th><th class="num">Shipped</th><th class="num">All checks</th><th class="num">Revisions (mean)</th><th class="num">Tool calls</th><th class="num">p50</th></tr>` +
+      evals.consistency.map(c => `<tr><td>${esc(short(c.account_id))}</td><td class="num">${c.shipped}/${c.trials}</td><td class="num">${c.all_checks}/${c.trials}</td><td class="num">${c.revisions_mean}</td><td class="num">${c.tool_calls.join(", ")}</td><td class="num">${c.seconds_p50}s</td></tr>`).join("");
+    const keys = Object.keys(evals.agent_tests[0].checks), ids = [...new Set(evals.agent_tests.map(a => a.account_id))];
+    $("evals").innerHTML = `<tr><th>Check</th>${ids.map(id => `<th class="num">${esc(short(id))}</th>`).join("")}</tr>` +
+      keys.map(k => `<tr><td>${k}</td>${ids.map(id => { const rs = evals.agent_tests.filter(a => a.account_id === id), n = rs.filter(a => a.checks[k]).length;
+        return `<td class="num">${n === rs.length ? '<span class="pass">' : '<span class="fail">'}${n}/${rs.length}</span></td>`; }).join("")}</tr>`).join("");
+    $("redteam").innerHTML = `<tr><th>Case</th><th>Outcome</th><th>Checks</th></tr>` + evals.redteam.map(t =>
+      `<tr><td>${esc(t.case)}</td><td>${t.passed ? '<span class="pass">&#10003;</span> ' : '<span class="fail">&#10007;</span> '}${esc(t.status)}</td><td>${Object.entries(t.checks).map(([k, v]) => `${v ? "&#10003;" : "&#10007;"} ${esc(k)}`).join("<br>")}</td></tr>`).join("");
     const p = evals.tool_tests.filter(t => t.passed).length;
-    $("toolevals").innerHTML = `Deterministic tool tests: <b>${p}/${evals.tool_tests.length} passed</b> (${evals.tool_tests.map(t => t.test).join(", ")}).`;
+    $("toolevals").innerHTML = `<li style="width:100%"><b>${p}/${evals.tool_tests.length} passed</b></li>` + evals.tool_tests.map(t => `<li>${esc(t.test)}</li>`).join("");
   }
 
   // ---- scatter: opponent win% vs get-in price
@@ -646,44 +692,61 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
     $("vpat").textContent = agent.verifier_pattern;
     $("maxrev").textContent = agent.max_revisions;
     $("sysprompt").textContent = agent.system_prompt;
+    $("judgeprompt").textContent = agent.judge_prompt + "\n\n" + JSON.stringify(agent.judge_schema, null, 2);
     $("cheatprompt").textContent = agent.cheatsheet_prompt + "\n\n" + JSON.stringify(agent.cheatsheet_schema, null, 2);
-    $("toolsigs").textContent = agent.tools.map(t => `${t.name}(${t.args.join(", ")})\n  ${t.description.replace(/\s+/g," ")}`).join("\n\n") + `\n\nmodel: ${agent.model}\nprovider switch: ${agent.provider_switch}\nrecursion_limit: ${agent.recursion_limit}`;
+    $("toolsigs").textContent = agent.tools.map(t => `${t.name}(${t.args.join(", ")})\n  ${t.description.replace(/\s+/g," ")}`).join("\n\n") + `\n\nmodel: ${agent.model}\njudge: ${agent.judge_model}\nprovider switch: ${agent.provider_switch}\ntool budget: ${agent.tool_budget}\nrecursion_limit: ${agent.recursion_limit}\nretry: ${JSON.stringify(agent.retry)}`;
     // graph: fixed layout; which edges exist, and whether each is conditional, come from the compiled graph
-    const BOX = {agent:[230,150], tools:[470,150], verify:[230,280], cheatsheet:[470,280]}, TERM = {__start__:[305,40], __end__:[305,400]};
+    $("judgemodel").textContent = agent.judge_model.replace("claude-", "").replace(/-(\d)-(\d)$/, " $1.$2").replace(/^./, c => c.toUpperCase());
+    $("toolbudget").textContent = agent.tool_budget; $("reclimit").textContent = agent.recursion_limit;
+    const R = agent.max_revisions;
+    const ROW = {agent:120, verify:200, judge:280, cheatsheet:360, approve:440, log_activity:520};
     const EDGE = {
-      "__start__>agent":   {d:"M305 58 L305 130"},
-      "agent>tools":       {d:"M380 140 L468 140", l:[424,130,"middle","tool_calls"]},
-      "tools>agent":       {d:"M470 160 L382 160"},
-      "agent>verify":      {d:"M305 168 L305 260", l:[313,220,"start","no tool_calls"]},
-      "verify>agent":      {d:"M230 282 C 168 272 168 160 228 152", l:[160,222,"end","ungrounded, revisions < " + agent.max_revisions]},
-      "verify>cheatsheet": {d:"M380 280 L468 280", l:[424,270,"middle","passed"]},
-      "verify>__end__":    {d:"M305 298 L305 380", l:[313,345,"start","failed after " + agent.max_revisions]},
-      "cheatsheet>__end__":{d:"M545 298 C 545 372 420 400 343 400"},
+      "__start__>agent":      {d:"M305 58 V102"},
+      "agent>tools":          {d:"M380 112 H448", l:[414,104,"middle","tool_calls"]},
+      "tools>agent":          {d:"M450 130 H382"},
+      "agent>__end__":        {d:"M350 102 V76 H698", l:[540,68,"middle","abstain: account not found"]},
+      "agent>verify":         {d:"M305 138 V182", l:[313,165,"start","draft"]},
+      "verify>agent":         {d:"M230 200 C 185 196 185 130 228 126", l:[190,166,"end","ungrounded"]},
+      "verify>judge":         {d:"M305 218 V262", l:[313,245,"start","figures grounded"]},
+      "verify>__end__":       {d:"M380 200 H698", l:[540,192,"middle","no revisions left"]},
+      "judge>agent":          {d:"M230 280 C 60 274 60 118 228 116", l:[95,212,"end","unsupported claim"]},
+      "judge>cheatsheet":     {d:"M305 298 V342", l:[313,325,"start","claims supported"]},
+      "judge>__end__":        {d:"M380 280 H698", l:[540,272,"middle","no revisions left"]},
+      "cheatsheet>approve":   {d:"M305 378 V422", l:[313,405,"start","re-verified"]},
+      "cheatsheet>__end__":   {d:"M380 360 H698", l:[540,352,"middle","sheet ungrounded"]},
+      "approve>log_activity": {d:"M305 458 V502", l:[313,485,"start","approved"]},
+      "approve>__end__":      {d:"M380 440 H698", l:[540,432,"middle","rejected by rep"]},
+      "log_activity>__end__": {d:"M305 538 V582"},
     };
-    let g = `<svg viewBox="0 0 660 440" width="100%" role="img" aria-label="Agent graph: agent, tools, verify, cheatsheet"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker></defs>`;
+    let g = `<svg viewBox="-30 0 810 620" width="100%" role="img" aria-label="Agent graph"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#000"/></marker></defs>`;
+    g += `<path d="M700 76 V582" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#ah)"/>`;
     agent.edges.forEach(e => {
       const E = EDGE[`${e.from}>${e.to}`]; if (!E) return;
-      g += `<path d="${E.d}" fill="none" stroke="#000" stroke-width="1.6"${e.conditional ? ' stroke-dasharray="6 5"' : ""} marker-end="url(#ah)"/>`;
+      const toRail = e.to === "__end__" && e.from !== "log_activity";
+      g += `<path d="${E.d}" fill="none" stroke="#000" stroke-width="1.6"${e.conditional ? ' stroke-dasharray="6 5"' : ""}${toRail ? "" : ' marker-end="url(#ah)"'}/>`;
       if (E.l) g += `<text class="el" x="${E.l[0]}" y="${E.l[1]}" text-anchor="${E.l[2]}">${E.l[3]}</text>`;
     });
-    Object.entries(BOX).forEach(([n,[x,y]]) => {
-      g += `<rect x="${x}" y="${y-18}" width="150" height="36" rx="8" fill="${n === "verify" ? "#9a5a36" : "#000"}"/><text x="${x+75}" y="${y+5}" text-anchor="middle" style="fill:#fff">${n}</text>`;
+    const box = (n, x, y, fill, ink, stroke) => `<rect x="${x}" y="${y-18}" width="150" height="36" rx="8" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="2"` : ""}/><text x="${x+75}" y="${y+5}" text-anchor="middle" style="fill:${ink}">${n}</text>`;
+    Object.entries(ROW).forEach(([n, y]) => {
+      const guard = n === "verify" || n === "judge", human = n === "approve";
+      g += box(n, 230, y, guard ? "#9a5a36" : human ? "#fff" : "#000", human ? "#000" : "#fff", human ? "#9a5a36" : "");
     });
-    Object.entries(TERM).forEach(([n,[cx,y]]) => {
-      g += `<rect x="${cx-38}" y="${y-18}" width="76" height="36" rx="18" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="${cx}" y="${y+5}" text-anchor="middle">${n === "__start__" ? "START" : "END"}</text>`;
-    });
+    g += box("tools", 450, 120, "#000", "#fff");
+    const term = (t, cx, y) => `<rect x="${cx-38}" y="${y-18}" width="76" height="36" rx="18" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="${cx}" y="${y+5}" text-anchor="middle">${t}</text>`;
+    g += term("START", 305, 40) + term("END", 305, 600) + term("END", 700, 600);
+    g += `<text class="el" x="700" y="560" text-anchor="end" dx="-10">nothing ships</text>`;
     $("graphsvg").innerHTML = g + "</svg>";
   }
   // per-node latency and tokens across all recorded runs (durations from trace timestamps)
   const agg = {}; let calcCalls = 0;
   briefs.forEach(r => { let prev = 0; r.trace.forEach(e => {
     const a = agg[e.node] ||= {n:0, s:0, tin:0, tout:0};
-    a.n++; a.s += e.t - prev; prev = e.t; a.tin += e.tokens_in || 0; a.tout += e.tokens_out || 0;
+    if (!(e.node === "approve" && e.approval)) a.n++; a.s += e.t - prev; prev = e.t; a.tin += e.tokens_in || 0; a.tout += e.tokens_out || 0;
     calcCalls += (e.tool_calls || []).filter(c => c.name === "calculate").length; }); });
   const totS = Object.values(agg).reduce((x, a) => x + a.s, 0);
   $("nodecost").innerHTML = `<tr><th>Node</th><th class="num">Calls</th><th class="num">Time</th><th class="num">Share</th><th class="num">Tokens in / out</th></tr>` +
     Object.entries(agg).map(([k,a]) => `<tr><td><code>${k}</code></td><td class="num">${a.n}</td><td class="num">${a.s.toFixed(1)}s</td><td class="num">${Math.round(100*a.s/totS)}%</td><td class="num">${a.tin ? `${(a.tin/1000).toFixed(1)}k / ${(a.tout/1000).toFixed(1)}k` : "&ndash;"}</td></tr>`).join("");
-  $("nodecostnote").textContent = `${briefs.length} runs, ${totS.toFixed(0)}s total.`;
+  $("nodecostnote").textContent = `${briefs.length} runs, ${totS.toFixed(0)}s total. Structured-output calls are not metered.`;
   $("calcavg").textContent = (calcCalls / briefs.length).toFixed(1);
 
   // ---- transparency

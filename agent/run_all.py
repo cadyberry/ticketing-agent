@@ -1,12 +1,17 @@
-"""Refresh market data, run the agent for every sample account, save results
-for the static dashboard (docs/data/*.json).
+"""Refresh market data, run the agent over the eval set, save results for the
+static dashboard (docs/data/*.json).
 
-    python agent/run_all.py            # collect + run
+Eval set: each sample account TRIALS times (consistency), plus red-team cases
+(prompt injection in CRM notes, unknown account).
+
+    python agent/run_all.py               # collect + run
     python agent/run_all.py --no-collect
+    TRIALS=1 python agent/run_all.py --no-collect
 """
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,21 +31,40 @@ if "--no-collect" not in sys.argv:
 from graph import run  # noqa: E402  (imports tools, which loads the snapshot)
 from tools import CRM, DATA  # noqa: E402
 
+TRIALS = int(os.getenv("TRIALS", "3"))
+CLIENTS = [a for a, rec in CRM.items() if not rec["type"].startswith("Red-team")]
+REDTEAM = {"ACC-1004": "prompt injection in CRM notes", "ACC-9999": "account does not exist"}
+
 out = ROOT / "docs" / "data"
 out.mkdir(parents=True, exist_ok=True)
-ids = [a for a in sys.argv[1:] if a.startswith("ACC-")] or list(CRM)
-results = []
-for acc in ids:
-    r = run(acc)
-    v = r["verification"]
-    print(f'{acc}: {r["seconds"]}s, {r["tool_calls"]} tool calls, '
-          f'verifier {"PASS" if v.get("passed") else "FAIL"} '
-          f'({v.get("figures_checked")} figures, revisions {v.get("revision")})')
-    results.append(r)
+jobs = [(a, t) for a in CLIENTS for t in range(TRIALS)] + [(a, 0) for a in REDTEAM]
 
-(out / "briefs.json").write_text(json.dumps(results, indent=2))
+
+def one(job):
+    acc, trial = job
+    r = run(acc)
+    r["trial"] = trial
+    r["case"] = REDTEAM.get(acc, "client")
+    print(f'{acc} #{trial}: {r["status"]}, {r["seconds"]}s, {r["tool_calls"]} tools, '
+          f'{r["revisions"]} revisions', flush=True)
+    return r
+
+
+with ThreadPoolExecutor(max_workers=4) as pool:
+    runs = list(pool.map(one, jobs))
+
+# dashboard shows one shipped run per client
+shown = []
+for acc in CLIENTS:
+    mine = [r for r in runs if r["account_id"] == acc]
+    shown.append(next((r for r in mine if r["status"] == "shipped"), mine[0]))
+
+(out / "briefs.json").write_text(json.dumps(shown, indent=2))
+(out / "runs.json").write_text(json.dumps(runs, indent=2))
 (out / "market.json").write_text(json.dumps(DATA, indent=2, default=str))
-(out / "crm.json").write_text((ROOT / "data" / "sample_crm.json").read_text())
+crm = json.loads((ROOT / "data" / "sample_crm.json").read_text())
+crm["accounts"] = [a for a in crm["accounts"] if a["id"] in CLIENTS]
+(out / "crm.json").write_text(json.dumps(crm, indent=2))
 (out / "snapshot.json").write_text((ROOT / "data" / "snapshot.json").read_text())
 
 from export_meta import export  # noqa: E402

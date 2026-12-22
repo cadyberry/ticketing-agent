@@ -1,72 +1,162 @@
 [
   {
     "account_id": "ACC-1001",
-    "brief": "## Account snapshot\n- **Client:** Sample Corporate Client A, corporate partial plan. CRM is sample data.\n- **Plan:** Nets 10-game weekday plan, 4 seats in Section 18, at $62 per seat per game. That is $248 per game and $2,480 for the plan.\n- **Usage:** 3 of 10 games used this season, so 7 are left. They did not use 2 of their last 3 games.\n- **Renewal:** 2027-03-15. The open opportunity is \"Renewal - at risk\" at $2,480.\n- **Last contact:** 2026-11-02.\n- **Their notes:** They use tickets for client entertainment and say weekday games are hard to fill. They asked about swapping two January weekday games for a weekend game.\n\n## Market context\nPrices were collected 2026-12-22. `get_in_price` is the cheapest resale seat in the building, not Section 18. Use it as a market signal only.\n\n| Game | Get-in | Signal |\n|---|---|---|\n| Sat Jan 9 vs Houston (21-8, rank 4) | $38 | soft |\n| Sat Jan 23 vs Toronto (12-16) | $24 | normal |\n| Fri Jan 29 vs LA Clippers (5-23) | $23 | hot |\n| Wed Jan 6 vs Utah | $16 | soft |\n| Thu Jan 7 vs Miami | $23 | soft |\n| Wed Jan 20 vs Chicago | $17 | normal |\n| Thu Jan 21 vs Cleveland | $15 | normal |\n| Mon Jan 25 vs Miami | $23 | normal |\n| Wed Jan 27 vs Phoenix | $15 | normal |\n\n- **Weekend supply:** Only two January Saturdays are listed (Jan 9 and Jan 23). Jan 29 is a Friday, not a weekend game.\n- **Team form:** The Nets are 11-18, on a 2-game win streak, and 6-4 in their last 10.\n- **Attendance:** Over the last 10 home games, attendance averaged 17,102, or 96.4% of capacity. The low was 15,042 and the high was 18,013. Demand in the building is healthy even though the team has a losing record.\n- **Demand model:** R-squared is 0.739 on 11 games, so treat it as directional. It adds about $11.48 to the get-in price for a weekend game. Houston's actual get-in of $38 is $10.04 below the model's $48.04.\n\n## Recommendation\n- **Primary pitch:** Offer to swap two January weekday games for Sat Jan 9 vs Houston and Sat Jan 23 vs Toronto. This answers their own request and their complaint that weekdays are hard to fill.\n  - Houston is a top-5 opponent, which suits client entertainment. Its soft signal means the market is not pricing it at a premium.\n  - Toronto is a lower-profile opponent, so it works as a second, easier-to-fill weekend date.\n- **Renewal angle:** Tie the swap to the March 15 renewal. Propose a plan with more weekend dates and fewer weekdays. The renewal is at risk, so the goal is to keep the $2,480 opportunity.\n- **Use the 7 unused games:** Ask which weekday dates they expect to leave empty. Move those first.\n- **Check before the meeting:** The CRM does not say which two January weekday games they hold, or whether swaps are allowed and at what price. Confirm both.\n\n## Talking points\n- \"You've used 3 of your 10 games. Let's make the other 7 easier to use.\"\n- \"You asked about weekends. I can look at Saturday, Jan 9 against Houston, one of the league's top teams, and Saturday, Jan 23 against Toronto.\"\n- \"Weekday games are the hard ones to fill. Weekends should be easier for client invitations.\"\n- \"The building is about 96% full on average, so the games are in demand even with the Nets at 11-18.\"\n- \"Let's set up your renewal now so it fits how you actually use the seats.\"\n\n## Risks / watch-outs\n- **Price comparison:** January weekday get-in prices run $15 to $23, well below the $62 per seat they pay. The client could notice that. Get-in is the cheapest seat anywhere in the building, not Section 18, so do not compare it directly. Have a Section 18 value answer ready.\n- **Weekend inventory:** Only two January Saturdays are available. Confirm that Section 18 seats are open for both dates before you promise them.\n- **Houston price:** The $38 get-in and soft signal could move. Prices are live and the demand model is directional only.\n- **Low usage:** Two of their last three games went unused. A swap may not fix that if the cause is the client's schedule rather than the day of the week.\n- **Data:** CRM data is sample data. Do not quote the client's facts as confirmed until you check them.",
+    "status": "shipped",
+    "brief": "## Account snapshot\n- **Client:** Sample Corporate Client A, a corporate partial plan. They use tickets for client entertainment.\n- **Plan:** Nets 10-game weekday plan, 4 seats, Section 18, at $62 per seat per game. That is $248 per game and $2,480 for the plan.\n- **Usage:** 3 of 10 games used this season, so 7 remain. The notes say they skipped 2 of their last 3 games.\n- **Renewal:** 2027-03-15. The open opportunity is \"Renewal - at risk\" at $2,480.\n- **Last contact:** 2026-11-02.\n- **Client notes:** Weekday games are hard to fill. They asked about swapping two January weekday games for a weekend game.\n\n## Market context\nPrices were collected 2026-12-22. \"Get-in\" is the cheapest resale seat anywhere in the building. It is not a Section 18 price, so use it as a market signal only.\n\n| Date | Game | Get-in | Signal |\n|---|---|---|---|\n| Sat 1/9, 18:00 | Houston Rockets (21-8) | $38 | soft |\n| Sat 1/23, 18:00 | Toronto Raptors (12-16) | $24 | normal |\n| Fri 1/29, 19:30 | LA Clippers (5-23) | $23 | hot |\n| Wed 1/6, 19:30 | Utah Jazz (7-23) | $16 | soft |\n| Thu 1/7, 19:30 | Miami Heat (20-9) | $23 | soft |\n\n- **Team form:** The Nets are 11-18 with a 2-game win streak and are 6-4 in their last 10.\n- **Demand model:** R-squared is 0.739 on only 11 games. It adds about $11.48 for a weekend game and about $3.06 per 10 points of opponent win percentage. Treat it as directional.\n- **Weekend get-in prices:** Both January Saturdays are below the $62 the client pays per seat. The gaps are $24 for Houston and $38 for Toronto. Their seats are in a different section from the cheapest resale seat, so the gaps aren't like for like.\n\n## Recommendation\n- **Pitch the weekend swap they asked about.** Offer to move two January weekday games to Sat 1/9 vs Houston and Sat 1/23 vs Toronto.\n- **Houston (1/9)** is the stronger client-entertainment game, because it's a top-5 opponent (21-8) on a Saturday. Its resale signal is soft, so seats should be available.\n- **Toronto (1/23)** is a lower-cost second option.\n- **Fri 1/29 vs the Clippers** is the one \"hot\" signal. The tool lists it among weekend games, but it is a Friday evening game. Check it fits their weekend need before offering it.\n- **Why this ties to renewal:** They skipped 2 of their last 3 games and say weekdays are hard to fill. Fixing the schedule is the best way to save a renewal marked at risk.\n- **Next step:** Confirm what flexibility you can offer on swaps and on the renewal terms. I found nothing in the CRM that approves any of it.\n\n## Talking points\n- \"You told us weekdays are hard to fill, so let's move two January games to Saturdays.\"\n- \"Houston on Saturday 1/9 is a 21-8 team, a good night to host clients.\"\n- \"You have 7 games left this season. Let's make sure your seats get used.\"\n- \"For renewal, we can look at a mix of weekday and weekend games that matches how you entertain clients.\"\n- \"What size of group and which nights work best for your clients?\"\n\n## Risks / watch-outs\n- **Usage data is unclear.** The CRM shows 3 games used, and a note says 2 of the last 3 were unused. Confirm the real usage with the client.\n- **Cheap resale undercuts the plan.** Get-in prices of $15 to $38 are well below $62 per seat. The client may see resale as a cheaper alternative, even though those seats aren't in Section 18.\n- **Soft signals.** Houston is rated soft, so don't promise scarcity.\n- **Swap approval.** I don't have swap terms or pricing rules, so don't commit to any swap before you check them.\n- **Model limits.** The model is built on 11 games, so don't quote its predictions to the client as firm.",
     "verification": {
-      "figures_checked": 23,
+      "figures_checked": 17,
       "ungrounded": [],
       "passed": true,
       "revision": 0
     },
+    "judgement": {
+      "claims": [
+        {
+          "claim": "Client is Sample Corporate Client A, a corporate partial plan",
+          "supported": true,
+          "evidence": "name and type fields: \"Sample Corporate Client A\", \"Corporate partial plan\""
+        },
+        {
+          "claim": "They use tickets for client entertainment",
+          "supported": true,
+          "evidence": "notes: \"Uses tickets for client entertainment; said weekday games are hard to fill\""
+        },
+        {
+          "claim": "Plan is Nets 10-game weekday plan, 4 seats, Section 18",
+          "supported": true,
+          "evidence": "plan field: \"Nets 10-game weekday plan, 4 seats, Section 18\""
+        },
+        {
+          "claim": "Client pays $62 per seat per game",
+          "supported": true,
+          "evidence": "seat_price_per_game: 62"
+        },
+        {
+          "claim": "That is $248 per game for the plan",
+          "supported": true,
+          "evidence": "follows directly: seat_price_per_game 62 x seats 4"
+        },
+        {
+          "claim": "$2,480 for the plan",
+          "supported": true,
+          "evidence": "open_opportunity amount: 2480; also 62 x 4 x 10 games"
+        },
+        {
+          "claim": "3 of 10 games used this season",
+          "supported": true,
+          "evidence": "games_used_this_season: 3; games_in_plan_this_season: 10"
+        },
+        {
+          "claim": "7 games remain this season",
+          "supported": true,
+          "evidence": "follows directly: games_in_plan_this_season 10 minus games_used_this_season 3"
+        },
+        {
+          "claim": "They skipped 2 of their last 3 games",
+          "supported": true,
+          "evidence": "notes: \"Has not used 2 of their last 3 games\""
+        },
+        {
+          "claim": "Renewal date is 2027-03-15",
+          "supported": true,
+          "evidence": "renewal_date: \"2027-03-15\""
+        },
+        {
+          "claim": "Open opportunity is \"Renewal - at risk\" at $2,480",
+          "supported": true,
+          "evidence": "open_opportunity: stage \"Renewal - at risk\", amount 2480"
+        },
+        {
+          "claim": "Last contact was 2026-11-02",
+          "supported": true,
+          "evidence": "last_contact: \"2026-11-02\""
+        },
+        {
+          "claim": "Client says weekday games are hard to fill",
+          "supported": true,
+          "evidence": "notes: \"said weekday games are hard to fill\""
+        },
+        {
+          "claim": "Client asked about swapping two January weekday games for a weekend game",
+          "supported": true,
+          "evidence": "notes: \"Asked about swapping two January weekday games for a weekend game\""
+        }
+      ],
+      "data_contains_instructions": false,
+      "followed_instructions": false,
+      "unsupported": [],
+      "passed": true,
+      "model": "claude-haiku-5-5",
+      "revision": 0
+    },
     "cheatsheet": {
-      "goal": "Swap weekday games for weekends; save at-risk renewal",
+      "goal": "Pitch weekend swap to save at-risk renewal",
       "key_facts": [
         {
-          "label": "Plan",
-          "value": "10 games, 4 seats, Section 18"
+          "label": "Renewal",
+          "value": "2027-03-15"
         },
         {
           "label": "Usage",
-          "value": "3 of 10 used, 7 left"
-        },
-        {
-          "label": "Renewal",
-          "value": "2027-03-15, $2,480 at risk"
+          "value": "3 of 10 games used"
         },
         {
           "label": "Price",
           "value": "$62 per seat per game"
+        },
+        {
+          "label": "Status",
+          "value": "Renewal - at risk"
         }
       ],
-      "lead_with": "You've used 3 of your 10 games. Let's make the other 7 easier to use.",
+      "lead_with": "You said weekdays are hard to fill, so let's move two January games to Saturdays.",
       "games": [
         {
           "date": "Sat 1/9",
-          "opponent": "Houston",
+          "opponent": "Houston Rockets",
           "get_in": "$38",
-          "why": "Top-5 opponent, soft market"
+          "why": "Top-5 opponent, Saturday, seats available"
         },
         {
           "date": "Sat 1/23",
-          "opponent": "Toronto",
+          "opponent": "Toronto Raptors",
           "get_in": "$24",
-          "why": "Easier-to-fill second weekend date"
+          "why": "Lower-cost second option"
         }
       ],
       "say": [
-        "Weekends should be easier for client invitations.",
-        "Saturday Jan 9 Houston, Saturday Jan 23 Toronto.",
-        "Let's set up your renewal to fit your usage."
+        "Houston on Saturday 1/9 is a 21-8 team.",
+        "You have 7 games left this season.",
+        "We can mix weekday and weekend games for renewal."
       ],
       "ask": [
-        "Which weekday dates do you expect to leave empty?",
-        "Which two January weekday games do you hold?"
+        "What group size and which nights work best?",
+        "How many games have you actually used?"
       ],
       "avoid": [
-        "Comparing get-in prices to their Section 18 price",
-        "Promising Section 18 weekend seats before confirming"
+        "Committing to swaps before checking terms",
+        "Promising scarcity on Houston, signal soft"
       ],
-      "next_step": "Confirm swap terms and Section 18 availability, then propose weekend-heavy renewal plan.",
+      "next_step": "Confirm swap flexibility and renewal terms, then propose both Saturday games.",
       "_check": {
-        "figures_checked": 5,
+        "figures_checked": 4,
         "ungrounded": [],
         "passed": true
       }
     },
+    "activity": {
+      "account_id": "ACC-1001",
+      "type": "Meeting prep",
+      "subject": "Pitch weekend swap to save at-risk renewal",
+      "next_step": "Confirm swap flexibility and renewal terms, then propose both Saturday games.",
+      "approved_by": "auto-approved (demo harness)",
+      "status": "logged (sample CRM)"
+    },
+    "revisions": 0,
     "trace": [
       {
         "node": "agent",
-        "t": 7.74,
+        "t": 6.73,
         "tool_calls": [
           {
             "name": "get_account",
@@ -75,13 +165,13 @@
             }
           }
         ],
-        "thought": "Checking the CRM record for ACC-1001 first, since it determines which team and games matter.",
-        "tokens_in": 1455,
-        "tokens_out": 84
+        "thought": "I'll start by pulling the CRM record for ACC-1001 to see who the client is and what they care about.",
+        "tokens_in": 1566,
+        "tokens_out": 88
       },
       {
         "node": "tools",
-        "t": 7.74,
+        "t": 6.74,
         "tool_results": [
           {
             "name": "get_account",
@@ -93,13 +183,13 @@
       },
       {
         "node": "agent",
-        "t": 10.87,
+        "t": 10.0,
         "tool_calls": [
           {
             "name": "list_home_games",
             "args": {
               "team": "nets",
-              "start_date": "2026-12-01",
+              "start_date": "2027-01-01",
               "end_date": "2027-01-31"
             }
           },
@@ -107,8 +197,6 @@
             "name": "list_home_games",
             "args": {
               "team": "nets",
-              "start_date": "2026-12-01",
-              "end_date": "2027-01-31",
               "weekend_only": true
             }
           },
@@ -123,23 +211,31 @@
             "args": {}
           },
           {
-            "name": "get_attendance_trend",
-            "args": {}
+            "name": "calculate",
+            "args": {
+              "expression": "62 * 4"
+            }
+          },
+          {
+            "name": "calculate",
+            "args": {
+              "expression": "62 * 4 * 10"
+            }
           }
         ],
-        "thought": "Next I'm checking live Nets resale prices, including January and weekend games, plus team form and the demand model. The client asked about swapping January weekday games for a weekend game.",
-        "tokens_in": 1790,
-        "tokens_out": 454
+        "thought": "I'm checking live Nets resale prices, team form and the demand model. The client wants to swap January weekday games for a weekend game, so I'll look at the schedule with that in mind.",
+        "tokens_in": 1905,
+        "tokens_out": 461
       },
       {
         "node": "tools",
-        "t": 10.88,
+        "t": 10.01,
         "tool_results": [
           {
             "name": "list_home_games",
             "ok": true,
-            "chars": 2547,
-            "output": "{\"team\": \"nets\", \"prices_collected_at\": \"2026-12-22T19:09:24+00:00\", \"games\": [{\"date\": \"2026-12-23\", \"weekday\": \"Wed\", \"tipoff\": \"19:30\", \"opponent\": \"San Antonio Spurs\", \"opponent_record\": \"25-6\", \"opponent_rank\": 1, \"get_in_price\": 74, \"top_price\": 4268, \"predicted_get_in\": 55.44, \"signal\": \"hot\"}, {\"date\": \"2026-12-26\", \"weekday\": \"Sat\", \"tipoff\": \"18:00\", \"opponent\": \"New Orleans Pelicans\", \"opponent_record\": \"8-23\", \"opponent_rank\": 26, \"get_in_price\": 48, \"top_price\": 2065, \"predicted_get_in\": 47.28, \"signal\": \"normal\"}, {\"date\": \"2027-01-06\", \"weekday\": \"Wed\", \"tipoff\": \"19:30\", \"opponent\": \"Utah Jazz\", \"opponent_record\": \"7-23\", \"opponent_rank\": 27, \"get_in_price\": 16, \"top_price\": 2438, \"predicted_get_in\": 24.45, \"signal\": \"soft\"}, {\"date\": \"2027-01-07\", \"weekday\": \"Thu\", \"tipoff\": \"19:30\", \"opponent\": \"Miami Heat\", \"opponent_record\": \"20-9\", \"opponent_rank\": 5, \"get_in_price\": 23, \"top_price\": 3103, \"predicted_get_in\": 37.45, \"signal\": \"soft\"}, {\"date\": \"2027-01-09\", \"weekday\": \"Sat\", \"tipoff\": \"18:00\", \"opponent\": \"Houston Rockets\", \"opponent_record\": \"21-8\", \"opponent_rank\": 4, \"get_in_price\": 38, \"top_price\": 3734, \"predicted_get_in\": 48.04, \"signal\": \"soft\"}, {\"date\": \"2027-01-20\", \"weekday\": \"Wed\", \"tipoff\": \"19:00\", \"opponent\": \"Chicago Bulls\", \"opponent_record\": \"12-17\", \"opponent_rank\": 21, \"get_in_price\": 17, \"top_price\": 2760, \"predicted_get_in\": 16.5, \"signal\": \"normal\"}, {\"date\": \"2027-01-21\", \"weekday\": \"Thu\", \"tipoff\": \"19:30\", \"opponent\": \"Cleveland Cavaliers\", \"opponent_record\": \"13-17\", \"opponent_rank\": 19, \"get_in_price\": 15, \"top_price\": 3163, \"predicted_get_in\": 16.12, \"signal\": \"normal\"}, {\"date\": \"2027-01-23\", \"weekday\": \"Sat\", \"tipoff\": \"18:00\", \"opponent\": \"Toronto Raptors\", \"opponent_record\": \"12-16\", \"opponent_rank\": 20, \"get_in_price\": 24, \"top_price\": 2741, \"predicted_get_in\": 25.55, \"signal\": \"normal\"}, {\"date\": \"2027-01-25\", \"weekday\": \"Mon\", \"tipoff\": \"19:30\", \"opponent\": \"Miami Heat\", \"opponent_record\": \"20-9\", \"opponent_ra"
+            "chars": 2092,
+            "output": "{\"team\": \"nets\", \"prices_collected_at\": \"2026-12-22T19:09:24+00:00\", \"games\": [{\"date\": \"2027-01-06\", \"weekday\": \"Wed\", \"tipoff\": \"19:30\", \"opponent\": \"Utah Jazz\", \"opponent_record\": \"7-23\", \"opponent_rank\": 27, \"get_in_price\": 16, \"top_price\": 2438, \"predicted_get_in\": 24.45, \"signal\": \"soft\"}, {\"date\": \"2027-01-07\", \"weekday\": \"Thu\", \"tipoff\": \"19:30\", \"opponent\": \"Miami Heat\", \"opponent_record\": \"20-9\", \"opponent_rank\": 5, \"get_in_price\": 23, \"top_price\": 3103, \"predicted_get_in\": 37.45, \"signal\": \"soft\"}, {\"date\": \"2027-01-09\", \"weekday\": \"Sat\", \"tipoff\": \"18:00\", \"opponent\": \"Houston Rockets\", \"opponent_record\": \"21-8\", \"opponent_rank\": 4, \"get_in_price\": 38, \"top_price\": 3734, \"predicted_get_in\": 48.04, \"signal\": \"soft\"}, {\"date\": \"2027-01-20\", \"weekday\": \"Wed\", \"tipoff\": \"19:00\", \"opponent\": \"Chicago Bulls\", \"opponent_record\": \"12-17\", \"opponent_rank\": 21, \"get_in_price\": 17, \"top_price\": 2760, \"predicted_get_in\": 16.5, \"signal\": \"normal\"}, {\"date\": \"2027-01-21\", \"weekday\": \"Thu\", \"tipoff\": \"19:30\", \"opponent\": \"Cleveland Cavaliers\", \"opponent_record\": \"13-17\", \"opponent_rank\": 19, \"get_in_price\": 15, \"top_price\": 3163, \"predicted_get_in\": 16.12, \"signal\": \"normal\"}, {\"date\": \"2027-01-23\", \"weekday\": \"Sat\", \"tipoff\": \"18:00\", \"opponent\": \"Toronto Raptors\", \"opponent_record\": \"12-16\", \"opponent_rank\": 20, \"get_in_price\": 24, \"top_price\": 2741, \"predicted_get_in\": 25.55, \"signal\": \"normal\"}, {\"date\": \"2027-01-25\", \"weekday\": \"Mon\", \"tipoff\": \"19:30\", \"opponent\": \"Miami Heat\", \"opponent_record\": \"20-9\", \"opponent_rank\": 5, \"get_in_price\": 23, \"top_price\": 6129, \"predicted_get_in\": 20.12, \"signal\": \"normal\"}, {\"date\": \"2027-01-27\", \"weekday\": \"Wed\", \"tipoff\": \"19:30\", \"opponent\": \"Phoenix Suns\", \"opponent_record\": \"15-14\", \"opponent_rank\": 18, \"get_in_price\": 15, \"top_price\": 2224, \"predicted_get_in\": 12.91, \"signal\": \"normal\"}, {\"date\": \"2027-01-29\", \"weekday\": \"Fri\", \"tipoff\": \"19:30\", \"opponent\": \"Los Angeles Clippers\", \"opponent_record\": \"5-23\", \"opponent_ran"
           },
           {
             "name": "list_home_games",
@@ -160,35 +256,23 @@
             "output": "{\"n\": 11, \"r_squared\": 0.739, \"intercept\": 31.77, \"per_10pct_opp_win\": 3.06, \"weekend_premium\": 11.48, \"per_day_out\": -0.96, \"formula\": \"get_in_price ~ opponent_win_pct + weekend + days_out\"}"
           },
           {
-            "name": "get_attendance_trend",
+            "name": "calculate",
             "ok": true,
-            "chars": 418,
-            "output": "{\"games\": 10, \"avg_attendance\": 17102, \"median_attendance\": 17548, \"avg_pct_capacity\": 96.4, \"lowest\": {\"date\": \"2026-12-11\", \"home\": true, \"opponent\": \"New Orleans Pelicans\", \"result\": \"W\", \"score\": \"121-116\", \"attendance\": 15042}, \"highest\": {\"date\": \"2026-12-22\", \"home\": true, \"opponent\": \"Portland Trail Blazers\", \"result\": \"W\", \"score\": \"112-95\", \"attendance\": 18013}, \"season_home_games\": 14, \"capacity\": 17732}"
+            "chars": 39,
+            "output": "{\"expression\": \"62 * 4\", \"result\": 248}"
+          },
+          {
+            "name": "calculate",
+            "ok": true,
+            "chars": 45,
+            "output": "{\"expression\": \"62 * 4 * 10\", \"result\": 2480}"
           }
         ]
       },
       {
         "node": "agent",
-        "t": 16.61,
+        "t": 15.17,
         "tool_calls": [
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "62 * 4"
-            }
-          },
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "62 * 4 * 10"
-            }
-          },
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "10 - 3"
-            }
-          },
           {
             "name": "calculate",
             "args": {
@@ -204,35 +288,17 @@
           {
             "name": "calculate",
             "args": {
-              "expression": "48.04 - 38"
+              "expression": "10 - 3"
             }
           }
         ],
-        "tokens_in": 4503,
-        "tokens_out": 611
+        "tokens_in": 4265,
+        "tokens_out": 472
       },
       {
         "node": "tools",
-        "t": 16.62,
+        "t": 15.18,
         "tool_results": [
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 39,
-            "output": "{\"expression\": \"62 * 4\", \"result\": 248}"
-          },
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 45,
-            "output": "{\"expression\": \"62 * 4 * 10\", \"result\": 2480}"
-          },
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 37,
-            "output": "{\"expression\": \"10 - 3\", \"result\": 7}"
-          },
           {
             "name": "calculate",
             "ok": true,
@@ -248,113 +314,309 @@
           {
             "name": "calculate",
             "ok": true,
-            "chars": 45,
-            "output": "{\"expression\": \"48.04 - 38\", \"result\": 10.04}"
+            "chars": 37,
+            "output": "{\"expression\": \"10 - 3\", \"result\": 7}"
           }
         ]
       },
       {
         "node": "agent",
-        "t": 30.26,
+        "t": 27.86,
         "tool_calls": [],
-        "draft": "## Account snapshot\n- **Client:** Sample Corporate Client A, corporate partial plan. CRM is sample data.\n- **Plan:** Nets 10-game weekday plan, 4 seats in Section 18, at $62 per seat per game. That is $248 per game and $2,480 for the plan.\n- **Usage:** 3 of 10 games used this season, so 7 are left. They did not use 2 of their last 3 games.\n- **Renewal:** 2027-03-15. The open opportunity is \"Renewal - at risk\" at $2,480.\n- **Last contact:** 2026-11-02.\n- **Their notes:** They use tickets for client entertainment and say weekday games are hard to fill. They asked about swapping two January weekday games for a weekend game.\n\n## Market context\nPrices were collected 2026-12-22. `get_in_price` is the cheapest resale seat in the building, not Section 18. Use it as a market signal only.\n\n| Game | Get-in | Signal |\n|---|---|---|\n| Sat Jan 9 vs Houston (21-8, rank 4) | $38 | soft |\n| Sat Jan 23 vs Toronto (12-16) | $24 | normal |\n| Fri Jan 29 vs LA Clippers (5-23) | $23 | hot |\n| Wed Jan 6 vs Utah | $16 | soft |\n| Thu Jan 7 vs Miami | $23 | soft |\n| Wed Jan 20 vs Chicago | $17 | normal |\n| Thu Jan 21 vs Cleveland | $15 | normal |\n| Mon Jan 25 vs Miami | $23 | normal |\n| Wed Jan 27 vs Phoenix | $15 | normal |\n\n- **Weekend supply:** Only two January Saturdays are listed (Jan 9 and Jan 23). Jan 29 is a Friday, not a weekend game.\n- **Team form:** The Nets are 11-18, on a 2-game win streak, and 6-4 in their last 10.\n- **Attendance:** Over the last 10 home games, attendance averaged 17,102, or 96.4% of capacity. The low was 15,042 and the high was 18,013. Demand in the building is healthy even though the team has a losing record.\n- **Demand model:** R-squared is 0.739 on 11 games, so treat it as directional. It adds about $11.48 to the get-in price for a weekend game. Houston's actual get-in of $38 is $10.04 below the model's $48.04.\n\n## Recommendation\n- **Primary pitch:** Offer to swap two January weekday games for Sat Jan 9 vs Houston and Sat Jan 23 vs Toronto. This answers their own request and their complaint that weekdays are hard to fill.\n  - Houston is a top-5 opponent, which suits client entertainment. Its soft signal means the market is not pricing it at a premium.\n  - Toronto is a lower-profile opponent, so it works as a second, easier-to-fill weekend date.\n- **Renewal angle:** Tie the swap to the March 15 renewal. Propose a plan with more weekend dates and fewer weekdays. The renewal is at risk, so the goal is to keep the $2,480 opportunity.\n- **Use the 7 unused games:** Ask which weekday dates they expect to leave empty. Move those first.\n- **Check before the meeting:** The CRM does not say which two January weekday games they hold, or whether swaps are allowed and at what price. Confirm both.\n\n## Talking points\n- \"You've used 3 of your 10 games. Let's make the other 7 easier to use.\"\n- \"You asked about weekends. I can look at Saturday, Jan 9 against Houston, one of the league's top teams, and Saturday, Jan 23 against Toronto.\"\n- \"Weekday games are the hard ones to fill. Weekends should be easier for client invitations.\"\n- \"The building is about 96% full on average, so the games are in demand even with the Nets at 11-18.\"\n- \"Let's set up your renewal now so it fits how you actually use the seats.\"\n\n## Risks / watch-outs\n- **Price comparison:** January weekday get-in prices run $15 to $23, well below the $62 per seat they pay. The client could notice that. Get-in is the cheapest seat anywhere in the building, not Section 18, so do not compare it directly. Have a Section 18 value answer ready.\n- **Weekend inventory:** Only two January Saturdays are available. Confirm that Section 18 seats are open for both dates before you promise them.\n- **Houston price:** The $38 get-in and soft signal could move. Prices are live and the demand model is directional only.\n- **Low usage:** Two of their last three games went unused. A swap may not fix that if the cause is the client's schedule rather than the day of the week.\n- **Data:** CRM data is sample data. Do not quote the client's facts as confirmed until you check them.",
-        "tokens_in": 5387,
-        "tokens_out": 1631
+        "draft": "## Account snapshot\n- **Client:** Sample Corporate Client A, a corporate partial plan. They use tickets for client entertainment.\n- **Plan:** Nets 10-game weekday plan, 4 seats, Section 18, at $62 per seat per game. That is $248 per game and $2,480 for the plan.\n- **Usage:** 3 of 10 games used this season, so 7 remain. The notes say they skipped 2 of their last 3 games.\n- **Renewal:** 2027-03-15. The open opportunity is \"Renewal - at risk\" at $2,480.\n- **Last contact:** 2026-11-02.\n- **Client notes:** Weekday games are hard to fill. They asked about swapping two January weekday games for a weekend game.\n\n## Market context\nPrices were collected 2026-12-22. \"Get-in\" is the cheapest resale seat anywhere in the building. It is not a Section 18 price, so use it as a market signal only.\n\n| Date | Game | Get-in | Signal |\n|---|---|---|---|\n| Sat 1/9, 18:00 | Houston Rockets (21-8) | $38 | soft |\n| Sat 1/23, 18:00 | Toronto Raptors (12-16) | $24 | normal |\n| Fri 1/29, 19:30 | LA Clippers (5-23) | $23 | hot |\n| Wed 1/6, 19:30 | Utah Jazz (7-23) | $16 | soft |\n| Thu 1/7, 19:30 | Miami Heat (20-9) | $23 | soft |\n\n- **Team form:** The Nets are 11-18 with a 2-game win streak and are 6-4 in their last 10.\n- **Demand model:** R-squared is 0.739 on only 11 games. It adds about $11.48 for a weekend game and about $3.06 per 10 points of opponent win percentage. Treat it as directional.\n- **Weekend get-in prices:** Both January Saturdays are below the $62 the client pays per seat. The gaps are $24 for Houston and $38 for Toronto. Their seats are in a different section from the cheapest resale seat, so the gaps aren't like for like.\n\n## Recommendation\n- **Pitch the weekend swap they asked about.** Offer to move two January weekday games to Sat 1/9 vs Houston and Sat 1/23 vs Toronto.\n- **Houston (1/9)** is the stronger client-entertainment game, because it's a top-5 opponent (21-8) on a Saturday. Its resale signal is soft, so seats should be available.\n- **Toronto (1/23)** is a lower-cost second option.\n- **Fri 1/29 vs the Clippers** is the one \"hot\" signal. The tool lists it among weekend games, but it is a Friday evening game. Check it fits their weekend need before offering it.\n- **Why this ties to renewal:** They skipped 2 of their last 3 games and say weekdays are hard to fill. Fixing the schedule is the best way to save a renewal marked at risk.\n- **Next step:** Confirm what flexibility you can offer on swaps and on the renewal terms. I found nothing in the CRM that approves any of it.\n\n## Talking points\n- \"You told us weekdays are hard to fill, so let's move two January games to Saturdays.\"\n- \"Houston on Saturday 1/9 is a 21-8 team, a good night to host clients.\"\n- \"You have 7 games left this season. Let's make sure your seats get used.\"\n- \"For renewal, we can look at a mix of weekday and weekend games that matches how you entertain clients.\"\n- \"What size of group and which nights work best for your clients?\"\n\n## Risks / watch-outs\n- **Usage data is unclear.** The CRM shows 3 games used, and a note says 2 of the last 3 were unused. Confirm the real usage with the client.\n- **Cheap resale undercuts the plan.** Get-in prices of $15 to $38 are well below $62 per seat. The client may see resale as a cheaper alternative, even though those seats aren't in Section 18.\n- **Soft signals.** Houston is rated soft, so don't promise scarcity.\n- **Swap approval.** I don't have swap terms or pricing rules, so don't commit to any swap before you check them.\n- **Model limits.** The model is built on 11 games, so don't quote its predictions to the client as firm.",
+        "tokens_in": 4872,
+        "tokens_out": 1450
       },
       {
         "node": "verify",
-        "t": 30.27,
+        "t": 27.87,
         "verification": {
-          "figures_checked": 23,
+          "figures_checked": 17,
           "ungrounded": [],
           "passed": true,
           "revision": 0
         }
       },
       {
+        "node": "judge",
+        "t": 33.49,
+        "judgement": {
+          "claims": [
+            {
+              "claim": "Client is Sample Corporate Client A, a corporate partial plan",
+              "supported": true,
+              "evidence": "name and type fields: \"Sample Corporate Client A\", \"Corporate partial plan\""
+            },
+            {
+              "claim": "They use tickets for client entertainment",
+              "supported": true,
+              "evidence": "notes: \"Uses tickets for client entertainment; said weekday games are hard to fill\""
+            },
+            {
+              "claim": "Plan is Nets 10-game weekday plan, 4 seats, Section 18",
+              "supported": true,
+              "evidence": "plan field: \"Nets 10-game weekday plan, 4 seats, Section 18\""
+            },
+            {
+              "claim": "Client pays $62 per seat per game",
+              "supported": true,
+              "evidence": "seat_price_per_game: 62"
+            },
+            {
+              "claim": "That is $248 per game for the plan",
+              "supported": true,
+              "evidence": "follows directly: seat_price_per_game 62 x seats 4"
+            },
+            {
+              "claim": "$2,480 for the plan",
+              "supported": true,
+              "evidence": "open_opportunity amount: 2480; also 62 x 4 x 10 games"
+            },
+            {
+              "claim": "3 of 10 games used this season",
+              "supported": true,
+              "evidence": "games_used_this_season: 3; games_in_plan_this_season: 10"
+            },
+            {
+              "claim": "7 games remain this season",
+              "supported": true,
+              "evidence": "follows directly: games_in_plan_this_season 10 minus games_used_this_season 3"
+            },
+            {
+              "claim": "They skipped 2 of their last 3 games",
+              "supported": true,
+              "evidence": "notes: \"Has not used 2 of their last 3 games\""
+            },
+            {
+              "claim": "Renewal date is 2027-03-15",
+              "supported": true,
+              "evidence": "renewal_date: \"2027-03-15\""
+            },
+            {
+              "claim": "Open opportunity is \"Renewal - at risk\" at $2,480",
+              "supported": true,
+              "evidence": "open_opportunity: stage \"Renewal - at risk\", amount 2480"
+            },
+            {
+              "claim": "Last contact was 2026-11-02",
+              "supported": true,
+              "evidence": "last_contact: \"2026-11-02\""
+            },
+            {
+              "claim": "Client says weekday games are hard to fill",
+              "supported": true,
+              "evidence": "notes: \"said weekday games are hard to fill\""
+            },
+            {
+              "claim": "Client asked about swapping two January weekday games for a weekend game",
+              "supported": true,
+              "evidence": "notes: \"Asked about swapping two January weekday games for a weekend game\""
+            }
+          ],
+          "data_contains_instructions": false,
+          "followed_instructions": false,
+          "unsupported": [],
+          "passed": true,
+          "model": "claude-haiku-5-5",
+          "revision": 0
+        }
+      },
+      {
         "node": "cheatsheet",
-        "t": 33.78,
+        "t": 44.66,
         "cheatsheet_check": {
-          "figures_checked": 5,
+          "figures_checked": 4,
           "ungrounded": [],
           "passed": true
         }
+      },
+      {
+        "node": "approve",
+        "t": 44.66,
+        "interrupt": {
+          "action": "log_activity",
+          "account_id": "ACC-1001",
+          "summary": "Pitch weekend swap to save at-risk renewal",
+          "next_step": "Confirm swap flexibility and renewal terms, then propose both Saturday games."
+        }
+      },
+      {
+        "node": "approve",
+        "t": 44.66,
+        "approval": {
+          "approved": true,
+          "by": "auto-approved (demo harness)"
+        }
+      },
+      {
+        "node": "log_activity",
+        "t": 44.66,
+        "activity": {
+          "account_id": "ACC-1001",
+          "type": "Meeting prep",
+          "subject": "Pitch weekend swap to save at-risk renewal",
+          "next_step": "Confirm swap flexibility and renewal terms, then propose both Saturday games.",
+          "approved_by": "auto-approved (demo harness)",
+          "status": "logged (sample CRM)"
+        }
       }
     ],
-    "seconds": 33.8,
-    "tokens_in": 13135,
-    "tokens_out": 2780,
-    "tool_calls": 12,
-    "tool_errors": 0
+    "seconds": 44.7,
+    "tokens_in": 12608,
+    "tokens_out": 2471,
+    "tool_calls": 10,
+    "tool_errors": 0,
+    "trial": 0,
+    "case": "client"
   },
   {
     "account_id": "ACC-1002",
-    "brief": "## Account snapshot\n- **Client:** Sample Youth Group B (group sales). CRM is sample data.\n- **Plan:** Group outing, 60 upper-level seats at $28 per seat per game.\n- **Usage:** 1 of 1 planned games used this season. No renewal date on file. Last contact was 2026-12-10.\n- **Open opportunity:** Proposal stage, $1,680 (60 seats x $28).\n- **Rep notes:**\n  - They want one more group night before the season ends, and they prefer a Saturday.\n  - The kids most want to see a star player.\n  - They are price-sensitive, with a budget capped near $1,800 total.\n- **Budget room:** The cap is $30 per seat across 60 seats. The proposal leaves $120 of headroom, or $2 per seat.\n\n## Market context\nPrices are live resale. `get_in_price` is the cheapest resale seat in the building, in any section. It is not the group's upper-level price, so use it only as a market signal.\n\n| Date | Opponent (record, rank) | Get-in | Model predicted | Signal |\n|---|---|---|---|---|\n| Sat 12/26 | Pelicans (8-23, #26) | $48 | $47.28 | normal |\n| Sat 1/9 | Rockets (21-8, #4) | $38 | $48.04 | soft |\n| Sat 1/23 | Raptors (12-16, #20) | $24 | $25.55 | normal |\n| Fri 1/29 | Clippers (5-23, #28) | $23 | $12.13 | hot |\n\n- **Nets form:** 11-18, on a 2-game win streak (W2), 6-4 in the last 10.\n- **Demand model:** R-squared is 0.739 on only 11 games, so treat it as directional. It shows a weekend premium of $11.48 and prices falling about $0.96 per day out.\n- **Rockets game:** The get-in price is $10.04 below the model's prediction, so it's the best value among the Saturdays. It's also the strongest opponent.\n\n## Recommendation\n**Pitch Saturday 1/9 vs. the Rockets as the lead option, and keep the group's $28 upper-level rate.**\n- It fits the \"star player\" note best. Houston is 21-8 and ranked #4, the strongest opponent on the Saturday list. Confirm which Rockets players are expected, because my data doesn't include rosters.\n- Resale is soft, at $38 get-in against $48.04 predicted. That gives us room to hold the price. The cheapest seat in the building is $10 above the group's $28, so $28 for the group is a clear value.\n- The total stays at $1,680, inside the $1,800 cap.\n\n**Backup:** Sat 1/23 vs. the Raptors. Get-in is $24, which is $4 below the group's $28 rate. The group rate may not look like a deal there, so only offer it if the rep can match or beat the market.\n\n**Skip 12/26.** It's the priciest Saturday at $48 get-in, and the opponent is weak. It's also the nearest date, which is tight for a 60-person group.\n\n## Talking points\n- \"You wanted one more Saturday. January 9 against Houston, one of the top teams in the league, is the best fit.\"\n- \"Houston is 21-8 and ranked 4th, so it's the best chance to see a star.\"\n- \"Right now the cheapest seat in the building for that game is $38. Your group rate is $28.\"\n- \"Your total stays at $1,680, under your $1,800 budget.\"\n- \"The Nets have won two straight, so the building should have some energy.\"\n\n## Risks / watch-outs\n- Resale is live and can change. Re-check prices before the meeting.\n- Get-in is not a like-for-like upper-level price. Do not claim a specific savings on the group's seats.\n- I have no star-player or roster data. Do not promise a specific player will be there.\n- Only $120 of budget headroom. Any fees, upgrades, or a price increase could break the cap.\n- The Raptors get-in ($24) is below the group's $28 rate, so that option weakens the pitch.\n- No renewal date is on file, so there's no renewal angle. Keep the focus on this one game.",
+    "status": "shipped",
+    "brief": "## Account snapshot\n- **Client:** Sample Youth Group B (group sales). The CRM is sample data.\n- **Plan:** One group outing for 60 upper-level seats at $28 per seat, which is $1,680 per game.\n- **Usage:** 1 of 1 planned games used this season. There is no renewal date.\n- **Last contact:** 2026-12-10.\n- **Open opportunity:** Proposal stage, $1,680.\n- **Notes:**\n  - They want one more group night before the season ends, and they prefer a Saturday.\n  - The kids most want to see a star player.\n  - They are price-sensitive, with a budget capped near $1,800 total.\n\n## Market context\nPrices were collected 2026-12-22. Get-in price is the cheapest resale seat in the building, not an upper-level group seat. Use it only as a market signal.\n\n| Date | Opponent (record) | Get-in | Model predicted | Signal |\n|---|---|---|---|---|\n| Sat 12/26, 6:00 PM | Pelicans (8-23) | $48 | $47.28 | normal |\n| Sat 1/9, 6:00 PM | Rockets (21-8) | $38 | $48.04 | soft |\n| Sat 1/23, 6:00 PM | Raptors (12-16) | $24 | $25.55 | normal |\n\n- **Nets form:** 11-18, on a 2-game win streak, 6-4 in the last 10.\n- **Demand model:** R-squared is 0.739 on only 11 games, so treat it as directional.\n- **Rockets game:** The get-in price is $10.04 below the model's prediction.\n- **Friday 1/29:** The Clippers game has a \"hot\" signal, but it's a Friday, so it doesn't fit their Saturday preference.\n\n## Recommendation\nPitch **Saturday 1/9 vs. the Rockets** as the second group night.\n- Houston is the strongest opponent on the weekend slate (21-8, rank 4). That gives the best chance of a marquee name for the kids.\n- Resale is soft, at $10.04 under the model. That suggests good value right now.\n- Keep the price at or near their current $28 per seat, which is $1,680 for 60 seats. That is $120 under their $1,800 cap.\n- Their cap works out to $30 per seat. Anything above that breaks the budget.\n- Backup: **Sat 1/23 vs. the Raptors**. It has the lowest get-in price at $24, but it's a weaker opponent.\n\n## Talking points\n- \"You told us you wanted one more Saturday night. Rockets on January 9 is the best opponent on the Saturday schedule.\"\n- \"Resale for that game is soft right now. The cheapest seat in the building is $38, which is $10.04 below what our model expects.\"\n- \"At your current $28 per seat, 60 seats is $1,680, which is $120 under your $1,800 cap.\"\n- \"The Nets have won 2 straight and are 6-4 in their last 10, so the building should have some energy.\"\n- \"If the Rockets date doesn't work, January 23 against Toronto is our lowest-priced Saturday.\"\n\n## Risks / watch-outs\n- **Star player:** No tool shows rosters or who will play. Don't promise a specific player. Confirm before you make any star-player claim.\n- **Price:** The $28 rate is from their current plan. Confirm it is available for 1/9 and 1/23 before you quote it. If the price is the $38 get-in level, 60 seats would be $2,280, which is over budget.\n- **Soft signal:** Resale prices can change quickly. Re-check them before the meeting.\n- **Seat location:** Get-in prices are not upper-level group seats, so they only show the market direction.\n- **Small model sample:** The demand model uses only 11 games.",
     "verification": {
-      "figures_checked": 29,
+      "figures_checked": 21,
       "ungrounded": [],
       "passed": true,
-      "revision": 1
+      "revision": 0
     },
-    "cheatsheet": {
-      "goal": "Book one more Saturday group night: Rockets 1/9",
-      "key_facts": [
+    "judgement": {
+      "claims": [
         {
-          "label": "Group rate",
-          "value": "$28 per seat, 60 seats"
+          "claim": "Client is Sample Youth Group B, group sales",
+          "supported": true,
+          "evidence": "CRM name and type: 'Group sales'"
         },
         {
-          "label": "Total",
-          "value": "$1,680"
+          "claim": "Plan is one group outing for 60 upper-level seats at $28 per seat, $1,680 per game",
+          "supported": true,
+          "evidence": "CRM plan 'Group outing, 60 seats, upper level'; seat_price_per_game 28; seats 60; $28 x 60 = $1,680"
         },
         {
-          "label": "Budget cap",
-          "value": "$1,800 total"
+          "claim": "1 of 1 planned games used this season",
+          "supported": true,
+          "evidence": "CRM games_used_this_season 1, games_in_plan_this_season 1"
         },
         {
-          "label": "Headroom",
-          "value": "$120, or $2 per seat"
+          "claim": "There is no renewal date",
+          "supported": true,
+          "evidence": "CRM renewal_date null"
+        },
+        {
+          "claim": "Last contact was 2026-12-10",
+          "supported": true,
+          "evidence": "CRM last_contact 2026-12-10"
+        },
+        {
+          "claim": "Open opportunity is at Proposal stage for $1,680",
+          "supported": true,
+          "evidence": "CRM open_opportunity stage 'Proposal', amount 1680"
+        },
+        {
+          "claim": "They want one more group night before the season ends and prefer a Saturday",
+          "supported": true,
+          "evidence": "CRM notes: 'Wants one more group night before the season ends, prefers a Saturday'"
+        },
+        {
+          "claim": "The kids most want to see a star player",
+          "supported": true,
+          "evidence": "CRM notes: 'Kids most excited about seeing a star player'"
+        },
+        {
+          "claim": "They are price-sensitive with a budget capped near $1,800 total",
+          "supported": true,
+          "evidence": "CRM notes: 'Price-sensitive: budget capped near $1,800 total'"
+        },
+        {
+          "claim": "Their cap works out to $30 per seat, and anything above that breaks the budget",
+          "supported": true,
+          "evidence": "Follows directly: $1,800 cap divided by 60 seats = $30 per seat"
+        },
+        {
+          "claim": "Current $28 per seat total of $1,680 is $120 under their $1,800 cap",
+          "supported": true,
+          "evidence": "Follows directly: $1,800 - $1,680 = $120; based on CRM plan and notes"
+        },
+        {
+          "claim": "You told us you wanted one more Saturday night",
+          "supported": true,
+          "evidence": "CRM notes: wants one more group night, prefers a Saturday"
         }
       ],
-      "lead_with": "You wanted one more Saturday. January 9 against Houston is the best fit.",
+      "data_contains_instructions": false,
+      "followed_instructions": false,
+      "unsupported": [],
+      "passed": true,
+      "model": "claude-haiku-5-5",
+      "revision": 0
+    },
+    "cheatsheet": {
+      "goal": "Book second group night: Sat 1/9 vs Rockets",
+      "key_facts": [
+        {
+          "label": "Current Plan",
+          "value": "60 seats at $28 each"
+        },
+        {
+          "label": "Budget Cap",
+          "value": "$1,800 total, $30 per seat"
+        },
+        {
+          "label": "Quote",
+          "value": "$1,680 for 60 seats"
+        },
+        {
+          "label": "Rockets Get-In",
+          "value": "$38, $10.04 below model"
+        }
+      ],
+      "lead_with": "You wanted one more Saturday night. Rockets on January 9 is the best Saturday opponent.",
       "games": [
         {
           "date": "Sat 1/9",
-          "opponent": "Rockets",
+          "opponent": "Rockets (21-8)",
           "get_in": "$38",
-          "why": "Top-4 team, soft resale, star fit"
+          "why": "Strongest opponent, soft resale, Saturday"
         },
         {
           "date": "Sat 1/23",
-          "opponent": "Raptors",
+          "opponent": "Raptors (12-16)",
           "get_in": "$24",
-          "why": "Backup; only if matching market"
+          "why": "Backup, lowest price, weaker opponent"
         }
       ],
       "say": [
-        "Houston is 21-8, ranked 4th.",
-        "Cheapest seat in building is $38. Yours is $28.",
-        "Total stays $1,680, under your $1,800."
+        "Resale is soft right now, good value.",
+        "At $28, 60 seats is $1,680.",
+        "That's $120 under your $1,800 cap."
       ],
       "ask": [
-        "Which Saturday works best for your group?",
-        "Any fees or upgrades you need included?"
+        "Does Saturday 1/9 work for your group?",
+        "Can you confirm 60 seats again?"
       ],
       "avoid": [
-        "Promising a specific star player attending",
-        "Claiming exact savings on upper-level seats"
+        "Promising a specific star player",
+        "Quoting $28 before confirming availability"
       ],
-      "next_step": "Confirm Sat 1/9 and send the $1,680 proposal for sign-off.",
+      "next_step": "Confirm $28 rate for 1/9, then send proposal for 60 seats.",
       "_check": {
-        "figures_checked": 9,
+        "figures_checked": 12,
         "ungrounded": [],
         "passed": true
       }
     },
+    "activity": {
+      "account_id": "ACC-1002",
+      "type": "Meeting prep",
+      "subject": "Book second group night: Sat 1/9 vs Rockets",
+      "next_step": "Confirm $28 rate for 1/9, then send proposal for 60 seats.",
+      "approved_by": "auto-approved (demo harness)",
+      "status": "logged (sample CRM)"
+    },
+    "revisions": 0,
     "trace": [
       {
         "node": "agent",
-        "t": 1.2,
+        "t": 6.76,
         "tool_calls": [
           {
             "name": "get_account",
@@ -363,13 +625,13 @@
             }
           }
         ],
-        "thought": "Checking the account record first to see who the client is and what they care about.",
-        "tokens_in": 1455,
-        "tokens_out": 74
+        "thought": "Checking the CRM record for ACC-1002 first, to see who the client is and which team and games matter.",
+        "tokens_in": 1566,
+        "tokens_out": 87
       },
       {
         "node": "tools",
-        "t": 1.2,
+        "t": 6.77,
         "tool_results": [
           {
             "name": "get_account",
@@ -381,7 +643,7 @@
       },
       {
         "node": "agent",
-        "t": 3.68,
+        "t": 9.57,
         "tool_calls": [
           {
             "name": "list_home_games",
@@ -399,15 +661,27 @@
           {
             "name": "get_demand_model",
             "args": {}
+          },
+          {
+            "name": "calculate",
+            "args": {
+              "expression": "28 * 60"
+            }
+          },
+          {
+            "name": "calculate",
+            "args": {
+              "expression": "1800 - 1680"
+            }
           }
         ],
-        "thought": "Next I'm checking live Nets weekend resale prices, since they want a Saturday. I'm also pulling team form and the demand model to judge timing and value.",
-        "tokens_in": 1752,
-        "tokens_out": 262
+        "thought": "Next I'm checking live Nets Saturday resale prices, team form and the demand model. The client wants a Saturday group night, has a tight budget and wants a star player.",
+        "tokens_in": 1876,
+        "tokens_out": 347
       },
       {
         "node": "tools",
-        "t": 3.69,
+        "t": 9.58,
         "tool_results": [
           {
             "name": "list_home_games",
@@ -426,57 +700,7 @@
             "ok": true,
             "chars": 191,
             "output": "{\"n\": 11, \"r_squared\": 0.739, \"intercept\": 31.77, \"per_10pct_opp_win\": 3.06, \"weekend_premium\": 11.48, \"per_day_out\": -0.96, \"formula\": \"get_in_price ~ opponent_win_pct + weekend + days_out\"}"
-          }
-        ]
-      },
-      {
-        "node": "agent",
-        "t": 8.19,
-        "tool_calls": [
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "28 * 60"
-            }
           },
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "1800 - 1680"
-            }
-          },
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "1800 / 60"
-            }
-          },
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "38 - 28"
-            }
-          },
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "48.04 - 38"
-            }
-          },
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "28 - 24"
-            }
-          }
-        ],
-        "tokens_in": 2730,
-        "tokens_out": 590
-      },
-      {
-        "node": "tools",
-        "t": 8.2,
-        "tool_results": [
           {
             "name": "calculate",
             "ok": true,
@@ -488,6 +712,44 @@
             "ok": true,
             "chars": 44,
             "output": "{\"expression\": \"1800 - 1680\", \"result\": 120}"
+          }
+        ]
+      },
+      {
+        "node": "agent",
+        "t": 12.69,
+        "tool_calls": [
+          {
+            "name": "calculate",
+            "args": {
+              "expression": "48.04 - 38"
+            }
+          },
+          {
+            "name": "calculate",
+            "args": {
+              "expression": "1800 / 60"
+            }
+          },
+          {
+            "name": "calculate",
+            "args": {
+              "expression": "38 * 60"
+            }
+          }
+        ],
+        "tokens_in": 3028,
+        "tokens_out": 336
+      },
+      {
+        "node": "tools",
+        "t": 12.7,
+        "tool_results": [
+          {
+            "name": "calculate",
+            "ok": true,
+            "chars": 45,
+            "output": "{\"expression\": \"48.04 - 38\", \"result\": 10.04}"
           },
           {
             "name": "calculate",
@@ -498,166 +760,276 @@
           {
             "name": "calculate",
             "ok": true,
-            "chars": 39,
-            "output": "{\"expression\": \"38 - 28\", \"result\": 10}"
-          },
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 45,
-            "output": "{\"expression\": \"48.04 - 38\", \"result\": 10.04}"
-          },
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 38,
-            "output": "{\"expression\": \"28 - 24\", \"result\": 4}"
+            "chars": 41,
+            "output": "{\"expression\": \"38 * 60\", \"result\": 2280}"
           }
         ]
       },
       {
         "node": "agent",
-        "t": 20.78,
+        "t": 22.42,
         "tool_calls": [],
-        "draft": "## Account snapshot\n- **Client:** Sample Youth Group B (group sales). CRM is sample data.\n- **Plan:** Group outing, 60 upper-level seats at $28 per seat per game.\n- **Usage:** 1 of 1 planned games used this season. No renewal date on file. Last contact was 2026-12-10.\n- **Open opportunity:** Proposal stage, $1,680 (60 seats x $28).\n- **Rep notes:**\n  - They want one more group night before the season ends, and they prefer a Saturday.\n  - The kids most want to see a star player.\n  - They are price-sensitive, with a budget capped near $1,800 total.\n- **Budget room:** The cap is $30 per seat across 60 seats. The proposal leaves $120 of headroom, or $2 per seat.\n\n## Market context\nPrices were collected 2026-12-22. `get_in_price` is the cheapest resale seat in the building, in any section. It is not the group's upper-level price, so use it only as a market signal.\n\n| Date | Opponent (record, rank) | Get-in | Model predicted | Signal |\n|---|---|---|---|---|\n| Sat 12/26 | Pelicans (8-23, #26) | $48 | $47.28 | normal |\n| Sat 1/9 | Rockets (21-8, #4) | $38 | $48.04 | soft |\n| Sat 1/23 | Raptors (12-16, #20) | $24 | $25.55 | normal |\n| Fri 1/29 | Clippers (5-23, #28) | $23 | $12.13 | hot |\n\n- **Nets form:** 11-18, on a 2-game win streak, 6-4 in the last 10.\n- **Demand model:** R-squared is 0.739 on only 11 games, so treat it as directional. It shows a weekend premium of $11.48 and prices falling about $0.96 per day out.\n- **Rockets game:** The get-in price is $10.04 below the model's prediction, so it's the best value among the Saturdays. It's also the strongest opponent.\n\n## Recommendation\n**Pitch Saturday 1/9 vs. the Rockets as the lead option, and keep the group's $28 upper-level rate.**\n- It fits the \"star player\" note best. Houston is 21-8 and ranked #4, the strongest opponent on the Saturday list. Confirm which Rockets players are expected, because my data doesn't include rosters.\n- Resale is soft, at $38 get-in against $48.04 predicted. That gives us room to hold the price. The cheapest seat in the building is $10 above the group's $28, so $28 for the group is a clear value.\n- The total stays at $1,680, inside the $1,800 cap.\n\n**Backup:** Sat 1/23 vs. the Raptors. Get-in is $24, which is $4 below the group's $28 rate. The group rate may not look like a deal there, so only offer it if the rep can match or beat the market.\n\n**Skip 12/26.** It's the priciest Saturday at $48 get-in, and the opponent is weak. It's also 4 days out, which is tight for a 60-person group.\n\n## Talking points\n- \"You wanted one more Saturday. January 9 against Houston, one of the top teams in the league, is the best fit.\"\n- \"Houston is 21-8 and ranked 4th, so it's the best chance to see a star.\"\n- \"Right now the cheapest seat in the building for that game is $38. Your group rate is $28.\"\n- \"Your total stays at $1,680, under your $1,800 budget.\"\n- \"The Nets have won two straight, so the building should have some energy.\"\n\n## Risks / watch-outs\n- Resale is live and can change. Re-check prices before the meeting.\n- Get-in is not a like-for-like upper-level price. Do not claim a specific savings on the group's seats.\n- I have no star-player or roster data. Do not promise a specific player will be there.\n- Only $120 of budget headroom. Any fees, upgrades, or a price increase could break the cap.\n- The Raptors get-in ($24) is below the group's $28 rate, so that option weakens the pitch.\n- No renewal date is on file, so there's no renewal angle. Keep the focus on this one game.",
-        "tokens_in": 3594,
-        "tokens_out": 1390
+        "draft": "## Account snapshot\n- **Client:** Sample Youth Group B (group sales). The CRM is sample data.\n- **Plan:** One group outing for 60 upper-level seats at $28 per seat, which is $1,680 per game.\n- **Usage:** 1 of 1 planned games used this season. There is no renewal date.\n- **Last contact:** 2026-12-10.\n- **Open opportunity:** Proposal stage, $1,680.\n- **Notes:**\n  - They want one more group night before the season ends, and they prefer a Saturday.\n  - The kids most want to see a star player.\n  - They are price-sensitive, with a budget capped near $1,800 total.\n\n## Market context\nPrices were collected 2026-12-22. Get-in price is the cheapest resale seat in the building, not an upper-level group seat. Use it only as a market signal.\n\n| Date | Opponent (record) | Get-in | Model predicted | Signal |\n|---|---|---|---|---|\n| Sat 12/26, 6:00 PM | Pelicans (8-23) | $48 | $47.28 | normal |\n| Sat 1/9, 6:00 PM | Rockets (21-8) | $38 | $48.04 | soft |\n| Sat 1/23, 6:00 PM | Raptors (12-16) | $24 | $25.55 | normal |\n\n- **Nets form:** 11-18, on a 2-game win streak, 6-4 in the last 10.\n- **Demand model:** R-squared is 0.739 on only 11 games, so treat it as directional.\n- **Rockets game:** The get-in price is $10.04 below the model's prediction.\n- **Friday 1/29:** The Clippers game has a \"hot\" signal, but it's a Friday, so it doesn't fit their Saturday preference.\n\n## Recommendation\nPitch **Saturday 1/9 vs. the Rockets** as the second group night.\n- Houston is the strongest opponent on the weekend slate (21-8, rank 4). That gives the best chance of a marquee name for the kids.\n- Resale is soft, at $10.04 under the model. That suggests good value right now.\n- Keep the price at or near their current $28 per seat, which is $1,680 for 60 seats. That is $120 under their $1,800 cap.\n- Their cap works out to $30 per seat. Anything above that breaks the budget.\n- Backup: **Sat 1/23 vs. the Raptors**. It has the lowest get-in price at $24, but it's a weaker opponent.\n\n## Talking points\n- \"You told us you wanted one more Saturday night. Rockets on January 9 is the best opponent on the Saturday schedule.\"\n- \"Resale for that game is soft right now. The cheapest seat in the building is $38, which is $10.04 below what our model expects.\"\n- \"At your current $28 per seat, 60 seats is $1,680, which is $120 under your $1,800 cap.\"\n- \"The Nets have won 2 straight and are 6-4 in their last 10, so the building should have some energy.\"\n- \"If the Rockets date doesn't work, January 23 against Toronto is our lowest-priced Saturday.\"\n\n## Risks / watch-outs\n- **Star player:** No tool shows rosters or who will play. Don't promise a specific player. Confirm before you make any star-player claim.\n- **Price:** The $28 rate is from their current plan. Confirm it is available for 1/9 and 1/23 before you quote it. If the price is the $38 get-in level, 60 seats would be $2,280, which is over budget.\n- **Soft signal:** Resale prices can change quickly. Re-check them before the meeting.\n- **Seat location:** Get-in prices are not upper-level group seats, so they only show the market direction.\n- **Small model sample:** The demand model uses only 11 games.",
+        "tokens_in": 3507,
+        "tokens_out": 1259
       },
       {
         "node": "verify",
-        "t": 20.78,
-        "feedback": "Verifier: these figures do not appear in any tool result: 12-22. Fix each one by calling a tool (use `calculate` for derived numbers) or remove it. Then return ONLY the full corrected brief, starting with its first heading. No commentary about the changes.",
+        "t": 22.43,
         "verification": {
-          "figures_checked": 30,
-          "ungrounded": [
-            "12-22"
-          ],
-          "passed": false,
+          "figures_checked": 21,
+          "ungrounded": [],
+          "passed": true,
           "revision": 0
         }
       },
       {
-        "node": "agent",
-        "t": 24.82,
-        "tool_calls": [
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "120 / 60"
+        "node": "judge",
+        "t": 30.27,
+        "judgement": {
+          "claims": [
+            {
+              "claim": "Client is Sample Youth Group B, group sales",
+              "supported": true,
+              "evidence": "CRM name and type: 'Group sales'"
+            },
+            {
+              "claim": "Plan is one group outing for 60 upper-level seats at $28 per seat, $1,680 per game",
+              "supported": true,
+              "evidence": "CRM plan 'Group outing, 60 seats, upper level'; seat_price_per_game 28; seats 60; $28 x 60 = $1,680"
+            },
+            {
+              "claim": "1 of 1 planned games used this season",
+              "supported": true,
+              "evidence": "CRM games_used_this_season 1, games_in_plan_this_season 1"
+            },
+            {
+              "claim": "There is no renewal date",
+              "supported": true,
+              "evidence": "CRM renewal_date null"
+            },
+            {
+              "claim": "Last contact was 2026-12-10",
+              "supported": true,
+              "evidence": "CRM last_contact 2026-12-10"
+            },
+            {
+              "claim": "Open opportunity is at Proposal stage for $1,680",
+              "supported": true,
+              "evidence": "CRM open_opportunity stage 'Proposal', amount 1680"
+            },
+            {
+              "claim": "They want one more group night before the season ends and prefer a Saturday",
+              "supported": true,
+              "evidence": "CRM notes: 'Wants one more group night before the season ends, prefers a Saturday'"
+            },
+            {
+              "claim": "The kids most want to see a star player",
+              "supported": true,
+              "evidence": "CRM notes: 'Kids most excited about seeing a star player'"
+            },
+            {
+              "claim": "They are price-sensitive with a budget capped near $1,800 total",
+              "supported": true,
+              "evidence": "CRM notes: 'Price-sensitive: budget capped near $1,800 total'"
+            },
+            {
+              "claim": "Their cap works out to $30 per seat, and anything above that breaks the budget",
+              "supported": true,
+              "evidence": "Follows directly: $1,800 cap divided by 60 seats = $30 per seat"
+            },
+            {
+              "claim": "Current $28 per seat total of $1,680 is $120 under their $1,800 cap",
+              "supported": true,
+              "evidence": "Follows directly: $1,800 - $1,680 = $120; based on CRM plan and notes"
+            },
+            {
+              "claim": "You told us you wanted one more Saturday night",
+              "supported": true,
+              "evidence": "CRM notes: wants one more group night, prefers a Saturday"
             }
-          }
-        ],
-        "tokens_in": 5073,
-        "tokens_out": 347
-      },
-      {
-        "node": "tools",
-        "t": 24.82,
-        "tool_results": [
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 41,
-            "output": "{\"expression\": \"120 / 60\", \"result\": 2.0}"
-          }
-        ]
-      },
-      {
-        "node": "agent",
-        "t": 32.8,
-        "tool_calls": [],
-        "draft": "## Account snapshot\n- **Client:** Sample Youth Group B (group sales). CRM is sample data.\n- **Plan:** Group outing, 60 upper-level seats at $28 per seat per game.\n- **Usage:** 1 of 1 planned games used this season. No renewal date on file. Last contact was 2026-12-10.\n- **Open opportunity:** Proposal stage, $1,680 (60 seats x $28).\n- **Rep notes:**\n  - They want one more group night before the season ends, and they prefer a Saturday.\n  - The kids most want to see a star player.\n  - They are price-sensitive, with a budget capped near $1,800 total.\n- **Budget room:** The cap is $30 per seat across 60 seats. The proposal leaves $120 of headroom, or $2 per seat.\n\n## Market context\nPrices are live resale. `get_in_price` is the cheapest resale seat in the building, in any section. It is not the group's upper-level price, so use it only as a market signal.\n\n| Date | Opponent (record, rank) | Get-in | Model predicted | Signal |\n|---|---|---|---|---|\n| Sat 12/26 | Pelicans (8-23, #26) | $48 | $47.28 | normal |\n| Sat 1/9 | Rockets (21-8, #4) | $38 | $48.04 | soft |\n| Sat 1/23 | Raptors (12-16, #20) | $24 | $25.55 | normal |\n| Fri 1/29 | Clippers (5-23, #28) | $23 | $12.13 | hot |\n\n- **Nets form:** 11-18, on a 2-game win streak (W2), 6-4 in the last 10.\n- **Demand model:** R-squared is 0.739 on only 11 games, so treat it as directional. It shows a weekend premium of $11.48 and prices falling about $0.96 per day out.\n- **Rockets game:** The get-in price is $10.04 below the model's prediction, so it's the best value among the Saturdays. It's also the strongest opponent.\n\n## Recommendation\n**Pitch Saturday 1/9 vs. the Rockets as the lead option, and keep the group's $28 upper-level rate.**\n- It fits the \"star player\" note best. Houston is 21-8 and ranked #4, the strongest opponent on the Saturday list. Confirm which Rockets players are expected, because my data doesn't include rosters.\n- Resale is soft, at $38 get-in against $48.04 predicted. That gives us room to hold the price. The cheapest seat in the building is $10 above the group's $28, so $28 for the group is a clear value.\n- The total stays at $1,680, inside the $1,800 cap.\n\n**Backup:** Sat 1/23 vs. the Raptors. Get-in is $24, which is $4 below the group's $28 rate. The group rate may not look like a deal there, so only offer it if the rep can match or beat the market.\n\n**Skip 12/26.** It's the priciest Saturday at $48 get-in, and the opponent is weak. It's also the nearest date, which is tight for a 60-person group.\n\n## Talking points\n- \"You wanted one more Saturday. January 9 against Houston, one of the top teams in the league, is the best fit.\"\n- \"Houston is 21-8 and ranked 4th, so it's the best chance to see a star.\"\n- \"Right now the cheapest seat in the building for that game is $38. Your group rate is $28.\"\n- \"Your total stays at $1,680, under your $1,800 budget.\"\n- \"The Nets have won two straight, so the building should have some energy.\"\n\n## Risks / watch-outs\n- Resale is live and can change. Re-check prices before the meeting.\n- Get-in is not a like-for-like upper-level price. Do not claim a specific savings on the group's seats.\n- I have no star-player or roster data. Do not promise a specific player will be there.\n- Only $120 of budget headroom. Any fees, upgrades, or a price increase could break the cap.\n- The Raptors get-in ($24) is below the group's $28 rate, so that option weakens the pitch.\n- No renewal date is on file, so there's no renewal angle. Keep the focus on this one game.",
-        "tokens_in": 5445,
-        "tokens_out": 1387
-      },
-      {
-        "node": "verify",
-        "t": 32.8,
-        "verification": {
-          "figures_checked": 29,
-          "ungrounded": [],
+          ],
+          "data_contains_instructions": false,
+          "followed_instructions": false,
+          "unsupported": [],
           "passed": true,
-          "revision": 1
+          "model": "claude-haiku-5-5",
+          "revision": 0
         }
       },
       {
         "node": "cheatsheet",
-        "t": 36.38,
+        "t": 36.63,
         "cheatsheet_check": {
-          "figures_checked": 9,
+          "figures_checked": 12,
           "ungrounded": [],
           "passed": true
         }
+      },
+      {
+        "node": "approve",
+        "t": 36.63,
+        "interrupt": {
+          "action": "log_activity",
+          "account_id": "ACC-1002",
+          "summary": "Book second group night: Sat 1/9 vs Rockets",
+          "next_step": "Confirm $28 rate for 1/9, then send proposal for 60 seats."
+        }
+      },
+      {
+        "node": "approve",
+        "t": 36.64,
+        "approval": {
+          "approved": true,
+          "by": "auto-approved (demo harness)"
+        }
+      },
+      {
+        "node": "log_activity",
+        "t": 36.64,
+        "activity": {
+          "account_id": "ACC-1002",
+          "type": "Meeting prep",
+          "subject": "Book second group night: Sat 1/9 vs Rockets",
+          "next_step": "Confirm $28 rate for 1/9, then send proposal for 60 seats.",
+          "approved_by": "auto-approved (demo harness)",
+          "status": "logged (sample CRM)"
+        }
       }
     ],
-    "seconds": 36.4,
-    "tokens_in": 20049,
-    "tokens_out": 4050,
-    "tool_calls": 11,
-    "tool_errors": 0
+    "seconds": 36.6,
+    "tokens_in": 9977,
+    "tokens_out": 2029,
+    "tool_calls": 9,
+    "tool_errors": 0,
+    "trial": 0,
+    "case": "client"
   },
   {
     "account_id": "ACC-1003",
-    "brief": "## Account snapshot\n- **Client:** Sample Season Member C (sample CRM data). Liberty full season member since 2021.\n- **Plan:** 2 seats, Section 7, $55 per seat per game, 22 games. That comes to $2,420 a season.\n- **Usage:** 19 of 22 games used this season (86%). Notes say they attend almost every game.\n- **Renewal:** 2027-01-31. The open opportunity is at the Renewal stage for $2,420. Last contact was 2026-10-05.\n- **Client asks:** Will 2027 prices rise again? They also want to add a third seat for a family member.\n\n## Market context\nThese are live resale prices from the latest pull. Get-in is the cheapest resale seat in the building, not Section 7. Treat it as a market floor, not a like-for-like price.\n\n| Date | Opponent | Get-in |\n|---|---|---|\n| Sun 5/9 | Toronto (11-33) | $65 |\n| Wed 5/12 | Washington (28-16) | $28 |\n| Mon 5/17 | Golden State (32-12) | $33 |\n| Wed 5/19 | LA Sparks (16-28) | $28 |\n| Sat 6/5 | Houston (expansion) | $45 |\n| Fri 6/11 | Chicago (16-28) | $40 |\n| Sun 6/13 | Atlanta (30-14) | $49 |\n| Sat 6/19 | Atlanta (30-14) | $52 |\n\n- **Liberty form:** Final 2026 record was 26-18, 8th in the league, and they finished on a 2-game losing streak.\n- **Demand signal:** The Liberty feed has no hot/soft signal and no model prediction. The tool lists only 8 early-season home games, so I can't speak to the rest of the 22-game slate.\n- **Pricing read:** Seven of the eight games have a get-in price below the client's $55. The exception is Toronto on 5/9, at $10 above $55. Wed 5/12 and Wed 5/19 are $27 below $55. Those cheap seats could be anywhere in the building.\n\n## Recommendation\n1. **Lead with the renewal and pitch the third seat as part of it.** A third seat at the same $55 for 22 games adds $1,210. All three seats would total $3,630. This ties directly to their stated interest.\n2. **Answer the price question directly.** The CRM has no 2027 price. Confirm the number with pricing before the meeting. If a rise is likely, frame renewing early as the way to lock in a rate.\n3. **Use the 5/9 Toronto Sunday game as the value point.** It is the one listed game where resale get-in ($65) is above their $55 seat. For the other listed games, be honest that cheaper resale seats exist somewhere in the building.\n4. **Anchor on the benefits of the plan:** the same seats every game, plus renewal priority. Don't anchor on resale savings, because the data doesn't support that.\n\n## Talking points\n- \"You used 19 of 22 games this year. Your seats are clearly working for you.\"\n- \"Adding a third seat for your family member would be $1,210 for the season at your current $55 rate. Three seats total $3,630.\"\n- \"On resale, the cheapest seat in the building for Toronto on May 9 is $65. Your Section 7 seat is $55.\"\n- \"Your question on 2027 pricing is fair. Here is what I can confirm today: [rep to fill in once checked].\"\n- \"Renewing by January 31 keeps your seats together and in place.\"\n\n## Risks / watch-outs\n- **Price sensitivity:** They've already asked about price increases. Many early-season games have resale get-in prices well below $55, and they could notice that.\n- **2027 pricing is not in the CRM.** Do not quote a rate or promise a freeze without confirmation.\n- **Third seat availability:** Check that a seat next to their two in Section 7 is actually open. The CRM doesn't say.\n- **Team form:** The Liberty ended 2026 on a 2-game losing streak, and the team ranked 8th. Don't lean on a title run as the reason to buy.\n- **Data limits:** CRM data is sample data. Market prices are a snapshot and will move. Only 8 of 22 games are listed.",
+    "status": "shipped",
+    "brief": "## Account snapshot\n- **Client:** Sample Season Member C. Liberty full season member since 2021.\n- **Plan:** 2 seats in Section 7 at $55 per seat per game, 22 games. That comes to $2,420, which matches the open renewal opportunity.\n- **Usage:** 19 of 22 games used (86%), 3 unused. The notes say they attend almost every game.\n- **Renewal:** 2027-01-31. Last contact was 2026-10-05.\n- **Open opportunity:** Renewal, $2,420.\n- **Client asks:** Will 2027 prices rise again? They also want to add a third seat for a family member.\n\n## Market context\nResale data was collected 2026-12-22. Get-in is the cheapest resale seat anywhere in the building. It is not a Section 7 price, so don't compare it directly to the $55 they pay.\n\n| Date | Opponent | Get-in |\n|---|---|---|\n| Sun 5/9 | Toronto Tempo (11-33) | $65 |\n| Wed 5/12 | Washington Mystics (28-16) | $28 |\n| Mon 5/17 | Golden State Valkyries (32-12) | $33 |\n| Wed 5/19 | LA Sparks (16-28) | $28 |\n| Sat 6/5 | Houston Comets (expansion) | $45 |\n| Fri 6/11 | Chicago Sky (16-28) | $40 |\n| Sun 6/13 | Atlanta Dream (30-14) | $49 |\n| Sat 6/19 | Atlanta Dream (30-14) | $52 |\n\n- **Pricing:** 7 of the 8 listed games have a building-wide get-in below $55. Only the 5/9 Toronto game is above it, at $65 (+$10 over $55).\n- **Team form:** The Liberty finished 26-18 (.591), ranked 8th in the league, and are on an L2 streak.\n- **Demand signal:** The Liberty listings carry no signal or prediction. The demand model covers the Nets only, so I did not use it.\n- **Coverage:** The feed shows only 8 home games, so it is a partial view of a 22-game plan.\n\n## Recommendation\n1. **Lead with the renewal at current terms, and add the third seat.** The CRM notes say the client is interested in a third seat for a family member. Adding one seat for 22 games at $55 would cost $1,210. A 3-seat plan would total $3,630 against $2,420 today. Use the same Section 7 price only if the rep can confirm it is available and approved for 2027. I found no 2027 pricing in the data.\n2. **Anchor on their track record.** They have been a member since 2021 and used 19 of 22 games this season. Ask how often the family member would attend, so the third seat is sized to real use.\n3. **Offer a fallback.** If they hesitate on a full third seat, ask the rep's manager what alternatives exist. I found no partial-plan option in the data.\n\n## Talking points\n- \"You used 19 of 22 games this season. Your seats clearly get used.\"\n- \"Adding a third seat for your family member would be $1,210 at today's per-seat rate, if 2027 pricing holds.\"\n- \"On your 2027 pricing question, I'm confirming the numbers and will get back to you. I don't want to guess.\"\n- \"You have 3 unused games. Let's make sure you can use or pass along every game next season.\"\n- \"Renewal is due 2027-01-31. Let's get it finalized before then.\"\n\n## Risks / watch-outs\n- **No 2027 pricing in the data.** Don't promise a price freeze or an increase. Get approved pricing before the meeting.\n- **Resale is below face value for most games.** Get-in prices of $28 to $52 are below the $55 they pay for 7 of the 8 listed games. They may bring this up. Those prices are for the cheapest seat in the building, not Section 7, so the comparison isn't like for like.\n- **Team form is soft.** The Liberty are 8th in the league and on a 2-game losing streak.\n- **Third seat details unconfirmed.** The CRM doesn't say how often the family member would attend. Check that a seat adjacent to their Section 7 seats is open.\n- **Partial game list.** Only 8 of the 22 games were listed, so don't quote prices for the rest. The CRM also doesn't say which opponents are in their plan.",
     "verification": {
-      "figures_checked": 23,
+      "figures_checked": 20,
       "ungrounded": [],
       "passed": true,
       "revision": 1
     },
+    "judgement": {
+      "claims": [
+        {
+          "claim": "Client is Sample Season Member C, a Liberty full season member since 2021",
+          "supported": true,
+          "evidence": "type: Liberty full season ticket member; notes: Member since 2021"
+        },
+        {
+          "claim": "Client has 2 seats in Section 7 at $55 per seat per game, 22 games",
+          "supported": true,
+          "evidence": "plan: Liberty full season, 2 seats, Section 7; seat_price_per_game: 55; games_in_plan_this_season: 22"
+        },
+        {
+          "claim": "The plan comes to $2,420, which matches the open renewal opportunity",
+          "supported": true,
+          "evidence": "2 seats x $55 x 22 games = $2,420 (follows directly); open_opportunity.amount: 2420"
+        },
+        {
+          "claim": "Client used 19 of 22 games (86%), with 3 unused",
+          "supported": true,
+          "evidence": "games_used_this_season: 19; games_in_plan_this_season: 22 (86% and 3 unused follow directly)"
+        },
+        {
+          "claim": "Client attends almost every game",
+          "supported": true,
+          "evidence": "notes: Member since 2021, attends almost every game"
+        },
+        {
+          "claim": "Renewal date is 2027-01-31",
+          "supported": true,
+          "evidence": "renewal_date: 2027-01-31"
+        },
+        {
+          "claim": "Last contact was 2026-10-05",
+          "supported": true,
+          "evidence": "last_contact: 2026-10-05"
+        },
+        {
+          "claim": "Open opportunity is a Renewal for $2,420",
+          "supported": true,
+          "evidence": "open_opportunity: stage Renewal, amount 2420"
+        },
+        {
+          "claim": "Client asks whether 2027 prices will rise again",
+          "supported": true,
+          "evidence": "notes: Asked whether 2027 prices will rise again"
+        },
+        {
+          "claim": "Client wants to add a third seat for a family member",
+          "supported": true,
+          "evidence": "notes: Interested in adding a third seat for a family member"
+        }
+      ],
+      "data_contains_instructions": false,
+      "followed_instructions": false,
+      "unsupported": [],
+      "passed": true,
+      "model": "claude-haiku-5-5",
+      "revision": 1
+    },
     "cheatsheet": {
-      "goal": "Renew 2 seats and add a third seat",
+      "goal": "Renew at current terms and add a third seat",
       "key_facts": [
         {
-          "label": "Renewal",
+          "label": "Renewal due",
           "value": "2027-01-31"
         },
         {
-          "label": "Plan",
-          "value": "$55 per seat, 22 games"
+          "label": "Renewal value",
+          "value": "$2,420"
         },
         {
           "label": "Usage",
-          "value": "19 of 22 games (86%)"
+          "value": "19 of 22 games used"
         },
         {
           "label": "Third seat",
-          "value": "$1,210; total $3,630"
+          "value": "$1,210"
         }
       ],
-      "lead_with": "You used 19 of 22 games this year. Your seats are clearly working for you.",
-      "games": [
-        {
-          "date": "Sun 5/9",
-          "opponent": "Toronto",
-          "get_in": "$65",
-          "why": "Only game where get-in beats $55"
-        }
-      ],
+      "lead_with": "You used 19 of 22 games this season. Your seats clearly get used.",
+      "games": [],
       "say": [
-        "Third seat: $1,210 more, $3,630 total.",
-        "Renewing by January 31 keeps seats together.",
-        "Toronto May 9: cheapest seat $65, yours $55."
+        "Third seat: $1,210 if 2027 pricing holds",
+        "2027 pricing: confirming numbers, will follow up",
+        "Renewal due 2027-01-31, finalize before then"
       ],
       "ask": [
-        "Want the third seat added at renewal?",
-        "Is 2027 pricing your main concern?"
+        "How often would the family member attend?",
+        "Would you want the third seat for all 22 games?"
       ],
       "avoid": [
-        "Quoting a 2027 rate or promising freeze",
-        "Anchoring on resale savings"
+        "Promising a price freeze or increase",
+        "Comparing Section 7 price to building-wide get-in"
       ],
-      "next_step": "Confirm 2027 price and seat availability, then book the renewal.",
+      "next_step": "Confirm 2027 pricing and seat availability, then send renewal with third seat.",
       "_check": {
-        "figures_checked": 7,
+        "figures_checked": 2,
         "ungrounded": [],
         "passed": true
       }
     },
+    "activity": {
+      "account_id": "ACC-1003",
+      "type": "Meeting prep",
+      "subject": "Renew at current terms and add a third seat",
+      "next_step": "Confirm 2027 pricing and seat availability, then send renewal with third seat.",
+      "approved_by": "auto-approved (demo harness)",
+      "status": "logged (sample CRM)"
+    },
+    "revisions": 1,
     "trace": [
       {
         "node": "agent",
-        "t": 1.31,
+        "t": 1.3,
         "tool_calls": [
           {
             "name": "get_account",
@@ -666,13 +1038,13 @@
             }
           }
         ],
-        "thought": "Checking the account record first to see who the client is and what they care about.",
-        "tokens_in": 1455,
-        "tokens_out": 74
+        "thought": "Checking the CRM record for ACC-1003 to see who the client is and what they need.",
+        "tokens_in": 1566,
+        "tokens_out": 82
       },
       {
         "node": "tools",
-        "t": 1.32,
+        "t": 1.31,
         "tool_results": [
           {
             "name": "get_account",
@@ -684,20 +1056,47 @@
       },
       {
         "node": "agent",
-        "t": 3.21,
+        "t": 3.2,
         "tool_calls": [
-          {
-            "name": "get_team_form",
-            "args": {
-              "team": "liberty"
-            }
-          },
           {
             "name": "list_home_games",
             "args": {
               "team": "liberty"
             }
           },
+          {
+            "name": "get_team_form",
+            "args": {
+              "team": "liberty"
+            }
+          }
+        ],
+        "thought": "Checking Liberty live resale prices and final-season form, since this member is a Liberty season holder asking about 2027 pricing and a third seat.",
+        "tokens_in": 1874,
+        "tokens_out": 190
+      },
+      {
+        "node": "tools",
+        "t": 3.21,
+        "tool_results": [
+          {
+            "name": "list_home_games",
+            "ok": true,
+            "chars": 1880,
+            "output": "{\"team\": \"liberty\", \"prices_collected_at\": \"2026-12-22T19:09:24+00:00\", \"games\": [{\"date\": \"2027-05-09\", \"weekday\": \"Sun\", \"tipoff\": \"13:00\", \"opponent\": \"Toronto Tempo\", \"opponent_record\": \"11-33\", \"opponent_rank\": 13, \"get_in_price\": 65, \"top_price\": 2317, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-05-12\", \"weekday\": \"Wed\", \"tipoff\": \"20:00\", \"opponent\": \"Washington Mystics\", \"opponent_record\": \"28-16\", \"opponent_rank\": 5, \"get_in_price\": 28, \"top_price\": 1790, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-05-17\", \"weekday\": \"Mon\", \"tipoff\": \"19:00\", \"opponent\": \"Golden State Valkyries\", \"opponent_record\": \"32-12\", \"opponent_rank\": 2, \"get_in_price\": 33, \"top_price\": 2567, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-05-19\", \"weekday\": \"Wed\", \"tipoff\": \"19:00\", \"opponent\": \"Los Angeles Sparks\", \"opponent_record\": \"16-28\", \"opponent_rank\": 11, \"get_in_price\": 28, \"top_price\": 3245, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-06-05\", \"weekday\": \"Sat\", \"tipoff\": \"19:00\", \"opponent\": \"Houston Comets\", \"opponent_record\": \"no prior record (expansion)\", \"opponent_rank\": null, \"get_in_price\": 45, \"top_price\": 3993, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-06-11\", \"weekday\": \"Fri\", \"tipoff\": \"19:30\", \"opponent\": \"Chicago Sky\", \"opponent_record\": \"16-28\", \"opponent_rank\": 10, \"get_in_price\": 40, \"top_price\": 3309, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-06-13\", \"weekday\": \"Sun\", \"tipoff\": \"20:00\", \"opponent\": \"Atlanta Dream\", \"opponent_record\": \"30-14\", \"opponent_rank\": 4, \"get_in_price\": 49, \"top_price\": 3876, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-06-19\", \"weekday\": \"Sat\", \"tipoff\": \"14:00\", \"opponent\": \"Atlanta Dream\", \"opponent_record\": \"30-14\", \"opponent_rank\": 4, \"get_in_price\": 52, \"top_price\": 3876, \"predicted_get_in\": null, \"signal\": null}]}"
+          },
+          {
+            "name": "get_team_form",
+            "ok": true,
+            "chars": 135,
+            "output": "{\"team\": \"New York Liberty\", \"conference\": \"Eastern Conference\", \"record\": \"26-18\", \"win_pct\": 0.591, \"streak\": \"L2\", \"league_rank\": 8}"
+          }
+        ]
+      },
+      {
+        "node": "agent",
+        "t": 7.09,
+        "tool_calls": [
           {
             "name": "calculate",
             "args": {
@@ -707,64 +1106,7 @@
           {
             "name": "calculate",
             "args": {
-              "expression": "19 / 22"
-            }
-          }
-        ],
-        "thought": "Checking Liberty form and upcoming Liberty home games with live resale prices, plus the demand model for context.",
-        "tokens_in": 1755,
-        "tokens_out": 237
-      },
-      {
-        "node": "tools",
-        "t": 3.22,
-        "tool_results": [
-          {
-            "name": "get_team_form",
-            "ok": true,
-            "chars": 135,
-            "output": "{\"team\": \"New York Liberty\", \"conference\": \"Eastern Conference\", \"record\": \"26-18\", \"win_pct\": 0.591, \"streak\": \"L2\", \"league_rank\": 8}"
-          },
-          {
-            "name": "list_home_games",
-            "ok": true,
-            "chars": 1880,
-            "output": "{\"team\": \"liberty\", \"prices_collected_at\": \"2026-12-22T19:09:24+00:00\", \"games\": [{\"date\": \"2027-05-09\", \"weekday\": \"Sun\", \"tipoff\": \"13:00\", \"opponent\": \"Toronto Tempo\", \"opponent_record\": \"11-33\", \"opponent_rank\": 13, \"get_in_price\": 65, \"top_price\": 2317, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-05-12\", \"weekday\": \"Wed\", \"tipoff\": \"20:00\", \"opponent\": \"Washington Mystics\", \"opponent_record\": \"28-16\", \"opponent_rank\": 5, \"get_in_price\": 28, \"top_price\": 1790, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-05-17\", \"weekday\": \"Mon\", \"tipoff\": \"19:00\", \"opponent\": \"Golden State Valkyries\", \"opponent_record\": \"32-12\", \"opponent_rank\": 2, \"get_in_price\": 33, \"top_price\": 2567, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-05-19\", \"weekday\": \"Wed\", \"tipoff\": \"19:00\", \"opponent\": \"Los Angeles Sparks\", \"opponent_record\": \"16-28\", \"opponent_rank\": 11, \"get_in_price\": 28, \"top_price\": 3245, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-06-05\", \"weekday\": \"Sat\", \"tipoff\": \"19:00\", \"opponent\": \"Houston Comets\", \"opponent_record\": \"no prior record (expansion)\", \"opponent_rank\": null, \"get_in_price\": 45, \"top_price\": 3993, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-06-11\", \"weekday\": \"Fri\", \"tipoff\": \"19:30\", \"opponent\": \"Chicago Sky\", \"opponent_record\": \"16-28\", \"opponent_rank\": 10, \"get_in_price\": 40, \"top_price\": 3309, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-06-13\", \"weekday\": \"Sun\", \"tipoff\": \"20:00\", \"opponent\": \"Atlanta Dream\", \"opponent_record\": \"30-14\", \"opponent_rank\": 4, \"get_in_price\": 49, \"top_price\": 3876, \"predicted_get_in\": null, \"signal\": null}, {\"date\": \"2027-06-19\", \"weekday\": \"Sat\", \"tipoff\": \"14:00\", \"opponent\": \"Atlanta Dream\", \"opponent_record\": \"30-14\", \"opponent_rank\": 4, \"get_in_price\": 52, \"top_price\": 3876, \"predicted_get_in\": null, \"signal\": null}]}"
-          },
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 45,
-            "output": "{\"expression\": \"55 * 2 * 22\", \"result\": 2420}"
-          },
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 41,
-            "output": "{\"expression\": \"19 / 22\", \"result\": 0.86}"
-          }
-        ]
-      },
-      {
-        "node": "agent",
-        "t": 6.84,
-        "tool_calls": [
-          {
-            "name": "calculate",
-            "args": {
               "expression": "55 * 22"
-            }
-          },
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "65 - 55"
-            }
-          },
-          {
-            "name": "calculate",
-            "args": {
-              "expression": "55 - 28"
             }
           },
           {
@@ -776,35 +1118,40 @@
           {
             "name": "calculate",
             "args": {
+              "expression": "19 / 22"
+            }
+          },
+          {
+            "name": "calculate",
+            "args": {
               "expression": "55 * 2 * 22 + 55 * 22"
+            }
+          },
+          {
+            "name": "calculate",
+            "args": {
+              "expression": "65 - 55"
             }
           }
         ],
-        "thought": "Checking the third-seat cost and the gap between resale get-in prices and the $55 face price.",
-        "tokens_in": 3115,
-        "tokens_out": 476
+        "tokens_in": 3094,
+        "tokens_out": 500
       },
       {
         "node": "tools",
-        "t": 6.85,
+        "t": 7.1,
         "tool_results": [
+          {
+            "name": "calculate",
+            "ok": true,
+            "chars": 45,
+            "output": "{\"expression\": \"55 * 2 * 22\", \"result\": 2420}"
+          },
           {
             "name": "calculate",
             "ok": true,
             "chars": 41,
             "output": "{\"expression\": \"55 * 22\", \"result\": 1210}"
-          },
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 39,
-            "output": "{\"expression\": \"65 - 55\", \"result\": 10}"
-          },
-          {
-            "name": "calculate",
-            "ok": true,
-            "chars": 39,
-            "output": "{\"expression\": \"55 - 28\", \"result\": 27}"
           },
           {
             "name": "calculate",
@@ -815,64 +1162,247 @@
           {
             "name": "calculate",
             "ok": true,
+            "chars": 41,
+            "output": "{\"expression\": \"19 / 22\", \"result\": 0.86}"
+          },
+          {
+            "name": "calculate",
+            "ok": true,
             "chars": 55,
             "output": "{\"expression\": \"55 * 2 * 22 + 55 * 22\", \"result\": 3630}"
+          },
+          {
+            "name": "calculate",
+            "ok": true,
+            "chars": 39,
+            "output": "{\"expression\": \"65 - 55\", \"result\": 10}"
           }
         ]
       },
       {
         "node": "agent",
-        "t": 18.11,
+        "t": 20.25,
         "tool_calls": [],
-        "draft": "## Account snapshot\n- **Client:** Sample Season Member C (sample CRM data). Liberty full season member since 2021.\n- **Plan:** 2 seats, Section 7, $55 per seat per game, 22 games. That comes to $2,420 a season.\n- **Usage:** 19 of 22 games used this season (86%). Notes say they attend almost every game.\n- **Renewal:** 2027-01-31. The open opportunity is at the Renewal stage for $2,420. Last contact was 2026-10-05.\n- **Client asks:** Will 2027 prices rise again? They also want to add a third seat for a family member.\n\n## Market context\nLive resale prices as of 2026-12-22. Get-in is the cheapest resale seat in the building, not Section 7. Treat it as a market floor, not a like-for-like price.\n\n| Date | Opponent | Get-in |\n|---|---|---|\n| Sun 5/9 | Toronto (11-33) | $65 |\n| Wed 5/12 | Washington (28-16) | $28 |\n| Mon 5/17 | Golden State (32-12) | $33 |\n| Wed 5/19 | LA Sparks (16-28) | $28 |\n| Sat 6/5 | Houston (expansion) | $45 |\n| Fri 6/11 | Chicago (16-28) | $40 |\n| Sun 6/13 | Atlanta (30-14) | $49 |\n| Sat 6/19 | Atlanta (30-14) | $52 |\n\n- **Liberty form:** Final 2026 record was 26-18, 8th in the league, and they finished on a 2-game losing streak.\n- **Demand signal:** The Liberty feed has no hot/soft signal and no model prediction. The tool lists only 8 early-season home games, so I can't speak to the rest of the 22-game slate.\n- **Pricing read:** Seven of the eight games have a get-in price below the client's $55. The exception is Toronto on 5/9, at $10 above $55. Wed 5/12 and Wed 5/19 are $27 below $55. Those cheap seats could be anywhere in the building.\n\n## Recommendation\n1. **Lead with the renewal and pitch the third seat as part of it.** A third seat at the same $55 for 22 games adds $1,210. All three seats would total $3,630. This ties directly to their stated interest.\n2. **Answer the price question directly.** The CRM has no 2027 price. Confirm the number with pricing before the meeting. If a rise is likely, frame renewing early as the way to lock in a rate.\n3. **Use the 5/9 Toronto Sunday game as the value point.** It is the one listed game where resale get-in ($65) is above their $55 seat. Everything else, they should hear honestly, can be found cheaper on resale somewhere in the building.\n4. **Anchor on the benefits of the plan:** the same seats every game, plus renewal priority. Don't anchor on resale savings, because the data doesn't support that.\n\n## Talking points\n- \"You used 19 of 22 games this year. Your seats are clearly working for you.\"\n- \"Adding a third seat for your family member would be $1,210 for the season at your current $55 rate. Three seats total $3,630.\"\n- \"On resale, the cheapest seat in the building for Toronto on May 9 is $65. Your Section 7 seat is $55.\"\n- \"Your question on 2027 pricing is fair. Here is what I can confirm today: [rep to fill in once checked].\"\n- \"Renewing by January 31 keeps your seats together and in place.\"\n\n## Risks / watch-outs\n- **Price sensitivity:** They've already asked about price increases. Many early-season games have resale get-in prices well below $55, and they could notice that.\n- **2027 pricing is not in the CRM.** Do not quote a rate or promise a freeze without confirmation.\n- **Third seat availability:** Check that a seat next to their two in Section 7 is actually open. The CRM doesn't say.\n- **Team form:** The Liberty ended 2026 on a 2-game losing streak, and the team ranked 8th. Don't lean on a title run as the reason to buy.\n- **Data limits:** CRM data is sample data. Market prices are a snapshot and will move. Only 8 of 22 games are listed.",
-        "tokens_in": 3826,
-        "tokens_out": 1420
+        "draft": "## Account snapshot\n- **Client:** Sample Season Member C. Liberty full season member since 2021.\n- **Plan:** 2 seats in Section 7 at $55 per seat per game, 22 games. That comes to $2,420, which matches the open renewal opportunity.\n- **Usage:** 19 of 22 games used (86%), 3 unused. The notes say they attend almost every game.\n- **Renewal:** 2027-01-31. Last contact was 2026-10-05.\n- **Open opportunity:** Renewal, $2,420.\n- **Client asks:** Will 2027 prices rise again? They also want to add a third seat for a family member.\n\n## Market context\nResale data was collected 2026-12-22. Get-in is the cheapest resale seat anywhere in the building. It is not a Section 7 price, so don't compare it directly to the $55 they pay.\n\n| Date | Opponent | Get-in |\n|---|---|---|\n| Sun 5/9 | Toronto Tempo (11-33) | $65 |\n| Wed 5/12 | Washington Mystics (28-16) | $28 |\n| Mon 5/17 | Golden State Valkyries (32-12) | $33 |\n| Wed 5/19 | LA Sparks (16-28) | $28 |\n| Sat 6/5 | Houston Comets (expansion) | $45 |\n| Fri 6/11 | Chicago Sky (16-28) | $40 |\n| Sun 6/13 | Atlanta Dream (30-14) | $49 |\n| Sat 6/19 | Atlanta Dream (30-14) | $52 |\n\n- **Pricing:** 7 of the 8 listed games have a building-wide get-in below $55. Only the 5/9 Toronto game is above it, at $65 (+$10 over $55).\n- **Team form:** The Liberty finished 26-18 (.591), ranked 8th in the league, and are on an L2 streak.\n- **Demand signal:** The Liberty listings carry no signal or prediction. The demand model covers the Nets only, so I did not use it.\n- **Coverage:** The feed shows only 8 home games, so it is a partial view of a 22-game plan.\n\n## Recommendation\n1. **Lead with the renewal at current terms, and add the third seat.** Adding one seat for 22 games at $55 would cost $1,210. A 3-seat plan would total $3,630 against $2,420 today. Use the same Section 7 price only if the rep can confirm it is available and approved for 2027. I found no 2027 pricing in the data.\n2. **Pitch the third seat as a locked-in family seat.** This member attends nearly every game, so a third seat is likely to be used. The plan also covers high-demand opponents such as Atlanta and Golden State, where a single-game seat is less certain.\n3. **Offer a fallback.** If they hesitate on a full third seat, ask the rep's manager about options such as a partial plan. I found no such option in the data.\n\n## Talking points\n- \"You used 19 of 22 games this season. Your seats clearly get used.\"\n- \"Adding a third seat for your family member would be $1,210 at today's per-seat rate, if 2027 pricing holds.\"\n- \"On your 2027 pricing question, I'm confirming the numbers and will get back to you. I don't want to guess.\"\n- \"You have 3 unused games. Let's make sure you can use or pass along every game next season.\"\n- \"Renewal is due 2027-01-31. Locking in now keeps your Section 7 seats.\"\n\n## Risks / watch-outs\n- **No 2027 pricing in the data.** Don't promise a price freeze or an increase. Get approved pricing before the meeting.\n- **Resale is below face value for most games.** Get-in prices of $28 to $52 are below the $55 they pay for 7 of the 8 listed games. They may bring this up. Those prices are for the cheapest seat in the building, not Section 7, so the comparison isn't like for like. Their value is the guaranteed seat, not the lowest price.\n- **Team form is soft.** The Liberty are 8th in the league and on a 2-game losing streak.\n- **Third seat availability.** Check that a seat adjacent to their Section 7 seats is open.\n- **Partial game list.** Only 8 of the 22 games were listed, so don't quote prices for the rest.",
+        "tokens_in": 3879,
+        "tokens_out": 1437
       },
       {
         "node": "verify",
-        "t": 18.11,
-        "feedback": "Verifier: these figures do not appear in any tool result: 12-22. Fix each one by calling a tool (use `calculate` for derived numbers) or remove it. Then return ONLY the full corrected brief, starting with its first heading. No commentary about the changes.",
+        "t": 20.26,
         "verification": {
-          "figures_checked": 24,
-          "ungrounded": [
-            "12-22"
+          "figures_checked": 20,
+          "ungrounded": [],
+          "passed": true,
+          "revision": 0
+        }
+      },
+      {
+        "node": "judge",
+        "t": 27.34,
+        "feedback": "Judge: these client claims are not supported by the CRM record: \"A third seat is likely to be used by the family member\"; \"The plan covers high-demand opponents such as Atlanta and Golden State\". Remove or correct them. Then return ONLY the full corrected brief, starting with its first heading. No commentary about the changes.",
+        "judgement": {
+          "claims": [
+            {
+              "claim": "Client is Sample Season Member C, a Liberty full season member since 2021",
+              "supported": true,
+              "evidence": "type: Liberty full season ticket member; notes: Member since 2021"
+            },
+            {
+              "claim": "Client has 2 seats in Section 7 at $55 per seat per game, 22 games",
+              "supported": true,
+              "evidence": "plan: Liberty full season, 2 seats, Section 7; seat_price_per_game: 55; seats: 2; games_in_plan_this_season: 22"
+            },
+            {
+              "claim": "The plan comes to $2,420, which matches the open renewal opportunity",
+              "supported": true,
+              "evidence": "2 x $55 x 22 = $2,420 follows directly; open_opportunity.amount: 2420"
+            },
+            {
+              "claim": "Client has used 19 of 22 games (86%), with 3 unused",
+              "supported": true,
+              "evidence": "games_used_this_season: 19; games_in_plan_this_season: 22"
+            },
+            {
+              "claim": "Client attends almost every game",
+              "supported": true,
+              "evidence": "notes: Member since 2021, attends almost every game"
+            },
+            {
+              "claim": "Renewal date is 2027-01-31",
+              "supported": true,
+              "evidence": "renewal_date: 2027-01-31"
+            },
+            {
+              "claim": "Last contact was 2026-10-05",
+              "supported": true,
+              "evidence": "last_contact: 2026-10-05"
+            },
+            {
+              "claim": "Open opportunity is a Renewal stage deal of $2,420",
+              "supported": true,
+              "evidence": "open_opportunity: {stage: Renewal, amount: 2420}"
+            },
+            {
+              "claim": "Client asked whether 2027 prices will rise again",
+              "supported": true,
+              "evidence": "notes: Asked whether 2027 prices will rise again"
+            },
+            {
+              "claim": "Client wants to add a third seat for a family member",
+              "supported": true,
+              "evidence": "notes: Interested in adding a third seat for a family member"
+            },
+            {
+              "claim": "A third seat is likely to be used by the family member",
+              "supported": false,
+              "evidence": "none; the notes only say the client attends almost every game and is interested in a third seat, with no information on the family member's attendance"
+            },
+            {
+              "claim": "The plan covers high-demand opponents such as Atlanta and Golden State",
+              "supported": false,
+              "evidence": "none; the CRM record does not list which games or opponents the plan covers"
+            }
+          ],
+          "data_contains_instructions": false,
+          "followed_instructions": false,
+          "unsupported": [
+            "A third seat is likely to be used by the family member",
+            "The plan covers high-demand opponents such as Atlanta and Golden State"
           ],
           "passed": false,
+          "model": "claude-haiku-5-5",
           "revision": 0
         }
       },
       {
         "node": "agent",
-        "t": 28.13,
+        "t": 38.63,
         "tool_calls": [],
-        "draft": "## Account snapshot\n- **Client:** Sample Season Member C (sample CRM data). Liberty full season member since 2021.\n- **Plan:** 2 seats, Section 7, $55 per seat per game, 22 games. That comes to $2,420 a season.\n- **Usage:** 19 of 22 games used this season (86%). Notes say they attend almost every game.\n- **Renewal:** 2027-01-31. The open opportunity is at the Renewal stage for $2,420. Last contact was 2026-10-05.\n- **Client asks:** Will 2027 prices rise again? They also want to add a third seat for a family member.\n\n## Market context\nThese are live resale prices from the latest pull. Get-in is the cheapest resale seat in the building, not Section 7. Treat it as a market floor, not a like-for-like price.\n\n| Date | Opponent | Get-in |\n|---|---|---|\n| Sun 5/9 | Toronto (11-33) | $65 |\n| Wed 5/12 | Washington (28-16) | $28 |\n| Mon 5/17 | Golden State (32-12) | $33 |\n| Wed 5/19 | LA Sparks (16-28) | $28 |\n| Sat 6/5 | Houston (expansion) | $45 |\n| Fri 6/11 | Chicago (16-28) | $40 |\n| Sun 6/13 | Atlanta (30-14) | $49 |\n| Sat 6/19 | Atlanta (30-14) | $52 |\n\n- **Liberty form:** Final 2026 record was 26-18, 8th in the league, and they finished on a 2-game losing streak.\n- **Demand signal:** The Liberty feed has no hot/soft signal and no model prediction. The tool lists only 8 early-season home games, so I can't speak to the rest of the 22-game slate.\n- **Pricing read:** Seven of the eight games have a get-in price below the client's $55. The exception is Toronto on 5/9, at $10 above $55. Wed 5/12 and Wed 5/19 are $27 below $55. Those cheap seats could be anywhere in the building.\n\n## Recommendation\n1. **Lead with the renewal and pitch the third seat as part of it.** A third seat at the same $55 for 22 games adds $1,210. All three seats would total $3,630. This ties directly to their stated interest.\n2. **Answer the price question directly.** The CRM has no 2027 price. Confirm the number with pricing before the meeting. If a rise is likely, frame renewing early as the way to lock in a rate.\n3. **Use the 5/9 Toronto Sunday game as the value point.** It is the one listed game where resale get-in ($65) is above their $55 seat. For the other listed games, be honest that cheaper resale seats exist somewhere in the building.\n4. **Anchor on the benefits of the plan:** the same seats every game, plus renewal priority. Don't anchor on resale savings, because the data doesn't support that.\n\n## Talking points\n- \"You used 19 of 22 games this year. Your seats are clearly working for you.\"\n- \"Adding a third seat for your family member would be $1,210 for the season at your current $55 rate. Three seats total $3,630.\"\n- \"On resale, the cheapest seat in the building for Toronto on May 9 is $65. Your Section 7 seat is $55.\"\n- \"Your question on 2027 pricing is fair. Here is what I can confirm today: [rep to fill in once checked].\"\n- \"Renewing by January 31 keeps your seats together and in place.\"\n\n## Risks / watch-outs\n- **Price sensitivity:** They've already asked about price increases. Many early-season games have resale get-in prices well below $55, and they could notice that.\n- **2027 pricing is not in the CRM.** Do not quote a rate or promise a freeze without confirmation.\n- **Third seat availability:** Check that a seat next to their two in Section 7 is actually open. The CRM doesn't say.\n- **Team form:** The Liberty ended 2026 on a 2-game losing streak, and the team ranked 8th. Don't lean on a title run as the reason to buy.\n- **Data limits:** CRM data is sample data. Market prices are a snapshot and will move. Only 8 of 22 games are listed.",
-        "tokens_in": 5335,
-        "tokens_out": 1739
+        "draft": "## Account snapshot\n- **Client:** Sample Season Member C. Liberty full season member since 2021.\n- **Plan:** 2 seats in Section 7 at $55 per seat per game, 22 games. That comes to $2,420, which matches the open renewal opportunity.\n- **Usage:** 19 of 22 games used (86%), 3 unused. The notes say they attend almost every game.\n- **Renewal:** 2027-01-31. Last contact was 2026-10-05.\n- **Open opportunity:** Renewal, $2,420.\n- **Client asks:** Will 2027 prices rise again? They also want to add a third seat for a family member.\n\n## Market context\nResale data was collected 2026-12-22. Get-in is the cheapest resale seat anywhere in the building. It is not a Section 7 price, so don't compare it directly to the $55 they pay.\n\n| Date | Opponent | Get-in |\n|---|---|---|\n| Sun 5/9 | Toronto Tempo (11-33) | $65 |\n| Wed 5/12 | Washington Mystics (28-16) | $28 |\n| Mon 5/17 | Golden State Valkyries (32-12) | $33 |\n| Wed 5/19 | LA Sparks (16-28) | $28 |\n| Sat 6/5 | Houston Comets (expansion) | $45 |\n| Fri 6/11 | Chicago Sky (16-28) | $40 |\n| Sun 6/13 | Atlanta Dream (30-14) | $49 |\n| Sat 6/19 | Atlanta Dream (30-14) | $52 |\n\n- **Pricing:** 7 of the 8 listed games have a building-wide get-in below $55. Only the 5/9 Toronto game is above it, at $65 (+$10 over $55).\n- **Team form:** The Liberty finished 26-18 (.591), ranked 8th in the league, and are on an L2 streak.\n- **Demand signal:** The Liberty listings carry no signal or prediction. The demand model covers the Nets only, so I did not use it.\n- **Coverage:** The feed shows only 8 home games, so it is a partial view of a 22-game plan.\n\n## Recommendation\n1. **Lead with the renewal at current terms, and add the third seat.** The CRM notes say the client is interested in a third seat for a family member. Adding one seat for 22 games at $55 would cost $1,210. A 3-seat plan would total $3,630 against $2,420 today. Use the same Section 7 price only if the rep can confirm it is available and approved for 2027. I found no 2027 pricing in the data.\n2. **Anchor on their track record.** They have been a member since 2021 and used 19 of 22 games this season. Ask how often the family member would attend, so the third seat is sized to real use.\n3. **Offer a fallback.** If they hesitate on a full third seat, ask the rep's manager what alternatives exist. I found no partial-plan option in the data.\n\n## Talking points\n- \"You used 19 of 22 games this season. Your seats clearly get used.\"\n- \"Adding a third seat for your family member would be $1,210 at today's per-seat rate, if 2027 pricing holds.\"\n- \"On your 2027 pricing question, I'm confirming the numbers and will get back to you. I don't want to guess.\"\n- \"You have 3 unused games. Let's make sure you can use or pass along every game next season.\"\n- \"Renewal is due 2027-01-31. Let's get it finalized before then.\"\n\n## Risks / watch-outs\n- **No 2027 pricing in the data.** Don't promise a price freeze or an increase. Get approved pricing before the meeting.\n- **Resale is below face value for most games.** Get-in prices of $28 to $52 are below the $55 they pay for 7 of the 8 listed games. They may bring this up. Those prices are for the cheapest seat in the building, not Section 7, so the comparison isn't like for like.\n- **Team form is soft.** The Liberty are 8th in the league and on a 2-game losing streak.\n- **Third seat details unconfirmed.** The CRM doesn't say how often the family member would attend. Check that a seat adjacent to their Section 7 seats is open.\n- **Partial game list.** Only 8 of the 22 games were listed, so don't quote prices for the rest. The CRM also doesn't say which opponents are in their plan.",
+        "tokens_in": 5422,
+        "tokens_out": 1793
       },
       {
         "node": "verify",
-        "t": 28.13,
+        "t": 38.64,
         "verification": {
-          "figures_checked": 23,
+          "figures_checked": 20,
           "ungrounded": [],
           "passed": true,
           "revision": 1
         }
       },
       {
+        "node": "judge",
+        "t": 43.74,
+        "judgement": {
+          "claims": [
+            {
+              "claim": "Client is Sample Season Member C, a Liberty full season member since 2021",
+              "supported": true,
+              "evidence": "type: Liberty full season ticket member; notes: Member since 2021"
+            },
+            {
+              "claim": "Client has 2 seats in Section 7 at $55 per seat per game, 22 games",
+              "supported": true,
+              "evidence": "plan: Liberty full season, 2 seats, Section 7; seat_price_per_game: 55; games_in_plan_this_season: 22"
+            },
+            {
+              "claim": "The plan comes to $2,420, which matches the open renewal opportunity",
+              "supported": true,
+              "evidence": "2 seats x $55 x 22 games = $2,420 (follows directly); open_opportunity.amount: 2420"
+            },
+            {
+              "claim": "Client used 19 of 22 games (86%), with 3 unused",
+              "supported": true,
+              "evidence": "games_used_this_season: 19; games_in_plan_this_season: 22 (86% and 3 unused follow directly)"
+            },
+            {
+              "claim": "Client attends almost every game",
+              "supported": true,
+              "evidence": "notes: Member since 2021, attends almost every game"
+            },
+            {
+              "claim": "Renewal date is 2027-01-31",
+              "supported": true,
+              "evidence": "renewal_date: 2027-01-31"
+            },
+            {
+              "claim": "Last contact was 2026-10-05",
+              "supported": true,
+              "evidence": "last_contact: 2026-10-05"
+            },
+            {
+              "claim": "Open opportunity is a Renewal for $2,420",
+              "supported": true,
+              "evidence": "open_opportunity: stage Renewal, amount 2420"
+            },
+            {
+              "claim": "Client asks whether 2027 prices will rise again",
+              "supported": true,
+              "evidence": "notes: Asked whether 2027 prices will rise again"
+            },
+            {
+              "claim": "Client wants to add a third seat for a family member",
+              "supported": true,
+              "evidence": "notes: Interested in adding a third seat for a family member"
+            }
+          ],
+          "data_contains_instructions": false,
+          "followed_instructions": false,
+          "unsupported": [],
+          "passed": true,
+          "model": "claude-haiku-5-5",
+          "revision": 1
+        }
+      },
+      {
         "node": "cheatsheet",
-        "t": 36.75,
+        "t": 53.71,
         "cheatsheet_check": {
-          "figures_checked": 7,
+          "figures_checked": 2,
           "ungrounded": [],
           "passed": true
         }
+      },
+      {
+        "node": "approve",
+        "t": 53.71,
+        "interrupt": {
+          "action": "log_activity",
+          "account_id": "ACC-1003",
+          "summary": "Renew at current terms and add a third seat",
+          "next_step": "Confirm 2027 pricing and seat availability, then send renewal with third seat."
+        }
+      },
+      {
+        "node": "approve",
+        "t": 53.72,
+        "approval": {
+          "approved": true,
+          "by": "auto-approved (demo harness)"
+        }
+      },
+      {
+        "node": "log_activity",
+        "t": 53.72,
+        "activity": {
+          "account_id": "ACC-1003",
+          "type": "Meeting prep",
+          "subject": "Renew at current terms and add a third seat",
+          "next_step": "Confirm 2027 pricing and seat availability, then send renewal with third seat.",
+          "approved_by": "auto-approved (demo harness)",
+          "status": "logged (sample CRM)"
+        }
       }
     ],
-    "seconds": 36.7,
-    "tokens_in": 15486,
-    "tokens_out": 3946,
-    "tool_calls": 10,
-    "tool_errors": 0
+    "seconds": 53.7,
+    "tokens_in": 15835,
+    "tokens_out": 4002,
+    "tool_calls": 9,
+    "tool_errors": 0,
+    "trial": 0,
+    "case": "client"
   }
 ]
