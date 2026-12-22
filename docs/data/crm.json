@@ -1,0 +1,68 @@
+{
+  "_note": "SAMPLE DATA. Fictional accounts invented for this demo, shaped like Salesforce Account + Opportunity records. Names are deliberately generic placeholders. No real person, business, or BSE client is represented, and no personal data is stored or sent to the model.",
+  "accounts": [
+    {
+      "id": "ACC-1001",
+      "name": "Sample Corporate Client A",
+      "type": "Corporate partial plan",
+      "plan": "Nets 10-game weekday plan, 4 seats, Section 18",
+      "seat_price_per_game": 62,
+      "seats": 4,
+      "renewal_date": "2027-03-15",
+      "games_used_this_season": 3,
+      "games_in_plan_this_season": 10,
+      "last_contact": "2026-11-02",
+      "notes": [
+        "Uses tickets for client entertainment; said weekday games are hard to fill",
+        "Asked about swapping two January weekday games for a weekend game",
+        "Has not used 2 of their last 3 games"
+      ],
+      "open_opportunity": {
+        "stage": "Renewal - at risk",
+        "amount": 2480
+      }
+    },
+    {
+      "id": "ACC-1002",
+      "name": "Sample Youth Group B",
+      "type": "Group sales",
+      "plan": "Group outing, 60 seats, upper level",
+      "seat_price_per_game": 28,
+      "seats": 60,
+      "renewal_date": null,
+      "games_used_this_season": 1,
+      "games_in_plan_this_season": 1,
+      "last_contact": "2026-12-10",
+      "notes": [
+        "Wants one more group night before the season ends, prefers a Saturday",
+        "Kids most excited about seeing a star player",
+        "Price-sensitive: budget capped near $1,800 total"
+      ],
+      "open_opportunity": {
+        "stage": "Proposal",
+        "amount": 1680
+      }
+    },
+    {
+      "id": "ACC-1003",
+      "name": "Sample Season Member C",
+      "type": "Liberty full season ticket member",
+      "plan": "Liberty full season, 2 seats, Section 7",
+      "seat_price_per_game": 55,
+      "seats": 2,
+      "renewal_date": "2027-01-31",
+      "games_used_this_season": 19,
+      "games_in_plan_this_season": 22,
+      "last_contact": "2026-10-05",
+      "notes": [
+        "Member since 2021, attends almost every game",
+        "Asked whether 2027 prices will rise again",
+        "Interested in adding a third seat for a family member"
+      ],
+      "open_opportunity": {
+        "stage": "Renewal",
+        "amount": 2420
+      }
+    }
+  ]
+}

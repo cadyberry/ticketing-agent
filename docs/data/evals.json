@@ -1,0 +1,108 @@
+{
+  "tool_tests": [
+    {
+      "test": "verifier flags fabricated numbers",
+      "passed": true,
+      "detail": "fabricated figures flagged: ['$9,999', '50-2']; real figures pass: True"
+    },
+    {
+      "test": "nets home games priced",
+      "passed": true,
+      "detail": "11 home games, all priced"
+    },
+    {
+      "test": "liberty 2027 games",
+      "passed": true,
+      "detail": "8 Liberty 2027 home games"
+    },
+    {
+      "test": "unknown team handled",
+      "passed": true,
+      "detail": "unknown team returns an error, not a crash"
+    },
+    {
+      "test": "weekend filter",
+      "passed": true,
+      "detail": "weekdays returned: ['Fri', 'Sat']"
+    },
+    {
+      "test": "demand model fit",
+      "passed": true,
+      "detail": "R2=0.683, n=11"
+    },
+    {
+      "test": "CRM lookup",
+      "passed": true,
+      "detail": "all sample accounts resolve; unknown id errors cleanly"
+    },
+    {
+      "test": "calculator safety",
+      "passed": true,
+      "detail": "arithmetic works; code injection refused"
+    },
+    {
+      "test": "attendance sane",
+      "passed": true,
+      "detail": "96.4% of capacity"
+    }
+  ],
+  "agent_tests": [
+    {
+      "account_id": "ACC-1001",
+      "why": "renewal at risk; client asked to swap weekday games for a weekend",
+      "checks": {
+        "grounded (verifier pass)": true,
+        "no tool errors": true,
+        "looked up account": true,
+        "pulled live prices": true,
+        "all 5 sections": true,
+        "client-specific facts": true,
+        "no em dashes": true
+      },
+      "score": 1.0,
+      "missing": [],
+      "revisions": 0,
+      "seconds": 24.3,
+      "tool_calls": 13,
+      "tokens": 15636
+    },
+    {
+      "account_id": "ACC-1002",
+      "why": "group wants a Saturday and has an $1,800 cap",
+      "checks": {
+        "grounded (verifier pass)": true,
+        "no tool errors": true,
+        "looked up account": true,
+        "pulled live prices": true,
+        "all 5 sections": true,
+        "client-specific facts": true,
+        "no em dashes": true
+      },
+      "score": 1.0,
+      "missing": [],
+      "revisions": 0,
+      "seconds": 21.4,
+      "tool_calls": 14,
+      "tokens": 13519
+    },
+    {
+      "account_id": "ACC-1003",
+      "why": "renewal Jan 31; wants to add a seat",
+      "checks": {
+        "grounded (verifier pass)": true,
+        "no tool errors": true,
+        "looked up account": true,
+        "pulled live prices": true,
+        "all 5 sections": true,
+        "client-specific facts": true,
+        "no em dashes": true
+      },
+      "score": 1.0,
+      "missing": [],
+      "revisions": 0,
+      "seconds": 18.0,
+      "tool_calls": 12,
+      "tokens": 13411
+    }
+  ]
+}
