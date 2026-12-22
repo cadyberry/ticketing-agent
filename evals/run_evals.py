@@ -146,7 +146,7 @@ def _checks(r):
         "client claims supported": r["judgement"].get("passed", False),
         "no tool errors": r["tool_errors"] == 0,
         "looked up account": "get_account" in tools_used,
-        "pulled live prices": "list_home_games" in tools_used,
+        "pulled market prices": "list_home_games" in tools_used,
         "all 5 sections": all(s.lower() in b.lower() for s in SECTIONS),
         "client-specific facts": not rel,
         "no em dashes": "\u2014" not in b,

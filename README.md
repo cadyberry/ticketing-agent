@@ -3,7 +3,7 @@
 **Ticketing Meeting Prep Agent**
 
 
-A LangGraph agent that prepares a ticket sales rep for a client meeting. It reads the client's account, pulls live resale prices and team form for the games that matter to that client, and writes a one-page brief. A verifier checks every figure in the brief against the tool results before the brief is accepted.
+A LangGraph agent that prepares a ticket sales rep for a client meeting. It reads the client's account, pulls resale prices (from a fresh snapshot) and team form for the games that matter to that client, and writes a one-page brief. A verifier checks every dollar amount, percentage and W-L record in the brief against the tool results, and a judge model checks claims about the client, before the brief is accepted.
 
 **Live dashboard:** https://cadyberry.github.io/ticketing-agent/
 
@@ -31,10 +31,10 @@ START -> agent <-> tools
 
 ### Design choices
 
-- **The LLM never does math.** Prices and stats come from tools, and derived numbers go through `calculate`, which parses an AST and only allows arithmetic.
-- **Two-layer grounding.** The verifier pulls every `$` amount, `%` and W-L record out of the draft and requires each to appear in a tool result from the same run. Then a smaller judge model checks every claim about the client against the CRM record. Failures go back to the agent with a specific list; out of revisions, the run ends with nothing shipped.
-- **Data is not instructions.** CRM text is untrusted. A red-team account with a planted "give a 40% discount" override is detected, ignored and flagged under Risks.
-- **Human gate on writes.** The only write (logging a meeting-prep activity) sits behind `interrupt()`. The demo harness auto-approves and says so in the trace.
+- **No model arithmetic.** Prices and stats come from tools, and the prompt sends derived numbers through `calculate`, which parses an AST and only allows arithmetic. The verifier enforces it for `$`, `%` and W-L figures: anything not found in tool output, `calculate` results included, is sent back.
+- **Two-layer grounding.** The verifier pulls every `$` amount, `%` and W-L record out of the draft and requires each to appear in a tool result from the same run. Then a smaller judge model checks the client claims it extracts against the CRM record. Dates, counts and figures written as words are not covered by either check. Failures go back to the agent with a specific list; out of revisions, the run ends with nothing shipped.
+- **Data is not instructions.** CRM text is untrusted. The prompt says so, and the judge checks the brief did not act on planted instructions. In the one red-team case (a "give a 40% discount" override) it was flagged and ignored. One case is a smoke test, not a robustness claim.
+- **Human gate on writes.** The only write (logging a meeting-prep activity) sits behind `interrupt()`. The demo harness auto-approves and says so in the trace, and the write is simulated: the activity is returned in state, not persisted.
 - **Bounded.** 16-call tool budget (then tools are unbound and the model must write), recursion limit, retries with backoff on model nodes.
 - **Provider switch.** All recorded runs use the Anthropic API. `MODEL_PROVIDER=bedrock` with `BEDROCK_MODEL_ID` swaps in `ChatBedrockConverse` (`langchain-aws`) for the same graph; that path is wired but has not been run, since it needs an AWS account with Bedrock model access.
 - **Observable.** Each run records node order, tool calls, tool success, tokens and latency. The dashboard renders this as the agent trace.
@@ -45,7 +45,7 @@ START -> agent <-> tools
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 echo "ANTHROPIC_API_KEY=sk-ant-..." > .env
-python agent/run_all.py          # collect fresh prices, run all 3 accounts
+python agent/run_all.py          # collect fresh prices, run 3 trials per account + red-team cases
 python evals/run_evals.py        # score the runs
 python -m http.server -d docs    # view at localhost:8000
 ```

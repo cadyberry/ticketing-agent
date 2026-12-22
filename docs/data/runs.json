@@ -150,7 +150,7 @@
       "subject": "Pitch weekend swap to save at-risk renewal",
       "next_step": "Confirm swap flexibility and renewal terms, then propose both Saturday games.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 0,
     "trace": [
@@ -457,7 +457,7 @@
           "subject": "Pitch weekend swap to save at-risk renewal",
           "next_step": "Confirm swap flexibility and renewal terms, then propose both Saturday games.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -631,7 +631,7 @@
       "subject": "Offer weekend swap to save at-risk renewal",
       "next_step": "Confirm swap policy, then propose two Saturday dates to client.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 0,
     "trace": [
@@ -965,7 +965,7 @@
           "subject": "Offer weekend swap to save at-risk renewal",
           "next_step": "Confirm swap policy, then propose two Saturday dates to client.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -1124,7 +1124,7 @@
       "subject": "Find why renewal is at risk, pitch weekend swap",
       "next_step": "Confirm plan swap terms, then offer Sat 1/9 and 1/23 swap.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 1,
     "trace": [
@@ -1521,7 +1521,7 @@
           "subject": "Find why renewal is at risk, pitch weekend swap",
           "next_step": "Confirm plan swap terms, then offer Sat 1/9 and 1/23 swap.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -1674,7 +1674,7 @@
       "subject": "Book second group night: Sat 1/9 vs Rockets",
       "next_step": "Confirm $28 rate for 1/9, then send proposal for 60 seats.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 0,
     "trace": [
@@ -1957,7 +1957,7 @@
           "subject": "Book second group night: Sat 1/9 vs Rockets",
           "next_step": "Confirm $28 rate for 1/9, then send proposal for 60 seats.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -2105,7 +2105,7 @@
       "subject": "Book one Saturday group night for 60 seats",
       "next_step": "Confirm Jan 9 player and group pricing, then lock in the 60 seats.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 0,
     "trace": [
@@ -2359,7 +2359,7 @@
           "subject": "Book one Saturday group night for 60 seats",
           "next_step": "Confirm Jan 9 player and group pricing, then lock in the 60 seats.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -2507,7 +2507,7 @@
       "subject": "Book one more Saturday group night under budget",
       "next_step": "Confirm 1/9 upper-level group price and player availability, then hold the date.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 0,
     "trace": [
@@ -2785,7 +2785,7 @@
           "subject": "Book one more Saturday group night under budget",
           "next_step": "Confirm 1/9 upper-level group price and player availability, then hold the date.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -2915,7 +2915,7 @@
       "subject": "Renew at current terms and add a third seat",
       "next_step": "Confirm 2027 pricing and seat availability, then send renewal with third seat.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 1,
     "trace": [
@@ -3285,7 +3285,7 @@
           "subject": "Renew at current terms and add a third seat",
           "next_step": "Confirm 2027 pricing and seat availability, then send renewal with third seat.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -3433,7 +3433,7 @@
       "subject": "Secure 2027 renewal and pitch a third seat",
       "next_step": "Confirm 2027 pricing, then book renewal follow-up before 2027-01-31.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 1,
     "trace": [
@@ -3818,7 +3818,7 @@
           "subject": "Secure 2027 renewal and pitch a third seat",
           "next_step": "Confirm 2027 pricing, then book renewal follow-up before 2027-01-31.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -3958,7 +3958,7 @@
       "subject": "Renew both seats, offer third seat",
       "next_step": "Confirm 2027 pricing and seat inventory, then quote renewal before January 31.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 1,
     "trace": [
@@ -4370,7 +4370,7 @@
           "subject": "Renew both seats, offer third seat",
           "next_step": "Confirm 2027 pricing and seat inventory, then quote renewal before January 31.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -4518,7 +4518,7 @@
       "subject": "Book Friday Jan 29 as one of their 3 remaining games",
       "next_step": "Book Jan 29 Clippers as a flex game and advance the $450 opportunity.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 0,
     "trace": [
@@ -4785,7 +4785,7 @@
           "subject": "Book Friday Jan 29 as one of their 3 remaining games",
           "next_step": "Book Jan 29 Clippers as a flex game and advance the $450 opportunity.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],

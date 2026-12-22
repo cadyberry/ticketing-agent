@@ -276,7 +276,7 @@ def log_activity_node(state: State):
     acc = json.loads(_crm_record(state["messages"])).get("id")
     rec = {"account_id": acc, "type": "Meeting prep", "subject": state["cheatsheet"].get("goal"),
            "next_step": state["cheatsheet"].get("next_step"), "approved_by": state["approval"].get("by"),
-           "status": "logged (sample CRM)"}
+           "status": "simulated (not persisted)"}
     return {"activity": rec}
 
 

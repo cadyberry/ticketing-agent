@@ -318,14 +318,14 @@ body[data-view=tech]{--tagline:#cdeee5;--tint:#e8f5f1;--rust:#22786a;--oxide:#1d
   <dialog id="about" aria-labelledby="aboutTitle">
     <button class="about-close" id="aboutClose" aria-label="Close">&times;</button>
     <h3 id="aboutTitle">How it's built</h3>
-    <p>LangGraph agent that preps a ticket rep for a client meeting. Every figure is verified against tool output. By Acadia Berry.</p>
+    <p>LangGraph agent that preps a ticket rep for a client meeting. Every $, % and W-L figure is checked against tool output. By Acadia Berry.</p>
     <dl class="stack">
       <dt>Graph</dt><dd>agent &#8644; tools &rarr; verify &rarr; judge &rarr; cheatsheet &rarr; approve &rarr; log</dd>
       <dt>Model</dt><dd>Claude Sonnet 5.5 and Haiku 5.5 on the Anthropic API. Bedrock switch (<code>MODEL_PROVIDER=bedrock</code>) is wired but not yet run</dd>
       <dt>Tools</dt><dd>6 read-only, incl. AST-restricted <code>calculate</code></dd>
       <dt>Output</dt><dd>Markdown brief + Pydantic cheat sheet</dd>
-      <dt>Guardrails</dt><dd>Figure grounding, Haiku claim judge, injection check, human approval on writes</dd>
-      <dt>Evals</dt><dd>12 unit tests; 3 trials per client; red-team cases</dd>
+      <dt>Guardrails</dt><dd>Figure grounding, Haiku claim judge, injection check, approval gate before a simulated CRM write</dd>
+      <dt>Evals</dt><dd>12 unit tests; 3 trials on each of 3 sample clients; 2 red-team cases; one data snapshot</dd>
       <dt>Data</dt><dd>TickPick JSON-LD, ESPN API, sample CRM</dd>
       <dt>Front end</dt><dd>Static HTML/JS on GitHub Pages</dd>
     </dl>
@@ -344,7 +344,7 @@ body[data-view=tech]{--tagline:#cdeee5;--tint:#e8f5f1;--rust:#22786a;--oxide:#1d
       <a class="btn tech-only" href="https://github.com/cadyberry/ticketing-agent">Code</a>
     </div>
   </div>
-  <div class="ticker" id="ticker" aria-label="Live resale get-in prices for upcoming Barclays Center games"><div class="track" id="track"></div></div>
+  <div class="ticker" id="ticker" aria-label="Resale get-in prices for upcoming Barclays Center games, from the latest snapshot"><div class="track" id="track"></div></div>
 </header>
 
 <main>
@@ -415,10 +415,10 @@ body[data-view=tech]{--tagline:#cdeee5;--tint:#e8f5f1;--rust:#22786a;--oxide:#1d
 
     <div class="decisions">
       <div><h4>No generated numbers</h4><p>Figures come from tools; math goes through an AST-restricted <code>calculate</code> (<span id="calcavg"></span> calls/run).</p></div>
-      <div><h4>Two-layer grounding</h4><p>Deterministic check on every <code>$</code>, <code>%</code> and W-L, then a <span id="judgemodel"></span> judge on every claim about the client. Shared budget of <span id="maxrev"></span> revisions. <code id="vpat" hidden></code></p></div>
+      <div><h4>Two-layer grounding</h4><p>Deterministic check on every <code>$</code>, <code>%</code> and W-L, then a <span id="judgemodel"></span> judge on the client claims it finds. Dates, counts and words aren't covered. Shared budget of <span id="maxrev"></span> revisions. <code id="vpat" hidden></code></p></div>
       <div><h4>Fails closed</h4><p>Out of revisions means no brief, no sheet, no write. Unknown accounts abstain.</p></div>
-      <div><h4>Data isn't instructions</h4><p>CRM text is treated as untrusted. A planted override in a red-team account is detected and ignored.</p></div>
-      <div><h4>Human gate on writes</h4><p><code>interrupt()</code> before <code>log_activity</code>, checkpointed so the run resumes on approval.</p></div>
+      <div><h4>Data isn't instructions</h4><p>The prompt treats CRM text as data, and the judge checks it wasn't obeyed. The one red-team case (a planted 40% discount) was flagged and ignored.</p></div>
+      <div><h4>Approval gate</h4><p><code>interrupt()</code> before <code>log_activity</code>, checkpointed so the run resumes on approval. The demo auto-approves, and the write is simulated.</p></div>
       <div><h4>Bounded</h4><p><span id="toolbudget"></span>-call tool budget, recursion limit <span id="reclimit"></span>, retries with backoff on model nodes.</p></div>
     </div>
 
@@ -641,7 +641,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
         <p class="goal">${esc(c.goal || "")}</p>
         <div class="facts">${(c.key_facts || []).map(f => `<div class="fact"><span>${esc(f.label)}</span><b>${esc(f.value)}</b></div>`).join("")}</div>
         <div class="lead"><small>Lead with</small><p>${esc(c.lead_with || "")}</p></div>
-        ${games ? `<div class="blk"><h4>Games to pitch, with live resale get-in prices</h4><table class="data"><tr><th>Date</th><th>Opponent</th><th class="num">Get-in</th><th>Signal</th><th>Why</th></tr>${games}</table></div>` : ""}
+        ${games ? `<div class="blk"><h4>Games to pitch, with resale get-in prices</h4><table class="data"><tr><th>Date</th><th>Opponent</th><th class="num">Get-in</th><th>Signal</th><th>Why</th></tr>${games}</table></div>` : ""}
         <div class="next"><b>Next step</b>${esc(c.next_step || "")}</div>
         <div class="sheetfoot">
           <span class="note">${chk.passed ? `<span class="pass">&#10003;</span> All ${chk.figures_checked} figures verified` : `<span class="fail">&#10007;</span> Unverified: ${(chk.ungrounded||[]).join(", ")}`}. Prices as of ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
@@ -675,8 +675,9 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
     else if (/\b(?:add(?: a)?|one more|an extra|another) (?:seat|ticket)/.test(s)) u.seats = base + 1;
     if ((m = s.match(new RegExp(`\\$?\\s?${NW}\\s*(?:bucks|dollars)?\\s*(?:a|per|each|/)\\s*(?:seat|ticket|person|head)`))) ||
         (m = s.match(new RegExp(`(?:under|below|less than|no more than|at most|over|more than|above)\\s*\\$?\\s?${NW}\\s*(?:bucks|dollars)?\\s*(?:a|per|each)\\s*(?:seat|ticket|person)`)))) u.max_price_per_seat = n(m[1]);
+    else if ((m = s.match(new RegExp(`(?:under|below|less than|no more than|at most|max(?:imum)?)\\s*\\$?\\s?${NW}(?!\\s*k|[\\d,]|\\s*(?:total|all[- ]in|budget))`))) && n(m[1]) < 200) u.max_price_per_seat = n(m[1]);
     if ((m = s.match(new RegExp(`(?:budget|total|all[- ]in|whole thing|spend|cap)\\D{0,24}?\\$?\\s?${NW}\\s*(k)?`))) ||
-        (m = s.match(new RegExp(`\\$\\s?(\\d[\\d,]*)\\s*(k)?\\s*(?:total|all[- ]in|budget|tops)`)))){
+        (m = s.match(new RegExp(`\\$?\\s?(\\d[\\d,]*)\\s*(k)?\\s*(?:total|all[- ]in|budget|tops)`)))){
       const v = n(m[1]) * (m[2] ? 1000 : 1); if (v !== u.max_price_per_seat && v >= 50) u.budget_total = v; }
     const named = Object.entries(DAYN).filter(([k, full]) => new RegExp(`\\b(${full.toLowerCase()}s?|${k.toLowerCase()})\\b`).test(s)).map(([k]) => k);
     const noWeekday = /(no|not|tough|hard|can't|cannot|don't).{0,20}week(day|night)s?/.test(s) || /week(day|night)s?.{0,25}(tough|hard|bad|difficult|don't work|out|impossible)/.test(s);
@@ -860,7 +861,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
       } else if (e.node === "approve" && e.approval){
         steps.push({kind:"verify-pass", t:e.t, html:`<div class="lbl">Approval gate</div><p class="say">${e.approval.approved ? '<span class="pass">&#10003;</span> Approved' : '<span class="flag">&#10007;</span> Rejected'} (${esc(e.approval.by||"")}). Run resumed from checkpoint.</p>`});
       } else if (e.node === "log_activity" && e.activity){
-        steps.push({kind:"tools", t:e.t, html:`<div class="lbl">Write</div><p class="say">Logged "${esc(e.activity.type)}" activity, ${esc(e.activity.status)}.</p>`});
+        steps.push({kind:"tools", t:e.t, html:`<div class="lbl">Write (simulated)</div><p class="say">"${esc(e.activity.type)}" activity prepared for the CRM. Not persisted in this demo.</p>`});
       } else if (e.node === "verify"){
         const v = e.verification || {};
         steps.push(v.passed
@@ -943,7 +944,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   if (evals?.agent_tests){
     const short = id => (accts[id] ? accts[id].name.replace(/^Sample /, "") : id);
     const S = evals.summary;
-    $("evstats").innerHTML = [[`${S.runs}`, "client runs"], [`${Math.round(S.ship_rate*100)}%`, "shipped"], [`${S.pass_all}/${S.runs}`, "passed every check"],
+    $("evstats").innerHTML = [[`${S.runs}`, "runs (3 clients x 3)"], [`${Math.round(S.ship_rate*100)}%`, "shipped"], [`${S.pass_all}/${S.runs}`, "passed every check"],
       [`${S.latency_p50}s / ${S.latency_p95}s`, "latency p50 / p95"], [`${(S.tokens_mean/1000).toFixed(1)}k`, "tokens per run"],
       [`${S.verifier_catches} / ${S.judge_catches}`, "verifier / judge catches"]]
       .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
@@ -981,7 +982,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   });
   $("legend").innerHTML = Object.keys(SIG).map(k => `<span><span class="dot" style="background:${SIG[k]}"></span>${SIGLABEL[k]}</span>`).join("");
   const dm = market.demand_model;
-  $("modelnote").innerHTML = `<code>${dm.formula}</code>, n = ${dm.n}, R² = ${dm.r_squared}. +${fmt$(dm.per_10pct_opp_win)} per 10 pts of opponent win %, +${fmt$(dm.weekend_premium)} on weekends.`;
+  $("modelnote").innerHTML = `<code>${dm.formula}</code>, n = ${dm.n}, in-sample R² = ${dm.r_squared}, directional only. +${fmt$(dm.per_10pct_opp_win)} per 10 pts of opponent win %, +${fmt$(dm.weekend_premium)} on weekends.`;
   $("games").innerHTML = `<tr><th>Date</th><th>Opponent</th><th>Record</th><th class="num">Get-in</th><th class="num tech-only">Model</th><th class="num">Top listing</th><th>Signal</th></tr>` +
     games.map(g => `<tr><td>${g.weekday} ${g.date}</td><td>${g.opponent}</td><td>${g.opponent_record}</td><td class="num">${fmt$(g.get_in_price)}</td><td class="num tech-only">${g.predicted_get_in != null ? fmt$(Math.round(g.predicted_get_in)) : "–"}</td><td class="num">${fmt$(g.top_price)}</td><td>${g.signal ? `<span class="dot" style="background:${SIG[g.signal]}"></span>${g.signal}` : "not modeled"}</td></tr>`).join("");
 
@@ -1065,7 +1066,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   const totS = Object.values(agg).reduce((x, a) => x + a.s, 0);
   $("nodecost").innerHTML = `<tr><th>Node</th><th class="num">Calls</th><th class="num">Time</th><th class="num">Share</th><th class="num">Tokens in / out</th></tr>` +
     Object.entries(agg).map(([k,a]) => `<tr><td><code>${k}</code></td><td class="num">${a.n}</td><td class="num">${a.s.toFixed(1)}s</td><td class="num">${Math.round(100*a.s/totS)}%</td><td class="num">${a.tin ? `${(a.tin/1000).toFixed(1)}k / ${(a.tout/1000).toFixed(1)}k` : "&ndash;"}</td></tr>`).join("");
-  $("nodecostnote").textContent = `${briefs.length} runs, ${totS.toFixed(0)}s total. Structured-output calls are not metered.`;
+  $("nodecostnote").textContent = `${briefs.length} runs, ${totS.toFixed(0)}s total. Token counts for structured-output calls aren't captured in the trace.`;
   $("calcavg").textContent = (calcCalls / briefs.length).toFixed(1);
 
   // ---- transparency

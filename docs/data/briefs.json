@@ -150,7 +150,7 @@
       "subject": "Pitch weekend swap to save at-risk renewal",
       "next_step": "Confirm swap flexibility and renewal terms, then propose both Saturday games.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 0,
     "trace": [
@@ -457,7 +457,7 @@
           "subject": "Pitch weekend swap to save at-risk renewal",
           "next_step": "Confirm swap flexibility and renewal terms, then propose both Saturday games.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -610,7 +610,7 @@
       "subject": "Book second group night: Sat 1/9 vs Rockets",
       "next_step": "Confirm $28 rate for 1/9, then send proposal for 60 seats.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 0,
     "trace": [
@@ -893,7 +893,7 @@
           "subject": "Book second group night: Sat 1/9 vs Rockets",
           "next_step": "Confirm $28 rate for 1/9, then send proposal for 60 seats.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
@@ -1023,7 +1023,7 @@
       "subject": "Renew at current terms and add a third seat",
       "next_step": "Confirm 2027 pricing and seat availability, then send renewal with third seat.",
       "approved_by": "auto-approved (demo harness)",
-      "status": "logged (sample CRM)"
+      "status": "simulated (not persisted)"
     },
     "revisions": 1,
     "trace": [
@@ -1393,7 +1393,7 @@
           "subject": "Renew at current terms and add a third seat",
           "next_step": "Confirm 2027 pricing and seat availability, then send renewal with third seat.",
           "approved_by": "auto-approved (demo harness)",
-          "status": "logged (sample CRM)"
+          "status": "simulated (not persisted)"
         }
       }
     ],
