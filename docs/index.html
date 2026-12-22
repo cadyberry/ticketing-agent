@@ -13,12 +13,12 @@
 /* Visual language studied from bkse.com: black hero, Kanit uppercase display type,
    Helvetica body, gray section bands, square edges, outlined uppercase buttons.
    No BSE logos, wordmarks or photography are used. */
-:root{--page:#fff;--band:#efefef;--surface:#fff;--ink:#0c0c0c;--ink2:#5a5a5a;--line:#dedede;--hot:#b5651d;--soft:#1b8fc0;--normal:#a3a3a3;--good:#0a8a1e;--crit:#c62f30;--accent:#0c0c0c;
+:root{--rust:#9a5a36;--oxide:#4b3d3d;--steel:#a06a4b;--concrete:#e4e5e6;--page:#fff;--band:#e4e5e6;--surface:#fff;--ink:#000;--ink2:#5a5a5a;--line:#dedede;--hot:#b5651d;--soft:#1b8fc0;--normal:#a3a3a3;--good:#0a8a1e;--crit:#c62f30;--accent:#000;
   --display:"Kanit",Helvetica,Arial,sans-serif;--body:Helvetica,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 var(--body)}
-.hero{background:#0c0c0c;color:#fff;padding:64px 20px 110px;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}
+.hero{background:#000;overflow:hidden;color:#fff;padding:64px 20px 110px;clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .kicker{font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#cbcbcb;margin:0 0 18px}
 h1{font:800 clamp(38px,6vw,68px)/.98 var(--display);text-transform:uppercase;margin:0 0 20px;letter-spacing:-.005em}
@@ -71,7 +71,7 @@ svg text{fill:var(--ink2);font:11px var(--body)}
 .note{font-size:14px;color:var(--ink2)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
-footer{background:#0c0c0c;color:#bdbdbd;font-size:14px;padding:44px 0 56px}
+footer{background:#000;color:#bdbdbd;font-size:14px;padding:44px 0 56px}
 footer b{font:700 14px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#fff;display:block;margin:18px 0 6px}
 footer li{margin:4px 0}
 footer a{color:#fff}
@@ -141,6 +141,50 @@ dialog#about p{font-size:15px}
 .sheetfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
 @media print{body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#sheet{position:absolute;left:0;top:0;width:100%;border:0}.noprint{display:none!important}}
 [hidden]{display:none!important}
+.lattice{position:absolute;right:-6%;top:-6%;width:60%;height:112%;opacity:.95;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}.about-btn{z-index:3;background:rgba(0,0,0,.55)!important}
+.hero h1{font-size:clamp(64px,12vw,156px);line-height:.86;letter-spacing:-.02em;margin:0 0 14px}
+.tagline{letter-spacing:.02em!important;text-transform:none!important;font-weight:500!important;color:#e9d7cb!important}
+.meta{color:#bdbdbd!important}
+.ticker{position:absolute;left:0;right:0;bottom:44px;background:#000;border-top:2px solid var(--rust);border-bottom:2px solid var(--rust);overflow:hidden;z-index:2;white-space:nowrap}
+.track{display:inline-block;padding:9px 0;animation:roll 70s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ti{font:500 15px/1 var(--display);color:#d9d9d9;margin-right:42px}
+.ti b{color:#fff;font-weight:700}
+.ti em{font-style:normal;color:#f0b37e;font-weight:700;margin-left:6px}
+.ti i{font-style:normal;font-size:12px;margin-left:8px;color:#f0b37e}
+.ti i.s-soft{color:#7cc6e8}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.ticker{overflow-x:auto}}
+.hero{padding-bottom:150px!important}
+.lbl,.fact span,.lead small,.blk h4,.panel-title,.stat span,table.data th,.brief th,dialog .kicker{text-transform:none!important;letter-spacing:0!important;font-family:var(--display)!important;font-weight:600!important;font-size:13px!important}
+.ticket{display:grid;grid-template-columns:240px 1fr;background:#fff;border:2px solid #000;border-radius:16px;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;left:229px;width:22px;height:22px;border-radius:50%;background:var(--band);border:2px solid #000;z-index:2}
+.ticket::before{top:-13px;clip-path:inset(50% 0 0 0)}
+.ticket::after{bottom:-13px;clip-path:inset(0 0 50% 0)}
+.stub{background:var(--rust);color:#fff;padding:22px 22px 20px;border-radius:14px 0 0 14px;position:relative;display:flex;flex-direction:column;gap:14px}
+.stub::after{content:"";position:absolute;right:-1px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(#000 0 7px,transparent 7px 14px)}
+.stub .team{font:800 44px/.9 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+.stub .team small{display:block;font:500 14px/1.3 var(--body);text-transform:none;letter-spacing:0;color:#f4dccb;margin-top:6px}
+.stub dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
+.stub dt{color:#f4dccb}.stub dd{margin:0;font:700 16px/1.25 var(--display)}
+.barcode{margin-top:auto;height:38px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px,#fff 8px 11px,transparent 11px 13px);opacity:.9}
+.stub .acct{font:500 12px/1 ui-monospace,Menlo,monospace;color:#f4dccb;margin-top:-6px}
+.ticket .main{padding:22px 24px 20px;min-width:0}
+.ticket .who{font:800 30px/1 var(--display);text-transform:uppercase;margin:0}
+.ticket .goal{font:500 19px/1.35 var(--display);margin:8px 0 18px;max-width:64ch}
+.facts{border-radius:10px;overflow:hidden}
+.fact b{font:700 17px/1.25 var(--display)}
+.lead{border-left-color:var(--rust)!important}
+.next{background:#f6efe9;border-left:6px solid var(--rust)}
+@media(max-width:760px){.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after{display:none}.stub{border-radius:14px 14px 0 0}.stub::after{left:14px;right:14px;top:auto;bottom:-1px;width:auto;height:2px;background:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 14px)}}
+.tab,.ctl,.btn{border-radius:999px}
+.flow .n{border-radius:10px}
+.card{border-radius:12px}
+.btn{border-color:#f0b37e!important;color:#fff}.btn:hover{background:#f0b37e;color:#000}
+@media print{.ticket::before,.ticket::after{display:none}}
+.facts{display:flex!important;flex-wrap:wrap}.fact{flex:1 1 170px}
+.next b{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}
 </style>
 </head>
 <body>
@@ -164,6 +208,7 @@ dialog#about p{font-size:15px}
     </dl>
     <p class="note" style="margin-bottom:0"><a href="https://github.com/cadyberry/ticketing-agent">Code, prompts and evals on GitHub</a> · <a href="#transparency" id="aboutData">Data transparency</a></p>
   </dialog>
+  <svg class="lattice" id="lattice" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"></svg>
   <div class="wrap">
     <h1>Pregame</h1>
     <p class="tagline">Ticketing Meeting Prep Agent</p>
@@ -174,6 +219,7 @@ dialog#about p{font-size:15px}
       <a class="btn" href="https://github.com/cadyberry/ticketing-agent">View the code</a>
     </div>
   </div>
+  <div class="ticker" id="ticker" aria-label="Live resale get-in prices for upcoming Barclays Center games"><div class="track" id="track"></div></div>
 </header>
 
 <main>
@@ -186,7 +232,7 @@ dialog#about p{font-size:15px}
       <button class="view" id="vSheet" aria-selected="true">Cheat sheet</button>
       <button class="view" id="vReplay" aria-selected="false">Watch the agent work</button>
     </div>
-    <div class="card sheet" id="sheet"></div>
+    <div class="ticket" id="sheet"></div>
     <div class="grid" id="replayView" hidden>
       <div class="card" id="player">
         <div class="controls">
@@ -330,6 +376,16 @@ dialog#about p{font-size:15px}
 <div class="tip" id="tip"></div>
 <script>
 const $ = id => document.getElementById(id);
+(function lattice(){
+  const svg = $("lattice"), W = 900, tones = ["#9a5a36","#a06a4b","#7a4329","#4b3d3d","#b0724a"];
+  svg.setAttribute("viewBox", `0 0 ${W} 520`);
+  let d = "";
+  for (let i = 0; i < 17; i++){
+    const y = 10 + i * 31, sag = 150 - i * 6, w = 13 + (i % 3) * 4;
+    d += `<path d="M -40 ${y + sag * .2} C 220 ${y - sag} 560 ${y + sag * .9} ${W + 40} ${y - sag * .35}" stroke="${tones[i % tones.length]}" stroke-width="${w}" fill="none"/>`;
+  }
+  svg.innerHTML = d;
+})();
 const fmt$ = v => v == null ? "" : "$" + Number(v).toLocaleString();
 const tip = $("tip");
 function showTip(e, html){ tip.innerHTML = html; tip.style.display = "block";
@@ -342,7 +398,11 @@ Promise.all(["briefs","market","crm","evals","snapshot"].map(n => fetch(`data/${
 .then(([briefs, market, crm, evals, snap]) => {
   const when = new Date(market.collected_at);
   const whenTxt = when.toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"America/New_York"}) + " ET";
-  $("meta").textContent = `Market snapshot: ${whenTxt} · Nets ${market.nets_record} (last 10: ${market.nets_last10})`;
+  $("meta").textContent = `Resale prices as of ${whenTxt}. The Nets are ${market.nets_record}, ${market.nets_last10} over their last 10.`;
+  // scoreboard ticker: every upcoming Barclays game with its live get-in price
+  const tickerHTML = [...market.nets_home_games.map(g => ["Nets", g]), ...market.liberty_home_games.map(g => ["Liberty", g])]
+    .map(([t, g]) => `<span class="ti"><b>${t} v ${g.opponent.split(" ").pop()}</b> ${g.weekday} ${+g.date.slice(5,7)}/${+g.date.slice(8)} <em>$${g.get_in_price}</em>${g.signal && g.signal !== "normal" ? `<i class="s-${g.signal}">${g.signal === "hot" ? "&#9650; running hot" : "&#9660; soft"}</i>` : ""}</span>`).join("");
+  $("track").innerHTML = tickerHTML + tickerHTML;
   $("snapat").textContent = whenTxt;
   const accts = Object.fromEntries(crm.accounts.map(a => [a.id, a]));
 
@@ -359,15 +419,21 @@ Promise.all(["briefs","market","crm","evals","snapshot"].map(n => fetch(`data/${
       return `<tr><td><b>${esc(g.date)}</b></td><td>${esc(g.opponent)}</td><td class="num">${esc(g.get_in)}</td><td>${dot}</td><td>${esc(g.why)}</td></tr>`;
     }).join("");
     const li = xs => (xs || []).map(x => `<li>${esc(x)}</li>`).join("");
+    const team = /liberty/i.test(a.plan) ? "Liberty" : "Nets";
+    const sec = (a.plan.match(/Section\s+(\w+)/i) || [])[1] || "Group";
+    const renew = a.renewal_date ? new Date(a.renewal_date + "T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "None on file";
     $("sheet").innerHTML = `
-      <div class="top">
-        <div><div class="who">${esc(a.name)}</div><div class="whosub">${esc(a.type)} · ${esc(a.plan)} · sample CRM record</div></div>
-        <div class="goal"><small>Goal of this call</small>${esc(c.goal || "")}</div>
-      </div>
-      <div class="body">
+      <aside class="stub">
+        <div class="team">${team}<small>${esc(a.type)}</small></div>
+        <dl><dt>Section</dt><dd>${esc(sec)}</dd><dt>Seats</dt><dd>${a.seats}</dd><dt>Per seat</dt><dd>$${a.seat_price_per_game}</dd><dt>Renews</dt><dd>${renew}</dd></dl>
+        <div class="barcode" aria-hidden="true"></div><div class="acct">${a.id}, sample record</div>
+      </aside>
+      <div class="main">
+        <h3 class="who">${esc(a.name)}</h3>
+        <p class="goal">${esc(c.goal || "")}</p>
         <div class="facts">${(c.key_facts || []).map(f => `<div class="fact"><span>${esc(f.label)}</span><b>${esc(f.value)}</b></div>`).join("")}</div>
         <div class="lead"><small>Lead with</small><p>${esc(c.lead_with || "")}</p></div>
-        ${games ? `<div class="blk"><h4>Games to pitch · live resale get-in</h4><table class="data"><tr><th>Date</th><th>Opponent</th><th class="num">Get-in</th><th>Signal</th><th>Why</th></tr>${games}</table></div>` : ""}
+        ${games ? `<div class="blk"><h4>Games to pitch, with live resale get-in prices</h4><table class="data"><tr><th>Date</th><th>Opponent</th><th class="num">Get-in</th><th>Signal</th><th>Why</th></tr>${games}</table></div>` : ""}
         <div class="three">
           <div class="blk"><h4>Say</h4><ul>${li(c.say)}</ul></div>
           <div class="blk"><h4>Ask</h4><ul>${li(c.ask)}</ul></div>
@@ -375,7 +441,7 @@ Promise.all(["briefs","market","crm","evals","snapshot"].map(n => fetch(`data/${
         </div>
         <div class="next"><b>Next step</b>${esc(c.next_step || "")}</div>
         <div class="sheetfoot">
-          <span class="note">${chk.passed ? `<span class="pass">&#10003;</span> All ${chk.figures_checked} figures verified against live data` : `<span class="fail">&#10007;</span> Unverified: ${(chk.ungrounded||[]).join(", ")}`} · prices as of ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
+          <span class="note">${chk.passed ? `<span class="pass">&#10003;</span> All ${chk.figures_checked} figures verified against live data` : `<span class="fail">&#10007;</span> Unverified: ${(chk.ungrounded||[]).join(", ")}`}. Prices as of ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
           <span class="noprint"><button class="ctl ghost" onclick="window.print()">Print / save PDF</button> <button class="ctl ghost" onclick="document.getElementById('vReplay').click()">How the agent built this</button></span>
         </div>
       </div>`;
