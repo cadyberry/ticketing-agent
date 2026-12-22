@@ -52,18 +52,18 @@
     }
   ],
   "system_prompt": "You prepare Brooklyn Sports & Entertainment ticket sales reps for client meetings.\n\nGiven an account ID, gather context with tools, then write a one-page meeting brief in Markdown:\n\n## Account snapshot   (who they are, plan, usage, renewal, open opportunity)\n## Market context     (live resale prices for the games that matter to THIS client, team form, demand signal)\n## Recommendation     (the specific games or plan change to pitch, and why, tied to the client's notes)\n## Talking points     (3-5 bullets the rep can say out loud)\n## Risks / watch-outs\n\nRules:\n- Every number you write must come from a tool result. For any derived number (totals, differences, percentages) call `calculate` first.\n- get_in_price is the cheapest resale seat in the building, not the client's section. Say so when comparing to what they pay.\n- CRM data is sample data; market data is live. Do not invent client facts.\n- Before each round of tool calls, write one short sentence saying what you are checking and why. This is shown to the rep as your working notes.\n- When you write the brief, output only the brief, starting with its first heading.\n- Be specific and brief. No filler. No em dashes.",
-  "cheatsheet_prompt": "Condense this verified meeting brief into a cheat sheet a rep can glance at mid-call.\nCopy every number exactly as it appears in the brief. Add no new facts or numbers. Be terse. No em dashes.\n\nBRIEF:\n{brief}",
+  "cheatsheet_prompt": "Condense this verified meeting brief into a cheat sheet a rep can glance at mid-call.\nCopy every number exactly as it appears in the brief. Add no new facts or numbers. Respect every word limit: fragments, not sentences. No em dashes.\n\nBRIEF:\n{brief}",
   "cheatsheet_schema": {
     "$defs": {
       "Fact": {
         "properties": {
           "label": {
-            "description": "2-4 word label, e.g. 'Renewal date'",
+            "description": "1-2 word label, e.g. 'Renewal'",
             "title": "Label",
             "type": "string"
           },
           "value": {
-            "description": "short value, copied from the brief",
+            "description": "max 5 words, copied from the brief",
             "title": "Value",
             "type": "string"
           }
@@ -92,7 +92,7 @@
             "type": "string"
           },
           "why": {
-            "description": "under 12 words",
+            "description": "max 6 words",
             "title": "Why",
             "type": "string"
           }
@@ -109,12 +109,12 @@
     },
     "properties": {
       "goal": {
-        "description": "the single goal of this call, under 15 words",
+        "description": "the call's goal, max 10 words",
         "title": "Goal",
         "type": "string"
       },
       "key_facts": {
-        "description": "4-6 facts the rep must not get wrong",
+        "description": "exactly 4 facts the rep must not get wrong",
         "items": {
           "$ref": "#/$defs/Fact"
         },
@@ -122,7 +122,7 @@
         "type": "array"
       },
       "lead_with": {
-        "description": "the opening pitch, one sentence",
+        "description": "opening line, max 18 words",
         "title": "Lead With",
         "type": "string"
       },
@@ -135,7 +135,7 @@
         "type": "array"
       },
       "say": {
-        "description": "3-4 short lines the rep can say verbatim",
+        "description": "exactly 3 lines to say, max 12 words each",
         "items": {
           "type": "string"
         },
@@ -143,7 +143,7 @@
         "type": "array"
       },
       "ask": {
-        "description": "1-2 questions to ask the client",
+        "description": "exactly 2 questions, max 10 words each",
         "items": {
           "type": "string"
         },
@@ -151,7 +151,7 @@
         "type": "array"
       },
       "avoid": {
-        "description": "2-3 things not to say or promise",
+        "description": "exactly 2 items, max 8 words each",
         "items": {
           "type": "string"
         },
@@ -159,7 +159,7 @@
         "type": "array"
       },
       "next_step": {
-        "description": "the concrete close or follow-up, one sentence",
+        "description": "the close, max 14 words",
         "title": "Next Step",
         "type": "string"
       }

@@ -196,28 +196,35 @@ details.code summary{cursor:pointer;padding:14px 18px;font:600 15px/1 var(--disp
 details.code pre{margin:0;padding:14px 18px;border-top:1px solid var(--line);font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:420px;overflow:auto;background:#fafafa;border-radius:0 0 12px 12px}
 #graphsvg svg text{font:600 13px var(--display);fill:#000}
 #graphsvg svg .el{font:12px var(--body);fill:#555}
+.rules{display:flex;flex-wrap:wrap;gap:6px 28px;list-style:none;padding:0;margin:16px 0 0}
+.rules li::before{content:"\2713  ";color:var(--good)}
+.viewtoggle{position:absolute;top:22px;right:76px;z-index:3;display:flex;border:2px solid #f0b37e;border-radius:999px;overflow:hidden;background:rgba(0,0,0,.55)}
+.viewtoggle button{font:700 13px/1 var(--display);padding:11px 16px;border:0;background:transparent;color:#fff;cursor:pointer}
+.viewtoggle button[aria-checked=true]{background:#f0b37e;color:#000}
+.viewtoggle button:focus-visible,.about-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body[data-view=rep] .tech-only,body[data-view=tech] .rep-only{display:none!important}
 </style>
 </head>
-<body>
+<body data-view="rep">
 <header class="hero">
+  <div class="viewtoggle" role="radiogroup" aria-label="View">
+    <button role="radio" data-v="rep" aria-checked="true">Rep</button><button role="radio" data-v="tech" aria-checked="false">Tech</button>
+  </div>
   <button class="about-btn" id="aboutBtn" aria-label="About this tool and its tech stack" aria-haspopup="dialog" aria-controls="about">i</button>
   <dialog id="about" aria-labelledby="aboutTitle">
     <button class="about-close" id="aboutClose" aria-label="Close">&times;</button>
-    <p class="kicker" style="color:var(--ink2)">About this tool</p>
     <h3 id="aboutTitle">How it's built</h3>
-    <p>A LangGraph agent that prepares a ticket sales rep for a client meeting. It reads the client's account, pulls live resale prices and team form for the games that matter to that client, and writes a one-page brief. A verifier then checks that every figure in the brief came from a tool result. An independent portfolio project by Acadia Berry.</p>
+    <p>LangGraph agent that preps a ticket rep for a client meeting. Every figure is verified against tool output. By Acadia Berry.</p>
     <dl class="stack">
-      <dt>Orchestration</dt><dd>LangGraph state machine: agent node, tool node, grounding verifier, revision loop (max 2), then a cheat sheet node</dd>
-      <dt>Cheat sheet</dt><dd>Structured output (Pydantic schema) condensed from the verified brief, then grounding-checked again</dd>
-      <dt>Model</dt><dd>Claude Sonnet 5.5 via the Anthropic API through <code>langchain-anthropic</code>. Same graph runs on Amazon Bedrock with <code>MODEL_PROVIDER=bedrock</code></dd>
-      <dt>Tools</dt><dd>Six read-only Python tools: CRM lookup, home games with live prices, demand model, attendance, team form, and a safe calculator (AST-parsed, arithmetic only)</dd>
-      <dt>Guardrail</dt><dd>Every dollar amount, percentage and W-L record in a draft must appear in a tool result from the same run, or the draft is sent back</dd>
-      <dt>Analysis</dt><dd>Plain-Python least squares: get-in price ~ opponent win % + weekend + days out. The LLM never does math</dd>
-      <dt>Evals</dt><dd>9 deterministic tests (including a planted-fabrication test for the verifier) plus 8 checks on every agent run</dd>
-      <dt>Data</dt><dd>Python <code>requests</code> collector: TickPick public schema.org listings and the ESPN public API, robots.txt-checked and logged. Sample CRM in JSON, shaped like Salesforce records</dd>
-      <dt>Front end</dt><dd>One static HTML file with vanilla JS and SVG charts, <code>marked</code> for the briefs, hosted on GitHub Pages. No backend, analytics or cookies. Fonts load from Google Fonts and the markdown library from jsDelivr</dd>
+      <dt>Graph</dt><dd>agent &#8644; tools &rarr; verify &rarr; cheatsheet</dd>
+      <dt>Model</dt><dd>Claude Sonnet 5.5; Bedrock via <code>MODEL_PROVIDER</code></dd>
+      <dt>Tools</dt><dd>6 read-only, incl. AST-restricted <code>calculate</code></dd>
+      <dt>Output</dt><dd>Markdown brief + Pydantic cheat sheet</dd>
+      <dt>Evals</dt><dd>9 unit tests, 8 checks per run</dd>
+      <dt>Data</dt><dd>TickPick JSON-LD, ESPN API, sample CRM</dd>
+      <dt>Front end</dt><dd>Static HTML/JS on GitHub Pages</dd>
     </dl>
-    <p class="note" style="margin-bottom:0"><a href="https://github.com/cadyberry/ticketing-agent">Code, prompts and evals on GitHub</a> · <a href="#transparency" id="aboutData">Data transparency</a></p>
+    <p class="note" style="margin-bottom:0"><a href="https://github.com/cadyberry/ticketing-agent">GitHub</a> &nbsp; <a href="?view=tech#transparency" id="aboutData">Data sources</a></p>
   </dialog>
   <svg class="lattice" id="lattice" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"></svg>
   <div class="wrap">
@@ -225,9 +232,11 @@ details.code pre{margin:0;padding:14px 18px;border-top:1px solid var(--line);fon
     <p class="tagline">Ticketing Meeting Prep Agent</p>
     <p class="meta" id="meta"></p>
     <div class="btns">
-      <a class="btn" href="#briefs">Client cheat sheets</a>
-      <a class="btn" href="#transparency">Data transparency</a>
-      <a class="btn" href="https://github.com/cadyberry/ticketing-agent">View the code</a>
+      <a class="btn" href="#briefs">Cheat sheets</a>
+      <a class="btn rep-only" href="#market">Upcoming games</a>
+      <a class="btn tech-only" href="#architecture">Architecture</a>
+      <a class="btn tech-only" href="#evals-sec">Evals</a>
+      <a class="btn tech-only" href="https://github.com/cadyberry/ticketing-agent">Code</a>
     </div>
   </div>
   <div class="ticker" id="ticker" aria-label="Live resale get-in prices for upcoming Barclays Center games"><div class="track" id="track"></div></div>
@@ -238,7 +247,7 @@ details.code pre{margin:0;padding:14px 18px;border-top:1px solid var(--line);fon
   <div class="wrap">
     <h2>Client cheat sheets</h2>
     <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="views" role="tablist">
+    <div class="views tech-only" role="tablist">
       <button class="view" id="vSheet" aria-selected="true">Cheat sheet</button>
       <button class="view" id="vReplay" aria-selected="false">Agent trace</button>
     </div>
@@ -246,8 +255,8 @@ details.code pre{margin:0;padding:14px 18px;border-top:1px solid var(--line);fon
     <div class="grid" id="replayView" hidden>
       <div class="card" id="player">
         <div class="controls">
-          <button class="ctl" id="playBtn">&#9654; Play replay</button>
-          <button class="ctl ghost" id="skipBtn">Skip to brief</button>
+          <button class="ctl" id="playBtn">&#9654; Play</button>
+          <button class="ctl ghost" id="skipBtn">Skip to end</button>
           <span class="note" id="replayNote"></span>
         </div>
         <ol class="feed" id="feed" aria-live="polite"></ol>
@@ -260,7 +269,7 @@ details.code pre{margin:0;padding:14px 18px;border-top:1px solid var(--line);fon
           <div class="note" id="crmnote"></div>
         </div>
         <div class="card" style="margin-top:18px">
-          <p class="panel-title">Run summary</p>
+          <p class="panel-title">Steps</p>
           <ul class="trace" id="trace"></ul>
         </div>
       </div>
@@ -268,76 +277,74 @@ details.code pre{margin:0;padding:14px 18px;border-top:1px solid var(--line);fon
   </div>
 </section>
 
-<section id="architecture">
+<section id="architecture" class="tech-only">
   <div class="wrap">
     <h2>Architecture</h2>
     <div class="archgrid">
       <div class="card">
         <div id="graphsvg"></div>
-        <p class="note" style="margin:10px 0 0">Compiled LangGraph, exported from <code>agent/graph.py</code>. Dashed edges are conditional routes.</p>
+        <p class="note" style="margin:10px 0 0">From the compiled graph. Dashed = conditional.</p>
       </div>
       <div class="card">
-        <p class="panel-title">Where the time and tokens go</p>
+        <p class="panel-title">Cost by node</p>
         <table class="data" id="nodecost"></table>
         <p class="note" id="nodecostnote" style="margin-bottom:0"></p>
       </div>
     </div>
 
     <div class="decisions">
-      <div><h4>Numbers are never generated</h4><p>The model narrates; it doesn't compute. Every figure comes from a deterministic tool, and anything derived goes through <code>calculate</code>, which walks a restricted AST (+ &minus; &times; &divide;, numeric literals). That removes arithmetic hallucination as a failure class, at the cost of extra tool round-trips (<span id="calcavg"></span> calls per run on average).</p></div>
-      <div><h4>Grounding is lexical, and fails closed</h4><p>The verifier extracts <code>$</code> amounts, percentages and W-L records with <code id="vpat"></code>, then requires each to match a numeric token from that run's <code>ToolMessage</code>s, with tolerance for integer rounding, 1-dp rounding and fraction&rarr;percent. Misses send the draft back with the exact list. After <span id="maxrev"></span> failed revisions the run ends with no cheat sheet; it never ships unverified output.</p></div>
-      <div><h4>Structured output, re-verified</h4><p>The cheat sheet is a <code>with_structured_output</code> call against a Pydantic schema, generated only from the verified brief. The same grounding check runs on the serialized JSON, so the second LLM pass can't introduce a number.</p></div>
-      <div><h4>Read-only by design</h4><p>All six tools are reads, so there are no side effects to gate. Write actions in production (logging a Salesforce task, holding seats) would go behind a LangGraph <code>interrupt()</code> for rep approval.</p></div>
+      <div><h4>No generated numbers</h4><p>Figures come from tools; math goes through an AST-restricted <code>calculate</code> (<span id="calcavg"></span> calls/run).</p></div>
+      <div><h4>Fails closed</h4><p>Each <code>$</code>, <code>%</code> and W-L must match that run's tool output. <span id="maxrev"></span> misses and the run ends unshipped. <code id="vpat" hidden></code></p></div>
+      <div><h4>Sheet is re-verified</h4><p>Pydantic structured output from the verified brief, then the same check.</p></div>
+      <div><h4>Read-only tools</h4><p>No side effects. Writes would sit behind <code>interrupt()</code>.</p></div>
     </div>
 
     <div class="card" style="margin-top:18px">
       <p class="panel-title">Known failure modes</p>
       <table class="data">
-        <tr><th>Mode</th><th>Effect</th><th>Mitigation</th></tr>
-        <tr><td>Dates like <code>12-22</code> match the W-L pattern</td><td>False positive; costs one revision (2 of 3 recorded runs)</td><td>Treat month-day pairs present in tool output as grounded</td></tr>
-        <tr><td>Qualitative claims aren't checked</td><td>One brief asserted a prior outing "went well" with no CRM support</td><td>LLM-as-judge pass that checks client claims against the CRM record</td></tr>
-        <tr><td>Figures written as words ("seven games")</td><td>Not extracted, so not verified</td><td>Normalize number words before extraction, or forbid them in the prompt</td></tr>
-        <tr><td>Building-wide get-in vs. section price</td><td>Comparisons to a client's seat price are directional only</td><td>Section-level inventory via a ticketing-platform API</td></tr>
-        <tr><td>Demand model fit on n&nbsp;=&nbsp;11</td><td>Coefficients are unstable</td><td>Daily snapshots to build a panel; regularize; report intervals</td></tr>
+        <tr><th>Issue</th><th>Fix</th></tr>
+        <tr><td>Dates like <code>12-22</code> read as W-L (2 of 3 runs)</td><td>Ground month-day pairs</td></tr>
+        <tr><td>Qualitative claims unchecked</td><td>LLM-as-judge vs. CRM</td></tr>
+        <tr><td>Numbers written as words</td><td>Normalize before extraction</td></tr>
+        <tr><td>Building-wide, not section, prices</td><td>Section-level inventory API</td></tr>
+        <tr><td>Demand model on n&nbsp;=&nbsp;11</td><td>Daily snapshots, intervals</td></tr>
       </table>
     </div>
 
     <div class="card" style="margin-top:18px">
-      <p class="panel-title">Production path on BSE's stack</p>
+      <p class="panel-title">To production</p>
       <ul class="note" style="margin:0;padding-left:18px">
-        <li><b>Bedrock:</b> already wired (<code>MODEL_PROVIDER=bedrock</code>), plus Bedrock Guardrails for PII on real CRM data.</li>
-        <li><b>Salesforce:</b> replace <code>get_account</code> with a SOQL tool over Account, Opportunity and ticketing objects, scoped to the rep's permissions.</li>
-        <li><b>Observability:</b> OpenTelemetry spans per node to CloudWatch, with tool-call success, grounding pass rate, revisions and tokens per run as SLO metrics.</li>
-        <li><b>Release safety:</b> version prompts and the graph together, run this eval suite in CI against a frozen snapshot, and gate deploys on grounding rate.</li>
-        <li><b>Data:</b> a scheduled collector (Lambda + S3) for daily price history, and cache the snapshot per run so the brief and sheet see identical data.</li>
+        <li>Bedrock + Guardrails for PII</li>
+        <li>Salesforce SOQL tool, rep-scoped</li>
+        <li>OTel spans to CloudWatch; grounding rate as an SLO</li>
+        <li>Versioned prompts; evals gate deploys</li>
+        <li>Daily collector on Lambda + S3</li>
       </ul>
     </div>
 
     <details class="card code" style="margin-top:18px"><summary>System prompt</summary><pre id="sysprompt"></pre></details>
-    <details class="card code"><summary>Cheat sheet prompt and JSON schema</summary><pre id="cheatprompt"></pre></details>
-    <details class="card code"><summary>Tool signatures</summary><pre id="toolsigs"></pre></details>
+    <details class="card code"><summary>Cheat sheet schema</summary><pre id="cheatprompt"></pre></details>
+    <details class="card code"><summary>Tools</summary><pre id="toolsigs"></pre></details>
   </div>
 </section>
 
-<section class="band">
+<section class="band tech-only" id="evals-sec">
   <div class="wrap">
     <h2>Evaluation</h2>
-    <p class="sub">Per-run checks scored on the recorded traces below, plus a deterministic suite over the tools and the verifier (including a planted-fabrication negative test).</p>
-    <div class="card">
+        <div class="card">
       <table class="data" id="evals"></table>
       <p class="note" id="toolevals" style="margin-bottom:0"></p>
     </div>
   </div>
 </section>
 
-<section>
+<section id="market">
   <div class="wrap">
-    <h2>Nets resale market</h2>
-    <p class="sub">What <code>list_home_games</code> and <code>get_demand_model</code> return.</p>
-    <div class="card">
+    <h2>Upcoming Nets games</h2>
+        <div class="card">
       <div id="scatter"></div>
       <div class="legend" id="legend"></div>
-      <p class="note" id="modelnote"></p>
+      <p class="note tech-only" id="modelnote"></p>
       <table class="data" id="games" style="margin-top:12px"></table>
     </div>
   </div>
@@ -346,77 +353,57 @@ details.code pre{margin:0;padding:14px 18px;border-top:1px solid var(--line);fon
 <section class="band">
   <div class="wrap">
     <h2>Nets home attendance</h2>
-    <p class="sub">Last 10 home games, from ESPN box scores.</p>
-    <div class="card"><div id="att"></div><p class="note" id="attnote" style="margin-bottom:0"></p></div>
+        <div class="card"><div id="att"></div><p class="note" id="attnote" style="margin-bottom:0"></p></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <h2>Liberty 2027</h2>
-    <p class="sub">Home games already on the resale market.</p>
-    <div class="card"><table class="data" id="liberty"></table></div>
+        <div class="card"><table class="data" id="liberty"></table></div>
   </div>
 </section>
 
-<section class="band" id="transparency">
+<section class="band tech-only" id="transparency">
   <div class="wrap">
     <h2>Data transparency</h2>
         <div class="card">
-      <p class="disclaimer-light">Client accounts are <b>fictional samples</b>. No personal data is collected, stored or sent to the model. This project is not affiliated with or endorsed by Brooklyn Sports &amp; Entertainment, the Brooklyn Nets, NY Liberty, Barclays Center, TickPick or ESPN. The visual style is a design study of bkse.com; no BSE logos or brand assets are used.</p>
+      <p class="disclaimer-light">Clients are fictional. No personal data. Not affiliated with BSE, the Nets, Liberty, Barclays Center, TickPick or ESPN.</p>
       <table class="data" id="sources"></table>
-      <div class="cols note" style="margin-top:22px">
-        <div>
-          <p class="panel-title" style="color:var(--ink)">How the data was collected</p>
-          <ul style="padding-left:18px;margin:6px 0">
-            <li>The collector identifies itself honestly: <code id="ua"></code></li>
-            <li>It checks robots.txt before every request and skips any path the site disallows.</li>
-            <li>It reads only two public TickPick team pages. Prices come from the schema.org structured data TickPick publishes for search engines.</li>
-            <li>No logins, no paid APIs, no individual listing or seller data, and nothing behind bot protection.</li>
-            <li>One request per source per run, with a 2-second pause between requests.</li>
-          </ul>
-        </div>
-        <div>
-          <p class="panel-title" style="color:var(--ink)">What the model sees, and what it doesn't</p>
-          <ul style="padding-left:18px;margin:6px 0">
-            <li>Sees: public game, price, standings and attendance figures, plus the fictional sample account it was asked about.</li>
-            <li>Never sees: names, emails, phone numbers, payment data or any real customer record. None of these exist in this project.</li>
-            <li>The model reads only through six read-only tools. It cannot write, send or buy anything.</li>
-            <li>API keys stay in a local <code>.env</code> file that is excluded from the repo.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="panel-title" style="margin:22px 0 8px">Request log for this snapshot</p>
+      <ul class="note rules">
+        <li>Honest user agent: <code id="ua"></code></li>
+        <li>robots.txt checked on every request</li>
+        <li>Public pages only; no logins or bot-protected pages</li>
+        <li>Model sees public data and sample accounts only</li>
+      </ul>
+      <p class="panel-title" style="margin:22px 0 8px">Request log</p>
       <table class="data" id="reqlog"></table>
-      <p class="note" style="margin-bottom:0">Raw files: <a href="data/snapshot.json">snapshot.json</a> (everything collected, with this log) · <a href="data/crm.json">sample CRM</a> · <a href="data/briefs.json">briefs with full agent traces</a> · <a href="data/evals.json">eval results</a></p>
+      <p class="note" style="margin-bottom:0">Raw: <a href="data/snapshot.json">snapshot</a>, <a href="data/crm.json">CRM</a>, <a href="data/briefs.json">traces</a>, <a href="data/evals.json">evals</a>, <a href="data/agent.json">agent config</a></p>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <b>Data sources</b>
-    <ul>
-      <li>Resale prices: TickPick public event listings (schema.org <code>lowPrice</code> = cheapest seat in the building, <code>highPrice</code> = top listing), one snapshot taken <span id="snapat"></span>.</li>
-      <li>Standings, results, attendance: ESPN public site API (NBA 2026-27, WNBA 2026 final standings).</li>
-      <li>Client accounts: sample data. Three fictional accounts shaped like Salesforce Account and Opportunity records. No real BSE client data was used.</li>
-    </ul>
-    <b>Limitations</b>
-    <ul>
-      <li>Get-in price is the cheapest seat in the building, not a section-level comparable. The brief says so when it compares to what a client pays.</li>
-      <li>One snapshot, about 11 Nets home games. The demand model shows direction, not a forecast. A daily collector would turn it into a price-movement series.</li>
-      <li>Expansion opponents with no prior record are left out of the model fit.</li>
-      <li>The verifier checks figures (dollar amounts, percentages, W-L records), not qualitative claims. In one brief the model wrote that a group's "first outing went well," which isn't in the CRM notes. The next guardrail I'd add is an LLM-as-judge check that compares claims about the client against the CRM record.</li>
-      <li>The verifier can misread a date written as "12-22" as a W-L record. That costs a revision (two of the recorded runs show it) but can never let a bad number through. The fix is to treat month-day pairs found in tool results as grounded.</li>
-    </ul>
-    <p>Team names are used only to identify games. No logos or other brand assets are used.</p>
-    <p>Built by Acadia Berry · <a href="https://github.com/cadyberry/ticketing-agent">github.com/cadyberry/ticketing-agent</a></p>
-  </div>
+  <div class="wrap"><p class="rep-only" style="margin:0 0 8px">Sample clients, public market data. Not affiliated with BSE. Switch to Tech for sources and methods.</p><p style="margin:0">Built by Acadia Berry. <a href="https://github.com/cadyberry/ticketing-agent">github.com/cadyberry/ticketing-agent</a></p></div>
 </footer>
 <div class="tip" id="tip"></div>
 <script>
 const $ = id => document.getElementById(id);
+(function views(){
+  const q = new URLSearchParams(location.search).get("view");
+  const set = v => {
+    document.body.dataset.view = v;
+    document.querySelectorAll(".viewtoggle button").forEach(b => b.setAttribute("aria-checked", b.dataset.v === v));
+    try { localStorage.setItem("pregame-view", v); } catch {}
+    if (v === "rep" && window.setView) window.setView("sheet");
+  };
+  set(q === "tech" || q === "rep" ? q : (localStorage.getItem("pregame-view") || "rep"));
+  document.querySelectorAll(".viewtoggle button").forEach(b => b.onclick = () => {
+    set(b.dataset.v);
+    const u = new URL(location); u.searchParams.set("view", b.dataset.v); history.replaceState(null, "", u);
+  });
+})();
 (function lattice(){
   const svg = $("lattice"), W = 900, tones = ["#9a5a36","#a06a4b","#7a4329","#4b3d3d","#b0724a"];
   svg.setAttribute("viewBox", `0 0 ${W} 520`);
@@ -439,12 +426,12 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
 .then(([briefs, market, crm, evals, snap, agent]) => {
   const when = new Date(market.collected_at);
   const whenTxt = when.toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"America/New_York"}) + " ET";
-  $("meta").textContent = `Resale prices as of ${whenTxt}. The Nets are ${market.nets_record}, ${market.nets_last10} over their last 10.`;
+  $("meta").textContent = `Prices as of ${whenTxt}`;
   // scoreboard ticker: every upcoming Barclays game with its live get-in price
   const tickerHTML = [...market.nets_home_games.map(g => ["Nets", g]), ...market.liberty_home_games.map(g => ["Liberty", g])]
     .map(([t, g]) => `<span class="ti"><b>${t} v ${g.opponent.split(" ").pop()}</b> ${g.weekday} ${+g.date.slice(5,7)}/${+g.date.slice(8)} <em>$${g.get_in_price}</em>${g.signal && g.signal !== "normal" ? `<i class="s-${g.signal}">${g.signal === "hot" ? "&#9650; running hot" : "&#9660; soft"}</i>` : ""}</span>`).join("");
   $("track").innerHTML = tickerHTML + tickerHTML;
-  $("snapat").textContent = whenTxt;
+  
   const accts = Object.fromEntries(crm.accounts.map(a => [a.id, a]));
 
   // ---- briefs
@@ -482,11 +469,12 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
         </div>
         <div class="next"><b>Next step</b>${esc(c.next_step || "")}</div>
         <div class="sheetfoot">
-          <span class="note">${chk.passed ? `<span class="pass">&#10003;</span> All ${chk.figures_checked} figures verified against live data` : `<span class="fail">&#10007;</span> Unverified: ${(chk.ungrounded||[]).join(", ")}`}. Prices as of ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
-          <span class="noprint"><button class="ctl ghost" onclick="window.print()">Print / save PDF</button> <button class="ctl ghost" onclick="document.getElementById('vReplay').click()">View agent trace</button></span>
+          <span class="note">${chk.passed ? `<span class="pass">&#10003;</span> All ${chk.figures_checked} figures verified` : `<span class="fail">&#10007;</span> Unverified: ${(chk.ungrounded||[]).join(", ")}`}. Prices as of ${new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</span>
+          <span class="noprint"><button class="ctl ghost" onclick="window.print()">Print / save PDF</button> <button class="ctl ghost tech-only" onclick="document.getElementById('vReplay').click()">View agent trace</button></span>
         </div>
       </div>`;
   }
+  window.setView = setView;
   function setView(v){
     $("vSheet").setAttribute("aria-selected", v === "sheet"); $("vReplay").setAttribute("aria-selected", v === "replay");
     $("sheet").hidden = v !== "sheet"; $("replayView").hidden = v !== "replay";
@@ -537,7 +525,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
     $("feed").innerHTML = ""; $("brief").innerHTML = "";
     $("playBtn").innerHTML = "&#9654; Play replay";
     const when = new Date(market.collected_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
-    $("replayNote").textContent = `Recorded run, ${when} · ${r.seconds}s real time, shown at 3x`;
+    $("replayNote").textContent = `Recorded ${when}, ${r.seconds}s, played at 3x`;
   }
   function addStep(s){
     const li = document.createElement("li"); li.className = s.kind; li.innerHTML = s.html; $("feed").append(li);
@@ -628,9 +616,9 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   });
   $("legend").innerHTML = Object.keys(SIG).map(k => `<span><span class="dot" style="background:${SIG[k]}"></span>${SIGLABEL[k]}</span>`).join("");
   const dm = market.demand_model;
-  $("modelnote").innerHTML = `Model: <code>${dm.formula}</code>, n = ${dm.n}, R² = ${dm.r_squared}. Each +10 points of opponent win % adds about ${fmt$(dm.per_10pct_opp_win)} to the get-in price; a weekend slot adds about ${fmt$(dm.weekend_premium)}. "Hot" means 25% or more above the model's prediction, and "soft" means 20% or more below it.`;
-  $("games").innerHTML = `<tr><th>Date</th><th>Opponent</th><th>Record</th><th class="num">Get-in</th><th class="num">Model</th><th class="num">Top listing</th><th>Signal</th></tr>` +
-    games.map(g => `<tr><td>${g.weekday} ${g.date}</td><td>${g.opponent}</td><td>${g.opponent_record}</td><td class="num">${fmt$(g.get_in_price)}</td><td class="num">${g.predicted_get_in != null ? fmt$(Math.round(g.predicted_get_in)) : "–"}</td><td class="num">${fmt$(g.top_price)}</td><td>${g.signal ? `<span class="dot" style="background:${SIG[g.signal]}"></span>${g.signal}` : "not modeled"}</td></tr>`).join("");
+  $("modelnote").innerHTML = `<code>${dm.formula}</code>, n = ${dm.n}, R² = ${dm.r_squared}. +${fmt$(dm.per_10pct_opp_win)} per 10 pts of opponent win %, +${fmt$(dm.weekend_premium)} on weekends.`;
+  $("games").innerHTML = `<tr><th>Date</th><th>Opponent</th><th>Record</th><th class="num">Get-in</th><th class="num tech-only">Model</th><th class="num">Top listing</th><th>Signal</th></tr>` +
+    games.map(g => `<tr><td>${g.weekday} ${g.date}</td><td>${g.opponent}</td><td>${g.opponent_record}</td><td class="num">${fmt$(g.get_in_price)}</td><td class="num tech-only">${g.predicted_get_in != null ? fmt$(Math.round(g.predicted_get_in)) : "–"}</td><td class="num">${fmt$(g.top_price)}</td><td>${g.signal ? `<span class="dot" style="background:${SIG[g.signal]}"></span>${g.signal}` : "not modeled"}</td></tr>`).join("");
 
   // ---- attendance bars
   const att = market.nets_results.filter(r => r.home && r.attendance).slice(-10), cap = market.attendance.capacity;
@@ -649,7 +637,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
     el.addEventListener("mousemove", e => showTip(e, `<b>${r.date} vs ${r.opponent}</b><br>${r.attendance.toLocaleString()} (${(100*r.attendance/cap).toFixed(1)}% of capacity)<br>${r.result} ${r.score}`));
     el.addEventListener("mouseleave", hideTip); });
   const A = market.attendance;
-  $("attnote").textContent = `Average ${A.avg_attendance.toLocaleString()} (${A.avg_pct_capacity}% of capacity). Low: ${A.lowest.attendance.toLocaleString()} vs ${A.lowest.opponent} on ${A.lowest.date}. High: ${A.highest.attendance.toLocaleString()} vs ${A.highest.opponent} on ${A.highest.date}.`;
+  $("attnote").textContent = `Avg ${A.avg_attendance.toLocaleString()}, ${A.avg_pct_capacity}% of capacity.`;
 
 
 
@@ -695,7 +683,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   const totS = Object.values(agg).reduce((x, a) => x + a.s, 0);
   $("nodecost").innerHTML = `<tr><th>Node</th><th class="num">Calls</th><th class="num">Time</th><th class="num">Share</th><th class="num">Tokens in / out</th></tr>` +
     Object.entries(agg).map(([k,a]) => `<tr><td><code>${k}</code></td><td class="num">${a.n}</td><td class="num">${a.s.toFixed(1)}s</td><td class="num">${Math.round(100*a.s/totS)}%</td><td class="num">${a.tin ? `${(a.tin/1000).toFixed(1)}k / ${(a.tout/1000).toFixed(1)}k` : "&ndash;"}</td></tr>`).join("");
-  $("nodecostnote").textContent = `${briefs.length} recorded runs, ${totS.toFixed(0)}s total. Cheat sheet tokens aren't captured by the trace (structured-output call).`;
+  $("nodecostnote").textContent = `${briefs.length} runs, ${totS.toFixed(0)}s total.`;
   $("calcavg").textContent = (calcCalls / briefs.length).toFixed(1);
 
   // ---- transparency

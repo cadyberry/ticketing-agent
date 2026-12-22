@@ -63,30 +63,30 @@ from pydantic import BaseModel, Field  # noqa: E402
 
 
 class Fact(BaseModel):
-    label: str = Field(description="2-4 word label, e.g. 'Renewal date'")
-    value: str = Field(description="short value, copied from the brief")
+    label: str = Field(description="1-2 word label, e.g. 'Renewal'")
+    value: str = Field(description="max 5 words, copied from the brief")
 
 
 class Game(BaseModel):
     date: str = Field(description="e.g. 'Sat 1/9'")
     opponent: str
     get_in: str = Field(description="get-in price as written in the brief, e.g. '$38'")
-    why: str = Field(description="under 12 words")
+    why: str = Field(description="max 6 words")
 
 
 class CheatSheet(BaseModel):
-    goal: str = Field(description="the single goal of this call, under 15 words")
-    key_facts: list[Fact] = Field(description="4-6 facts the rep must not get wrong")
-    lead_with: str = Field(description="the opening pitch, one sentence")
+    goal: str = Field(description="the call's goal, max 10 words")
+    key_facts: list[Fact] = Field(description="exactly 4 facts the rep must not get wrong")
+    lead_with: str = Field(description="opening line, max 18 words")
     games: list[Game] = Field(description="0-3 games to pitch")
-    say: list[str] = Field(description="3-4 short lines the rep can say verbatim")
-    ask: list[str] = Field(description="1-2 questions to ask the client")
-    avoid: list[str] = Field(description="2-3 things not to say or promise")
-    next_step: str = Field(description="the concrete close or follow-up, one sentence")
+    say: list[str] = Field(description="exactly 3 lines to say, max 12 words each")
+    ask: list[str] = Field(description="exactly 2 questions, max 10 words each")
+    avoid: list[str] = Field(description="exactly 2 items, max 8 words each")
+    next_step: str = Field(description="the close, max 14 words")
 
 
 CHEAT_PROMPT = """Condense this verified meeting brief into a cheat sheet a rep can glance at mid-call.
-Copy every number exactly as it appears in the brief. Add no new facts or numbers. Be terse. No em dashes.
+Copy every number exactly as it appears in the brief. Add no new facts or numbers. Respect every word limit: fragments, not sentences. No em dashes.
 
 BRIEF:
 {brief}"""

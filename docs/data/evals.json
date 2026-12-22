@@ -57,14 +57,15 @@
         "pulled live prices": true,
         "all 5 sections": true,
         "client-specific facts": true,
-        "no em dashes": true
+        "no em dashes": true,
+        "cheat sheet grounded": true
       },
       "score": 1.0,
       "missing": [],
       "revisions": 0,
-      "seconds": 36.8,
+      "seconds": 33.8,
       "tool_calls": 12,
-      "tokens": 15580
+      "tokens": 15915
     },
     {
       "account_id": "ACC-1002",
@@ -76,14 +77,15 @@
         "pulled live prices": true,
         "all 5 sections": true,
         "client-specific facts": true,
-        "no em dashes": true
+        "no em dashes": true,
+        "cheat sheet grounded": true
       },
       "score": 1.0,
       "missing": [],
       "revisions": 1,
-      "seconds": 31.8,
+      "seconds": 36.4,
       "tool_calls": 11,
-      "tokens": 18461
+      "tokens": 24099
     },
     {
       "account_id": "ACC-1003",
@@ -95,14 +97,15 @@
         "pulled live prices": true,
         "all 5 sections": true,
         "client-specific facts": true,
-        "no em dashes": true
+        "no em dashes": true,
+        "cheat sheet grounded": true
       },
       "score": 1.0,
       "missing": [],
       "revisions": 1,
-      "seconds": 33.5,
-      "tool_calls": 8,
-      "tokens": 18752
+      "seconds": 36.7,
+      "tool_calls": 10,
+      "tokens": 19432
     }
   ]
 }

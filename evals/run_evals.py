@@ -121,6 +121,7 @@ def agent_tests(briefs):
             "all 5 sections": all(s.lower() in b.lower() for s in SECTIONS),
             "client-specific facts": not rel,
             "no em dashes": "—" not in b,
+            "cheat sheet grounded": r.get("cheatsheet", {}).get("_check", {}).get("passed", False),
         }
         out.append({"account_id": acc, "why": exp["why"], "checks": checks,
                     "score": round(sum(checks.values()) / len(checks), 2),
