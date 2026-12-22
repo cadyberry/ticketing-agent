@@ -287,6 +287,11 @@ body[data-view=tech]{--tagline:#cdeee5;--tint:#e8f5f1;--rust:#22786a;--oxide:#1d
 .live .key i{width:14px;height:10px;background:var(--hl);border-radius:2px;display:inline-block}
 .stub dd.changed{color:#000;background:var(--hl);border-radius:4px;padding:0 6px;animation:pop .5s ease-out}
 @media print{.callbar{display:none}}
+.tipwrap{position:relative;display:inline-flex}
+.infotip{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,80vw);background:#000;color:#fff;font:400 13px/1.45 var(--body);padding:12px 14px;border-radius:10px;z-index:20;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none;text-transform:none;letter-spacing:0}
+.infotip b{font-family:var(--display);color:var(--glow)}
+.infotip::before{content:"";position:absolute;right:28px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#000}
+.tipwrap:hover .infotip,.tipwrap:focus-within .infotip{opacity:1;visibility:visible;transform:none}
 </style>
 </head>
 <body data-view="rep">
@@ -355,7 +360,11 @@ body[data-view=tech]{--tagline:#cdeee5;--tint:#e8f5f1;--rust:#22786a;--oxide:#1d
       <button class="mic" id="micBtn" aria-label="Start listening" title="Speak what the client said"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
       <form id="callForm" autocomplete="off"><input id="callIn" aria-label="What the client just said" placeholder="On a call? Say or type what the client just said"><button class="ctl" type="submit">Update</button></form>
       <div class="callmeta">
-        <label><input type="checkbox" id="useClaude"> Claude Haiku</label>
+        <span class="tipwrap"><label aria-describedby="claudeTip"><input type="checkbox" id="useClaude"> Claude Haiku</label><span class="infotip" id="claudeTip" role="tooltip">
+          <b>Off:</b> a built-in rules parser reads what you say. Works for plain phrasing like "6 seats, Saturday, under $30."<br>
+          <b>On, with your Anthropic API key:</b> Claude Haiku 5.5 reads it instead, so loose phrasing works too ("45 kids plus 5 chaperones, around eighteen hundred all in").<br>
+          Your key stays in this tab and is sent only to Anthropic, with what you type and this sample account. Prices and totals are still computed on this page, never by the model. Each update costs a fraction of a cent on your key. If a call fails, it falls back to rules.
+        </span></span>
         <button class="linkbtn" id="callReset" type="button">Reset</button>
       </div>
       <div class="keyrow" id="keyRow" hidden>
