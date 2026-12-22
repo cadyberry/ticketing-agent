@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Pregame · Ticketing Meeting Prep Agent</title>
+<title>Huddle · Ticketing Meeting Prep Agent</title>
 <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -339,7 +339,7 @@ body[data-view=tech] #graphsvg rect[data-how]:hover{filter:brightness(1.25)}
   </dialog>
   <svg class="lattice" id="lattice" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"></svg>
   <div class="wrap">
-    <h1>Pregame</h1>
+    <h1>Huddle</h1>
     <p class="tagline">Ticketing Meeting Prep Agent</p>
     <p class="meta" id="meta"></p>
     <div class="btns">
@@ -538,15 +538,15 @@ const $ = id => document.getElementById(id);
   const set = v => {
     document.body.dataset.view = v;
     document.querySelectorAll(".viewtoggle button").forEach(b => b.setAttribute("aria-checked", b.dataset.v === v));
-    try { localStorage.setItem("pregame-view", v); } catch {}
+    try { localStorage.setItem("huddle-view", v); } catch {}
     if (v === "rep" && window.setView) window.setView("sheet");
   };
-  set(q === "tech" || q === "rep" ? q : (localStorage.getItem("pregame-view") || "rep"));
+  set(q === "tech" || q === "rep" ? q : (localStorage.getItem("huddle-view") || "rep"));
   const hint = document.getElementById("toggleHint");
-  let hinted = false; try { hinted = localStorage.getItem("pregame-hinted") === "1"; } catch {}
-  if (!hinted) window.pregameShowHint = () => hint.classList.add("show");
-  const choose = v => { set(v); hint.classList.remove("show"); try { localStorage.setItem("pregame-hinted", "1"); } catch {} const u = new URL(location); u.searchParams.set("view", v); history.replaceState(null, "", u); };
-  window.pregameChoose = choose;
+  let hinted = false; try { hinted = localStorage.getItem("huddle-hinted") === "1"; } catch {}
+  if (!hinted) window.huddleShowHint = () => hint.classList.add("show");
+  const choose = v => { set(v); hint.classList.remove("show"); try { localStorage.setItem("huddle-hinted", "1"); } catch {} const u = new URL(location); u.searchParams.set("view", v); history.replaceState(null, "", u); };
+  window.huddleChoose = choose;
   document.querySelectorAll(".viewtoggle button").forEach(b => b.onclick = () => choose(b.dataset.v));
 })();
 (function lattice(){
@@ -563,8 +563,8 @@ const $ = id => document.getElementById(id);
 // ---- first-visit intro: once per browser session (a new window or tab sees it again); ?intro=1 forces it
 (function intro(){
   const el = $("intro"), q = new URLSearchParams(location.search);
-  let seen = false; try { seen = sessionStorage.getItem("pregame-intro") === "1"; } catch {}
-  if (seen && q.get("intro") !== "1") { setTimeout(() => window.pregameShowHint && window.pregameShowHint(), 400); return; }
+  let seen = false; try { seen = sessionStorage.getItem("huddle-intro") === "1"; } catch {}
+  if (seen && q.get("intro") !== "1") { setTimeout(() => window.huddleShowHint && window.huddleShowHint(), 400); return; }
   el.hidden = false; document.body.classList.add("intro-open");
   // lattice: the hero's bands, scaled to the viewport, drawn in once
   const W = 1600, tones = ["#9a5a36","#a06a4b","#7a4329","#4b3d3d","#b0724a"];
@@ -574,13 +574,13 @@ const $ = id => document.getElementById(id);
     d += `<path pathLength="1" style="animation-delay:${(i * 0.025).toFixed(3)}s" d="M -60 ${y + sag * .2} C 420 ${y - sag} 1000 ${y + sag * .9} ${W + 60} ${y - sag * .35}" style="stroke:var(--l${i % 5})" stroke-width="${w}" fill="none" opacity=".55"/>`;
   }
   const svg = $("introLattice"); svg.setAttribute("viewBox", `0 0 ${W} 1000`); svg.innerHTML = d;
-  $("introTitle").innerHTML = [..."PREGAME"].map((c, i) => `<span aria-hidden="true" style="animation-delay:${(0.25 + i * 0.05).toFixed(2)}s">${c}</span>`).join("");
+  $("introTitle").innerHTML = [..."HUDDLE"].map((c, i) => `<span aria-hidden="true" style="animation-delay:${(0.25 + i * 0.05).toFixed(2)}s">${c}</span>`).join("");
   const close = () => {
     if (el.classList.contains("leaving")) return;
-    try { sessionStorage.setItem("pregame-intro", "1"); } catch {}
+    try { sessionStorage.setItem("huddle-intro", "1"); } catch {}
     el.classList.add("leaving"); document.body.classList.remove("intro-open");
     setTimeout(() => { el.hidden = true; }, 650);
-    setTimeout(() => window.pregameShowHint && window.pregameShowHint(), 500);
+    setTimeout(() => window.huddleShowHint && window.huddleShowHint(), 500);
   };
   const hold = matchMedia("(prefers-reduced-motion: reduce)").matches ? 2500 : 3500;
   setTimeout(close, hold);
@@ -699,7 +699,7 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   }
   let sdk = null;
   async function parseClaude(text, c, a){
-    const key = sessionStorage.getItem("pregame-key"); if (!key) throw new Error("no API key");
+    const key = sessionStorage.getItem("huddle-key"); if (!key) throw new Error("no API key");
     sdk ||= (await import("https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk/+esm")).default;
     const client = new sdk({apiKey: key, dangerouslyAllowBrowser: true});
     const res = await client.messages.create({model: "claude-haiku-5-5", max_tokens: 1024, system: SYS,
@@ -787,8 +787,8 @@ Promise.all(["briefs","market","crm","evals","snapshot","agent"].map(n => fetch(
   $("callForm").onsubmit = e => { e.preventDefault(); handle($("callIn").value); };
   $("callReset").onclick = () => { if (curA) { delete LIVE[curA.id]; renderSheet(briefs.find(b => b.account_id === curA.id), curA); } };
   $("useClaude").onchange = e => { $("keyRow").hidden = !e.target.checked; if (e.target.checked) $("keyIn").focus(); };
-  try { $("keyIn").value = sessionStorage.getItem("pregame-key") || ""; } catch {}
-  $("keyIn").oninput = e => { try { sessionStorage.setItem("pregame-key", e.target.value.trim()); } catch {} };
+  try { $("keyIn").value = sessionStorage.getItem("huddle-key") || ""; } catch {}
+  $("keyIn").oninput = e => { try { sessionStorage.setItem("huddle-key", e.target.value.trim()); } catch {} };
   // speech: the browser's own recognizer (Chrome, Edge, Safari); hidden where unsupported
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) $("micBtn").hidden = true;
